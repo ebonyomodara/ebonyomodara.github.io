@@ -19,22 +19,14 @@ project.html                 Template that renders any project detail page
 project-styles.css           Styles for project detail pages
 
 content/
-  about.md                   Your about me text (editable)
-  projects.json              Project list: titles, descriptions, categories, pills (editable)
+  projects.json              Project list: titles, descriptions, categories, pills
   projects/
-    project-01.md            Full case study for project 01 (editable)
-    project-02.md            Stub — fill in your content
-    ...through project-08
+    project-03.md            Template: copy this to start a new case study
+    smartwear-for-connection.md   One case study per file, named after its slug
 
 assets/
-  projects/
-    project-01-cover.jpg     ← Replace the .README file with your actual image
-    ...                      One cover image per project
-  photos/
-    profile-01.jpg           ← Your main profile photo (circular, shown in hero)
-    profile-02.jpg           ← Second photo (cycles on hover)
-    profile-03.jpg           ← Third photo (cycles on hover)
-    about-photo.jpg          ← Photo for the about section (portrait, 4:5 ratio)
+  project-photos/            Covers and images for case studies, named {project-slug}-{description}.ext
+  about-me-photos/           Profile photos (hero circle hover cycle and about section)
 ```
 
 
@@ -47,12 +39,12 @@ Edit `content/projects.json`. Each project has:
 ```json
 {
   "id": 1,
-  "slug": "project-01",          ← Must match the markdown filename
+  "slug": "project-slug",        ← Must match the markdown filename
   "title": "Your Project Name",
   "desc": "One-line description shown on the homepage card.",
   "category": "Product Design",  ← Must match a filter button name
   "pills": ["Product Design", "Live App"],
-  "cover": "assets/projects/project-01-cover.jpg",
+  "cover": "assets/project-photos/project-slug-cover.png",
   "coverColor": "linear-gradient(135deg, #1B4DFF 0%, #6B8AFF 100%)",
   "featured": true               ← Shows under the Featured filter
 }
@@ -60,7 +52,7 @@ Edit `content/projects.json`. Each project has:
 
 ### Write or edit a case study
 
-Edit `content/projects/project-XX.md`. Format:
+Edit `content/projects/{project-slug}.md`. Format:
 
 ```markdown
 ---
@@ -68,7 +60,7 @@ title: Project Name
 category: Product Design
 pills: [Product Design, Live App]
 tools: [Figma, AppSheet]
-cover: assets/projects/project-XX-cover.jpg
+cover: assets/project-photos/project-slug-cover.png
 ---
 
 ## Section Heading
@@ -87,30 +79,28 @@ Edit `content/about.md`. Plain markdown.
 
 ### Add images
 
-1. Delete the `.README` placeholder in the right folder
-2. Add your image with the exact filename referenced in `projects.json` or in the HTML
+Name every image `{project-slug}-{description}.{ext}` (see Naming conventions below) and put it in the matching folder:
 
-**Project covers**: `assets/projects/project-XX-cover.jpg`
-- Recommended: 1600×900px (16:9), JPG or PNG
-
-**Profile photos**: `assets/photos/profile-01.jpg`, `profile-02.jpg`, `profile-03.jpg`
-- These cycle when someone hovers over your photo in the hero
-- Square aspect ratio, at least 400×400px
-
-**About photo**: `assets/photos/about-photo.jpg`
-- Portrait orientation (4:5 ratio), at least 600×750px
-
-After adding images, update the references in `index.html`:
-- Search for `photo-slide` to find where profile photos go
-- Search for `about-image` to find the about photo spot
-- Project covers are loaded automatically from `projects.json`
+- **Project images** (covers, figures): `assets/project-photos/`
+  - Cover: recommended 16:9, JPG or PNG. Set it as `cover:` in the project's markdown frontmatter and in its `projects.json` entry.
+- **Profile photos** (hero circle, hover cycle): `assets/about-me-photos/`
+  - Square, at least 400×400px. Add them as `.photo-slide` entries in `index.html` (search for `photo-slide`).
+- **About photo**: also `assets/about-me-photos/`, referenced in the `about-image` block in `index.html`. Portrait, 4:5 ratio, at least 600×750px.
 
 ### Add a new project
 
-1. Add an entry to `content/projects.json` (copy an existing one, bump the id and slug)
-2. Create `content/projects/project-XX.md` (copy a stub, fill it in)
-3. Add a cover image to `assets/projects/`
+1. Copy `content/projects/project-03.md` to `content/projects/{project-slug}.md` and fill it in.
+2. Add an entry to `content/projects.json` with `"slug": "{project-slug}"` (must match the markdown filename).
+3. Add the cover image to `assets/project-photos/`.
 4. Commit
+
+## Naming conventions
+
+- **Project slugs** are lowercase, hyphenated, and describe the project: `smartwear-for-connection`. The slug is used for the markdown filename, the `slug` in `projects.json`, and the start of every image name.
+- **Project images**: `{project-slug}-{description}.{ext}`, for example `smartwear-for-connection-persona-jane.png`.
+- **Profile photos**: `about-me-{description}-{year}.jpg`, for example `about-me-masters-hci-2025.jpg`.
+- Use hyphens, not spaces or underscores. Use lowercase letters.
+- Don't rename existing `ID_management_automation-*` images without also updating their references in `projects.json` and `content/projects/ID_management_automation.md`.
 
 ### Change links (LinkedIn, email)
 

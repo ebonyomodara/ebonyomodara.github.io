@@ -3,7 +3,7 @@ title: [Your project title here]
 category: [Product Design / Research / Publications]
 pills: []
 tools: []
-cover: assets/projects/project-03-cover.jpg
+cover: assets/project-photos/project-slug-cover.png
 ---
 
 ## TLDR
