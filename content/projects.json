@@ -4,7 +4,7 @@
     "slug": "ID_management_automation",
     "title": "ID Management Automation",
     "desc": "I build and deployed a family document-tracking app, with automated renewal alerts and accessible multi-device views.",
-    "category": "Product Design",
+    "category": "Live App",
     "pills": ["Product Design", "Live App"],
     "cover": "assets/project-photos/ID_management_automation-cover.png",
     "coverColor": "linear-gradient(135deg, #1B4DFF 0%, #6B8AFF 100%)",
@@ -17,7 +17,7 @@
     "desc": "Helping young language learners visualize vocabulary through generated imagery.",
     "category": "Research",
     "pills": ["Qualitative Research", "Live App", "Implementation Insights"],
-    "cover": "assets/project-photos/text_to_image_AI_app-cover.png",
+    "cover": "assets/project-photos/text-to-image-ai-app-cover.png",
     "coverColor": "linear-gradient(135deg, #FF6A00 0%, #FFB870 100%)",
     "featured": false
   },

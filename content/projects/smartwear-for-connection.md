@@ -71,6 +71,8 @@ We created two primary user personas to guide our design:
 
 Our initial concept involved a hoodie that allowed partners to send and receive voice messages and hugs via heat. We designed an accompanying mobile application to configure the hoodie's usage.
 
+![Animated walkthrough of the Lobit companion app on a phone, starting from the Get Started screen](assets/project-photos/smartwear-for-connection-app-demo.gif)
+
 To understand the user experience, we created storyboards and customer journey maps showing how the product would fit into daily life.
 
 ![Storyboard showing Jane's journey: missing her partner, wearing the hoodie while relaxing, sending voice messages, and feeling connected](assets/project-photos/smartwear-for-connection-storyboard.png)

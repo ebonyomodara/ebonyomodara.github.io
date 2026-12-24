@@ -793,10 +793,14 @@ function makeCard(p, isFeature, isSingle) {
   return a;
 }
 
-function renderProjects(items) {
+function renderProjects(items, stacked) {
   stack.innerHTML = '';
   if (!items.length) {
     stack.innerHTML = '<div class="state-msg">No projects in this category yet.</div>';
+    return;
+  }
+  if (stacked) {
+    items.forEach(p => stack.appendChild(makeCard(p, false, true)));
     return;
   }
   stack.appendChild(makeCard(items[0], true, false));
@@ -829,7 +833,7 @@ document.getElementById('filters').addEventListener('click', e => {
   if (!btn) return;
   document.querySelectorAll('.filters button').forEach(b => b.classList.remove('is-active'));
   btn.classList.add('is-active');
-  renderProjects(getFiltered(btn.dataset.cat));
+  renderProjects(getFiltered(btn.dataset.cat), btn.dataset.cat === 'Research');
 });
 
 // Feeds scroll trigger
