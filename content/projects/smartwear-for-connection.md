@@ -1,10 +1,18 @@
+---
+title: Smartwear for Connection
+category: Product Design
+pills: [Product Design, MVP]
+tools: [Figma, Miro, Arduino ESP32]
+cover: assets/project-photos/smartwear-for-connection-cover.png
+---
+
 # Smartwear for Connection
 
 **Outcomes:** MVP, Product Design  
 **Tools:** Figma, Miro  
 **TLDR:** We hacked hoodies so people wearing them could remotely experience physical connection.
 
-![Lobit final hi-fi prototype - pink hoodie with embroidered heart and star](../../../assets/project-photos/smartwear_for_connection-cover.png)
+![Lobit final hi-fi prototype - pink hoodie with embroidered heart and star](../assets/project-photos/smartwear-for-connection-cover.png)
 
 ## Project Overview
 
@@ -43,17 +51,17 @@ The identification of these problems alongside the project theme of enchantment 
 
 **Using these principles, we brainstormed insights, patterns, and design considerations** for bringing these goals to life.
 
-![Concept map showing relationships between care, love, support, connectivity, communication, and enchantment](../../assets/project-photos/smartwear-for-connection-concept-map.png)
+![Concept map showing relationships between care, love, support, connectivity, communication, and enchantment](assets/project-photos/smartwear-for-connection-concept-map.png)
 
 ## User Research & Personas
 
 We created two primary user personas to guide our design:
 
-![User Persona: Jane - 21, female university student in a long-distance relationship](../../assets/project-photos/smartwear-for-connection-persona-jane.png)
+![User Persona: Jane - 21, female university student in a long-distance relationship](assets/project-photos/smartwear-for-connection-persona-jane.png)
 
 **Jane** (21, Female) — A university student in a long-distance relationship with good technical experience and some familiarity with wearable technology. Her goals included keeping in touch with her partner, creating deeper connections, managing long-distance communication, and reducing screen time while staying connected.
 
-![User Persona: John - 27, male PhD student in a long-distance relationship](../../assets/project-photos/smartwear-for-connection-persona-john.png)
+![User Persona: John - 27, male PhD student in a long-distance relationship](assets/project-photos/smartwear-for-connection-persona-john.png)
 
 **John** (27, Male) — A PhD student in a long-distance relationship, also tech-savvy but with no prior wearable experience. His goals were to communicate regularly with his partner, feel his partner's presence, manage time between relationship and work, and reduce screen time while staying connected.
 
@@ -65,7 +73,7 @@ Our initial concept involved a hoodie that allowed partners to send and receive 
 
 To understand the user experience, we created storyboards and customer journey maps showing how the product would fit into daily life.
 
-![Storyboard showing Jane's journey: missing her partner, wearing the hoodie while relaxing, sending voice messages, and feeling connected](../../assets/project-photos/smartwear-for-connection-storyboard.png)
+![Storyboard showing Jane's journey: missing her partner, wearing the hoodie while relaxing, sending voice messages, and feeling connected](assets/project-photos/smartwear-for-connection-storyboard.png)
 
 ### User Research & Refinement
 
@@ -88,19 +96,19 @@ We conducted brief user research focusing on:
 
 We created multiple iterations:
 
-![Initial hoodie design sketch showing embedded speakers, heat-up fabric, voice message buttons, and emoji features](../../assets/project-photos/smartwear-for-connection-sketch.png)
+![Initial hoodie design sketch showing embedded speakers, heat-up fabric, voice message buttons, and emoji features](assets/project-photos/smartwear-for-connection-sketch.png)
 
 1. **Low-fidelity prototype** — Initial sketches showing sensor placement, heating, and speaker locations
 
-![Low-fidelity prototype testing - front and back hoodie with mapped sensor and heating placements](../../assets/project-photos/smartwear-for-connection-lofi-prototype-detailed.png)
+![Low-fidelity prototype testing - front and back hoodie with mapped sensor and heating placements](assets/project-photos/smartwear-for-connection-lofi-prototype-detailed.png)
 
 2. **User testing phase** — Testing to determine optimal hug sensor placement based on how users naturally hug themselves
 
-![Final lo-fi prototype - old hoodie with paper representations of sensors, heating filaments, and speaker controls](../../assets/project-photos/smartwear-for-connection-lofi-prototype.png)
+![Final lo-fi prototype - old hoodie with paper representations of sensors, heating filaments, and speaker controls](assets/project-photos/smartwear-for-connection-lofi-prototype.png)
 
 3. **Refined lo-fi prototype** — Yellow representing heating placement, blue representing sensor placement
 
-![Close-up of lo-fi prototype controls - microphone with star encasement and heat/play buttons with heart encasement](../../assets/project-photos/smartwear-for-connection-controls.png)
+![Close-up of lo-fi prototype controls - microphone with star encasement and heat/play buttons with heart encasement](assets/project-photos/smartwear-for-connection-controls.png)
 
 4. **Final lo-fi prototype** — Complete hoodie with fake sensors, heating filaments, and speakers sewn on top
 
@@ -112,9 +120,9 @@ We created multiple iterations:
 
 **The receiving prototype** included the hoodie with a vibration motor and headphones to hear voice messages.
 
-![Hi-fi prototype displaying the front and back of the final hoodie with embroidered star and heart attachments](../../assets/project-photos/smartwear-for-connection-hifi-prototype.png)
+![Hi-fi prototype displaying the front and back of the final hoodie with embroidered star and heart attachments](assets/project-photos/smartwear-for-connection-hifi-prototype.png)
 
-![Inside view of hi-fi prototype showing vibration motor and circuit board in sewn protective pouch](../../assets/project-photos/smartwear-for-connection-hifi-interior.png)
+![Inside view of hi-fi prototype showing vibration motor and circuit board in sewn protective pouch](assets/project-photos/smartwear-for-connection-hifi-interior.png)
 
 ### Hardware Architecture
 
@@ -125,7 +133,7 @@ The system used:
 - Vibration motor for haptic feedback
 - Audio module for voice recording and playback
 
-![Hardware system diagram showing data flow between sending device (pressure sensor + microphone) and receiving device (vibration motor + speakers)](../../assets/project-photos/smartwear-for-connection-hardware-diagram.png)
+![Hardware system diagram showing data flow between sending device (pressure sensor + microphone) and receiving device (vibration motor + speakers)](assets/project-photos/smartwear-for-connection-hardware-diagram.png)
 
 ## Evaluation
 
@@ -140,23 +148,23 @@ We measured outcomes using:
 - Social Presence Checklist (Networked Minds Social Presence Inventory)
 - Enchantment Adjective Checklist
 
-![Testing setup showing participant wearing the Lobit hoodie while another participant operates the sending armband](../../assets/project-photos/smartwear-for-connection-testing.png)
+![Testing setup showing participant wearing the Lobit hoodie while another participant operates the sending armband](assets/project-photos/smartwear-for-connection-testing.png)
 
 ### Key Findings
 
-![Research questionnaire and assessment tools used for evaluating social presence and enchantment](../../assets/project-photos/smartwear-for-connection-research-tools.png)
+![Research questionnaire and assessment tools used for evaluating social presence and enchantment](assets/project-photos/smartwear-for-connection-research-tools.png)
 
 **The Lobit increased users' sense of social presence**, making them feel more connected to their partners compared to smartphones.
 
-![Bar chart comparison showing Lobit outperformed phones across all social presence measures](../../assets/project-photos/smartwear-for-connection-results-social-presence.png)
+![Bar chart comparison showing Lobit outperformed phones across all social presence measures](assets/project-photos/smartwear-for-connection-results-social-presence.png)
 
 **Users experienced higher levels of enchantment** (e.g., joy, excitement, delight, energized) with Lobit than with their phones.
 
-![Spider/radar chart showing enchantment dimensions - Lobit condition (red) scored higher than phone condition (blue) across most emotional attributes](../../assets/project-photos/smartwear-for-connection-results-enchantment.png)
+![Spider/radar chart showing enchantment dimensions - Lobit condition (red) scored higher than phone condition (blue) across most emotional attributes](assets/project-photos/smartwear-for-connection-results-enchantment.png)
 
 **Higher scores in social presence correlated with higher enchantment scores**, suggesting a link between emotional connectedness and enchantment in technology.
 
-![Line graph showing positive correlation between social presence and enchantment in the Lobit condition](../../assets/project-photos/smartwear-for-connection-results-correlation.png)
+![Line graph showing positive correlation between social presence and enchantment in the Lobit condition](assets/project-photos/smartwear-for-connection-results-correlation.png)
 
 ## Reflection
 
