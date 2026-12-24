@@ -67,12 +67,12 @@
   },
   {
     "id": 7,
-    "slug": "project-07",
-    "title": "Game-based Assessments in Recruitment",
-    "desc": "Quantitative research into gamified hiring tools and their effectiveness.",
+    "slug": "game-based-assessments-in-recruitment",
+    "title": "How do job applicants experience game-based assessments?",
+    "desc": "Quantitative study on how fair applicants find game-based assessments, and how that shapes their view of the organisation.",
     "category": "Research",
     "pills": ["Quantitative Research", "Implementation Insights"],
-    "cover": "assets/project-photos/project-07-cover.jpg",
+    "cover": "assets/project-photos/game-based-assessments-in-recruitment-cover.png",
     "coverColor": "linear-gradient(135deg, #C4B5A0 0%, #E8DDD0 100%)",
     "featured": false
   },
