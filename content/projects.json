@@ -6,7 +6,7 @@
     "desc": "I build and deployed a family document-tracking app, with automated renewal alerts and accessible multi-device views.",
     "category": "Product Design",
     "pills": ["Product Design", "Live App"],
-    "cover": "assets/projects/ID_management_automation-cover.png",
+    "cover": "assets/project-photos/ID_management_automation-cover.png",
     "coverColor": "linear-gradient(135deg, #1B4DFF 0%, #6B8AFF 100%)",
     "featured": true
   },
@@ -17,7 +17,7 @@
     "desc": "Helping young language learners visualize vocabulary through generated imagery.",
     "category": "Research",
     "pills": ["Qualitative Research", "Live App", "Implementation Insights"],
-    "cover": "assets/projects/text_to_image_AI_app-cover.png",
+    "cover": "assets/project-photos/text_to_image_AI_app-cover.png",
     "coverColor": "linear-gradient(135deg, #FF6A00 0%, #FFB870 100%)",
     "featured": false
   },
@@ -28,7 +28,7 @@
     "desc": "Wearable MVP keeping families connected through subtle haptic interactions.",
     "category": "Product Design",
     "pills": ["Product Design", "MVP"],
-    "cover": "assets/projects/project-03-cover.jpg",
+    "cover": "assets/project-photos/smartwear_for_connection-cover.png",
     "coverColor": "linear-gradient(135deg, #F2A7CC 0%, #FFDBE9 100%)",
     "featured": false
   },
@@ -39,7 +39,7 @@
     "desc": "Qualitative study exploring how students integrate AI tools into academic workflows.",
     "category": "Research",
     "pills": ["Qualitative Research", "Design Insights"],
-    "cover": "assets/projects/project-04-cover.jpg",
+    "cover": "assets/project-photos/project-04-cover.jpg",
     "coverColor": "linear-gradient(135deg, #0D4D3A 0%, #4AC98B 100%)",
     "featured": false
   },
@@ -50,7 +50,7 @@
     "desc": "Editorial reports covering emerging creative technology trends.",
     "category": "Publications",
     "pills": ["Publications", "Copywriting", "Report"],
-    "cover": "assets/projects/project-05-cover.jpg",
+    "cover": "assets/project-photos/project-05-cover.jpg",
     "coverColor": "linear-gradient(135deg, #1A0B2E 0%, #8B5CF6 100%)",
     "featured": false
   },
@@ -61,7 +61,7 @@
     "desc": "Event coverage from Europe's leading immersive technology conference.",
     "category": "Publications",
     "pills": ["Publications", "Report"],
-    "cover": "assets/projects/project-06-cover.jpg",
+    "cover": "assets/project-photos/project-06-cover.jpg",
     "coverColor": "linear-gradient(135deg, #2D1854 0%, #A855F7 100%)",
     "featured": false
   },
@@ -72,7 +72,7 @@
     "desc": "Quantitative research into gamified hiring tools and their effectiveness.",
     "category": "Research",
     "pills": ["Quantitative Research", "Implementation Insights"],
-    "cover": "assets/projects/project-07-cover.jpg",
+    "cover": "assets/project-photos/project-07-cover.jpg",
     "coverColor": "linear-gradient(135deg, #C4B5A0 0%, #E8DDD0 100%)",
     "featured": false
   },
@@ -83,7 +83,7 @@
     "desc": "How gesture patterns differ across languages and influence cognitive problem-solving.",
     "category": "Research",
     "pills": ["Quantitative Research", "Cognition Insights"],
-    "cover": "assets/projects/project-08-cover.jpg",
+    "cover": "assets/project-photos/project-08-cover.jpg",
     "coverColor": "linear-gradient(135deg, #D4956B 0%, #F0C8A8 100%)",
     "featured": false
   }
