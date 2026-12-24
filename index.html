@@ -155,13 +155,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .hero__photo .photo-slide.is-active { opacity: 1; }
 .hero__photo .photo-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.hero__photo .initials {
-  font-size: 28px;
-  font-weight: 600;
-  color: var(--ink-muted);
-  user-select: none;
-}
-
 .hero h1 {
   font-size: clamp(28px, 4.5vw, 40px);
   font-weight: 600;
@@ -325,7 +318,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   overflow: hidden;
 }
 .about-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.about-image__placeholder { font-size: 14px; color: var(--ink-muted); }
 
 /* ---- What feeds the work ---- */
 .feeds-world {
@@ -612,10 +604,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   <section class="hero">
     <a href="#about" class="hero__photo-link" id="hero-photo-link">
       <div class="hero__photo" id="hero-photo">
-        <div class="photo-slide is-active" style="background:#D2CFC8;"><span class="initials">EO</span></div>
-        <div class="photo-slide" style="background:#C8B8D8;"></div>
-        <div class="photo-slide" style="background:#B8CED8;"></div>
-        <div class="photo-slide" style="background:#D8C8B8;"></div>
+        <div class="photo-slide is-active"><img src="assets/about-me-photos/about-me-masters-hci-2025.jpg" alt="Ebony Omodara at her Masters of HCI graduation"></div>
+        <div class="photo-slide"><img src="assets/about-me-photos/about-me-linkedin-2025.jpg" alt="Ebony Omodara LinkedIn photo"></div>
+        <div class="photo-slide"><img src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpg" alt="Ebony Omodara at her Bachelors of Psychology graduation"></div>
       </div>
     </a>
     <h1>Full-time tech orchestrator.</h1>
@@ -648,7 +639,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <p>Right now I'm applying that at <a href="https://team.blue" target="_blank" rel="noopener">team.blue</a>, optimizing customer care for domain and web hosting: orchestrating tech to complement human work, not replace it.</p>
     </div>
     <div class="about-image">
-      <span class="about-image__placeholder">Your photo here</span>
+      <img src="assets/about-me-photos/about-me-masters-hci-2025.jpg" alt="Ebony Omodara at her Masters of HCI graduation">
     </div>
   </div>
 </section>
@@ -750,20 +741,21 @@ const slides = photoEl.querySelectorAll('.photo-slide');
 let cycleInterval = null;
 let currentSlide = 0;
 
+function showSlide(i) {
+  slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+  currentSlide = i;
+}
 function startCycle() {
   if (cycleInterval) return;
+  showSlide(1);
   cycleInterval = setInterval(() => {
-    slides[currentSlide].classList.remove('is-active');
-    currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add('is-active');
+    showSlide(currentSlide % (slides.length - 1) + 1);
   }, 700);
 }
 function stopCycle() {
   clearInterval(cycleInterval);
   cycleInterval = null;
-  slides[currentSlide].classList.remove('is-active');
-  currentSlide = 0;
-  slides[0].classList.add('is-active');
+  showSlide(0);
 }
 photoLink.addEventListener('mouseenter', startCycle);
 photoLink.addEventListener('mouseleave', stopCycle);

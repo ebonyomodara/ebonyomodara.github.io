@@ -45,23 +45,23 @@
   },
   {
     "id": 5,
-    "slug": "project-05",
+    "slug": "creative-tech-monthly-reports",
     "title": "Creative Tech Monthly Reports",
     "desc": "Editorial reports covering emerging creative technology trends.",
     "category": "Publications",
     "pills": ["Publications", "Copywriting", "Report"],
-    "cover": "assets/project-photos/project-05-cover.jpg",
+    "cover": "assets/project-photos/creative-tech-monthly-reports-edition-23.png",
     "coverColor": "linear-gradient(135deg, #1A0B2E 0%, #8B5CF6 100%)",
     "featured": false
   },
   {
     "id": 6,
-    "slug": "project-06",
+    "slug": "immersive-tech-week",
     "title": "Immersive Tech Week",
     "desc": "Event coverage from Europe's leading immersive technology conference.",
     "category": "Publications",
     "pills": ["Publications", "Report"],
-    "cover": "assets/project-photos/project-06-cover.jpg",
+    "cover": "assets/project-photos/immersive-tech-week-cover.jpeg",
     "coverColor": "linear-gradient(135deg, #2D1854 0%, #A855F7 100%)",
     "featured": false
   },
@@ -78,12 +78,12 @@
   },
   {
     "id": 8,
-    "slug": "project-08",
-    "title": "Multilingual Gesturing and Problem-Solving",
-    "desc": "How gesture patterns differ across languages and influence cognitive problem-solving.",
+    "slug": "multilingual-gesturing-problem-solving",
+    "title": "How does multilingual gesturing impact problem-solving?",
+    "desc": "Conceptual replication on how hand gestures and language choice shape the strategies people use to solve problems.",
     "category": "Research",
     "pills": ["Quantitative Research", "Cognition Insights"],
-    "cover": "assets/project-photos/project-08-cover.jpg",
+    "cover": "assets/project-photos/multilingual-gesturing-problem-solving-cover.jpg",
     "coverColor": "linear-gradient(135deg, #D4956B 0%, #F0C8A8 100%)",
     "featured": false
   }
