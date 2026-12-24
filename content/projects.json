@@ -34,12 +34,12 @@
   },
   {
     "id": 4,
-    "slug": "project-04",
-    "title": "Investigating AI use of University students",
-    "desc": "Qualitative study exploring how students integrate AI tools into academic workflows.",
+    "slug": "how-university-students-use-ai",
+    "title": "How are university students using AI?",
+    "desc": "Qualitative study on how students use AI chatbots in school, and the design insights it produced.",
     "category": "Research",
     "pills": ["Qualitative Research", "Design Insights"],
-    "cover": "assets/project-photos/project-04-cover.jpg",
+    "cover": "assets/project-photos/how-university-students-use-ai-cover.jpg",
     "coverColor": "linear-gradient(135deg, #0D4D3A 0%, #4AC98B 100%)",
     "featured": false
   },
