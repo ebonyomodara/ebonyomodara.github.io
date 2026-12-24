@@ -12,18 +12,18 @@
   },
   {
     "id": 2,
-    "slug": "project-02",
+    "slug": "text_to_image_AI_app",
     "title": "Text-to-Image AI App",
     "desc": "Helping young language learners visualize vocabulary through generated imagery.",
     "category": "Research",
     "pills": ["Qualitative Research", "Live App", "Implementation Insights"],
-    "cover": "assets/projects/project-02-cover.jpg",
+    "cover": "assets/projects/text_to_image_AI_app-cover.png",
     "coverColor": "linear-gradient(135deg, #FF6A00 0%, #FFB870 100%)",
     "featured": false
   },
   {
     "id": 3,
-    "slug": "project-03",
+    "slug": "smartwear-for-connection",
     "title": "Smartwear for Connection",
     "desc": "Wearable MVP keeping families connected through subtle haptic interactions.",
     "category": "Product Design",
