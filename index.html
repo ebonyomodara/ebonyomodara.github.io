@@ -643,7 +643,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 }
 
 .connect__emoji {
-  width: 72px;
+  /* Same visible cup size as the coffee in What I like: that cup fills ~66% of its
+     16.7cm-wide image, the matcha fills ~93% of its own, so 16.7 x 0.66 / 0.93 = 11.85cm */
+  --u: 11.5px;
+  width: calc(11.85 * var(--u));
   height: auto;
   margin-bottom: 20px;
   display: inline-block;
@@ -651,6 +654,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   cursor: default;
   transition: transform 0.3s ease;
 }
+
+@media (max-width: 700px) { .connect__emoji { --u: 8.5px; } }
 
 .connect__emoji:hover {
   transform: scale(1.3);
