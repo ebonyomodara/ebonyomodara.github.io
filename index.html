@@ -141,19 +141,45 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   box-shadow: 0 6px 24px rgba(0,0,0,0.06);
 }
 
-.hero__photo .photo-slide {
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Satellite photos that burst out of the main photo on hover */
+.hero__orbit {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  background: var(--line);
+  z-index: 1;
+  pointer-events: none;
 }
 
-.hero__photo .photo-slide.is-active { opacity: 1; }
-.hero__photo .photo-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.orbit-photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--line);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.orbit-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.hero__photo-link:hover .orbit-photo,
+.hero__photo-link:focus-visible .orbit-photo {
+  opacity: 1;
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d), opacity 0.3s ease var(--d);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-photo,
+  .hero__photo-link:hover .orbit-photo,
+  .hero__photo-link:focus-visible .orbit-photo { transition: opacity 0.2s ease; }
+}
 
 .hero h1 {
   font-size: clamp(28px, 4.5vw, 40px);
@@ -604,14 +630,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   <section class="hero">
     <a href="#about" class="hero__photo-link" id="hero-photo-link">
       <div class="hero__photo" id="hero-photo">
-        <div class="photo-slide is-active"><img src="assets/about-me-photos/about-me-masters-hci-2025.jpg" alt="Ebony Omodara at her Masters of HCI graduation"></div>
-        <div class="photo-slide"><img src="assets/about-me-photos/about-me-linkedin-2025.jpg" alt="Ebony Omodara LinkedIn photo"></div>
-        <div class="photo-slide"><img src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpg" alt="Ebony Omodara at her Bachelors of Psychology graduation"></div>
-        <div class="photo-slide"><img src="assets/about-me-photos/about-me-trying-vr.jpg" alt="Ebony Omodara trying a VR headset"></div>
+        <img src="assets/about-me-photos/about-me-masters-hci-2025.jpg" alt="Ebony Omodara at her Masters of HCI graduation">
+      </div>
+      <div class="hero__orbit" aria-hidden="true">
+        <span class="orbit-photo" style="--x:-122px;--y:-62px;--s:64px;--d:0ms"><img src="assets/about-me-photos/about-me-linkedin-2025.jpg" alt=""></span>
+        <span class="orbit-photo" style="--x:96px;--y:-78px;--s:44px;--d:60ms"><img src="assets/about-me-photos/about-me-ux-event.jpe" alt=""></span>
+        <span class="orbit-photo" style="--x:138px;--y:10px;--s:38px;--d:120ms"><img src="assets/about-me-photos/about-me-trying-vr.jpg" alt=""></span>
+        <span class="orbit-photo" style="--x:92px;--y:78px;--s:56px;--d:180ms"><img src="assets/about-me-photos/about-me-conference.jpeg" alt=""></span>
+        <span class="orbit-photo" style="--x:-108px;--y:72px;--s:52px;--d:240ms"><img src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpe" alt=""></span>
       </div>
     </a>
-    <h1>Full-time tech orchestrator.</h1>
-    <p class="hero__sub">I research, design, and build experiences that support people's needs. Currently doing this as a Customer Support Process Designer @ <a href="https://team.blue" target="_blank" rel="noopener">team.blue</a>.</p>
+    <h1>Full-time experience designer.</h1>
+    <p class="hero__sub">I turn moments of user uncertainty into clear solutions. Currently, I'm a customer support designer at <a href="https://team.blue" target="_blank" rel="noopener">team.blue</a>, helping people reach their domain and hosting goals even when they aren't sure what's in their way.</p>
   </section>
 </div>
 
@@ -734,32 +764,6 @@ fetch('content/projects.json')
   .catch(() => {
     document.getElementById('project-stack').innerHTML = '<div class="state-msg">Could not load projects.</div>';
   });
-
-// Photo cycle
-const photoLink = document.getElementById('hero-photo-link');
-const photoEl = document.getElementById('hero-photo');
-const slides = photoEl.querySelectorAll('.photo-slide');
-let cycleInterval = null;
-let currentSlide = 0;
-
-function showSlide(i) {
-  slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
-  currentSlide = i;
-}
-function startCycle() {
-  if (cycleInterval) return;
-  showSlide(1);
-  cycleInterval = setInterval(() => {
-    showSlide(currentSlide % (slides.length - 1) + 1);
-  }, 700);
-}
-function stopCycle() {
-  clearInterval(cycleInterval);
-  cycleInterval = null;
-  showSlide(0);
-}
-photoLink.addEventListener('mouseenter', startCycle);
-photoLink.addEventListener('mouseleave', stopCycle);
 
 // Cards
 const stack = document.getElementById('project-stack');

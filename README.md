@@ -83,8 +83,8 @@ Name every image `{project-slug}-{description}.{ext}` (see Naming conventions be
 
 - **Project images** (covers, figures): `assets/project-photos/`
   - Cover: recommended 16:9, JPG or PNG. Set it as `cover:` in the project's markdown frontmatter and in its `projects.json` entry.
-- **Profile photos** (hero circle, hover cycle): `assets/about-me-photos/`
-  - Square, at least 400×400px. Add them as `.photo-slide` entries in `index.html` (search for `photo-slide`).
+- **Profile photos** (hero circle + hover satellites): `assets/about-me-photos/`
+  - Square, at least 400×400px. The main photo is inside `#hero-photo` in `index.html`. Satellite photos are `.orbit-photo` entries; each sets its offset from center (`--x`, `--y`), diameter (`--s`) and stagger delay (`--d`) inline.
 - **About photo**: also `assets/about-me-photos/`, referenced in the `about-image` block in `index.html`. Portrait, 4:5 ratio, at least 600×750px.
 
 ### Add a new project
