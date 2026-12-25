@@ -78,13 +78,24 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 }
 
 /* ---- Photo with rainbow ring ---- */
-.hero__photo-link {
-  display: block;
+.hero__avatar {
   width: 96px;
   height: 96px;
   margin: 0 auto 28px;
+  position: relative;
+  z-index: 5;
+}
+
+.hero__photo-link {
+  display: block;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   position: relative;
+  z-index: 2;
+  -webkit-touch-callout: none; /* long-press opens the photos, not the iOS image menu */
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .hero__photo-link::before {
@@ -105,15 +116,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   animation: slow-spin 6s linear infinite;
 }
 
-.hero__photo-link:hover::before,
+.hero__avatar.is-open .hero__photo-link::before,
 .hero__photo-link:active::before {
   opacity: 1;
   inset: -5px;
 }
 
 @keyframes slow-spin { to { transform: rotate(360deg); } }
-
-/* keep slow-spin available globally */
 
 .hero__photo-link::after {
   content: '';
@@ -136,14 +145,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
-.hero__photo-link:hover .hero__photo {
+.hero__avatar.is-open .hero__photo {
   transform: scale(1.15);
   box-shadow: 0 6px 24px rgba(0,0,0,0.06);
 }
 
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* Satellite photos that burst out of the main photo on hover */
+/* Satellite photos that burst out of the main photo (state set in JS) */
 .hero__orbit {
   position: absolute;
   inset: 0;
@@ -152,6 +161,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 }
 
 .orbit-photo {
+  --dx: 0px;
+  --dy: 0px;
+  --k: 1;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -163,22 +175,32 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   box-shadow: 0 4px 16px rgba(0,0,0,0.08);
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.3);
-  transition: transform 0.3s ease, opacity 0.2s ease;
+  transition: transform 0.3s ease, opacity 0.2s ease, box-shadow 0.3s ease;
 }
 
 .orbit-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.hero__photo-link:hover .orbit-photo,
-.hero__photo-link:focus-visible .orbit-photo {
+.hero__avatar.is-open .orbit-photo {
   opacity: 1;
-  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1);
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d), opacity 0.3s ease var(--d);
+  pointer-events: auto;
+  transform: translate(calc(-50% + var(--x) + var(--dx)), calc(-50% + var(--y) + var(--dy))) scale(var(--k));
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d), opacity 0.3s ease var(--d), box-shadow 0.3s ease;
+}
+
+/* Once the burst has finished, hover adjustments respond with no stagger */
+.hero__avatar.is-open.is-settled .orbit-photo {
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.3s ease, box-shadow 0.3s ease;
+}
+
+.orbit-photo.is-focus {
+  z-index: 1;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.14);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .orbit-photo,
-  .hero__photo-link:hover .orbit-photo,
-  .hero__photo-link:focus-visible .orbit-photo { transition: opacity 0.2s ease; }
+  .hero__avatar.is-open .orbit-photo,
+  .hero__avatar.is-open.is-settled .orbit-photo { transition: opacity 0.2s ease; }
 }
 
 .hero h1 {
@@ -628,18 +650,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 
 <div class="container">
   <section class="hero">
-    <a href="#about" class="hero__photo-link" id="hero-photo-link">
-      <div class="hero__photo" id="hero-photo">
-        <img src="assets/about-me-photos/about-me-masters-hci-2025.jpg" alt="Ebony Omodara at her Masters of HCI graduation">
-      </div>
+    <div class="hero__avatar" id="hero-avatar">
+      <a href="#about" class="hero__photo-link" id="hero-photo-link">
+        <div class="hero__photo">
+          <img src="assets/about-me-photos/about-me-masters-hci-2025.jpg" alt="Ebony Omodara at her Masters of HCI graduation">
+        </div>
+      </a>
       <div class="hero__orbit" aria-hidden="true">
-        <span class="orbit-photo" style="--x:-122px;--y:-62px;--s:64px;--d:0ms"><img src="assets/about-me-photos/about-me-linkedin-2025.jpg" alt=""></span>
-        <span class="orbit-photo" style="--x:96px;--y:-78px;--s:44px;--d:60ms"><img src="assets/about-me-photos/about-me-ux-event.jpe" alt=""></span>
-        <span class="orbit-photo" style="--x:138px;--y:10px;--s:38px;--d:120ms"><img src="assets/about-me-photos/about-me-trying-vr.jpg" alt=""></span>
-        <span class="orbit-photo" style="--x:92px;--y:78px;--s:56px;--d:180ms"><img src="assets/about-me-photos/about-me-conference.jpeg" alt=""></span>
-        <span class="orbit-photo" style="--x:-108px;--y:72px;--s:52px;--d:240ms"><img src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpe" alt=""></span>
+        <span class="orbit-photo" style="--x:-142px;--y:-66px;--s:78px;--d:0ms"><img src="assets/about-me-photos/about-me-linkedin-2025.jpg" alt=""></span>
+        <span class="orbit-photo" style="--x:110px;--y:-94px;--s:56px;--d:60ms"><img src="assets/about-me-photos/about-me-ux-event-2025.jpg" alt=""></span>
+        <span class="orbit-photo" style="--x:160px;--y:6px;--s:48px;--d:120ms"><img src="assets/about-me-photos/about-me-trying-vr-2024.jpg" alt=""></span>
+        <span class="orbit-photo" style="--x:108px;--y:92px;--s:70px;--d:180ms"><img src="assets/about-me-photos/about-me-tech-conference-2024.jpg" alt=""></span>
+        <span class="orbit-photo" style="--x:-126px;--y:86px;--s:66px;--d:240ms"><img src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpg" alt=""></span>
       </div>
-    </a>
+    </div>
     <h1>Full-time experience designer.</h1>
     <p class="hero__sub">I turn moments of user uncertainty into clear solutions. Currently, I'm a customer support designer at <a href="https://team.blue" target="_blank" rel="noopener">team.blue</a>, helping people reach their domain and hosting goals even when they aren't sure what's in their way.</p>
   </section>
@@ -764,6 +788,123 @@ fetch('content/projects.json')
   .catch(() => {
     document.getElementById('project-stack').innerHTML = '<div class="state-msg">Could not load projects.</div>';
   });
+
+// Hero photo: satellite photos burst out around the main photo
+(() => {
+  const avatar = document.getElementById('hero-avatar');
+  const link = document.getElementById('hero-photo-link');
+  const sats = [...avatar.querySelectorAll('.orbit-photo')];
+  const pos = sats.map(el => {
+    const cs = getComputedStyle(el);
+    return { x: parseFloat(cs.getPropertyValue('--x')), y: parseFloat(cs.getPropertyValue('--y')) };
+  });
+  const CLOSE_RADIUS = 240; // px from the photo's centre before the cluster folds away
+  const FOCUS_SCALE = 1.22, OTHER_SCALE = 0.92, PUSH = 14;
+  let settleTimer = null;
+
+  function open() {
+    if (avatar.classList.contains('is-open')) return;
+    avatar.classList.add('is-open');
+    settleTimer = setTimeout(() => avatar.classList.add('is-settled'), 800);
+  }
+  function close() {
+    clearTimeout(settleTimer);
+    unfocus();
+    avatar.classList.remove('is-open', 'is-settled');
+  }
+  function focusSat(i) {
+    sats.forEach((el, j) => {
+      el.classList.toggle('is-focus', j === i);
+      if (j === i) {
+        el.style.setProperty('--k', FOCUS_SCALE);
+        el.style.setProperty('--dx', '0px');
+        el.style.setProperty('--dy', '0px');
+        return;
+      }
+      const vx = pos[j].x - pos[i].x, vy = pos[j].y - pos[i].y;
+      const len = Math.hypot(vx, vy) || 1;
+      el.style.setProperty('--k', OTHER_SCALE);
+      el.style.setProperty('--dx', (vx / len * PUSH) + 'px');
+      el.style.setProperty('--dy', (vy / len * PUSH) + 'px');
+    });
+  }
+  function unfocus() {
+    sats.forEach(el => {
+      el.classList.remove('is-focus');
+      ['--k', '--dx', '--dy'].forEach(p => el.style.removeProperty(p));
+    });
+  }
+
+  const isMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (isMouse) {
+    link.addEventListener('mouseenter', open);
+    sats.forEach((el, i) => {
+      el.addEventListener('mouseenter', () => focusSat(i));
+      el.addEventListener('mouseleave', unfocus);
+    });
+    document.addEventListener('mousemove', e => {
+      if (!avatar.classList.contains('is-open')) return;
+      const r = link.getBoundingClientRect();
+      const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+      if (d > CLOSE_RADIUS) close();
+    }, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (avatar.classList.contains('is-open')) close();
+    }, { passive: true });
+  } else {
+    // Touch screens have no hover, and a tap goes to About, so instead:
+    // 1) burst once on load, 2) burst again on scrolling back to the top,
+    // 3) long-press the photo to open it, 4) tap a circle to enlarge it.
+    const HOLD = 2600, LONG_PRESS = 450;
+    let autoClose = null, pressTimer = null, longPressed = false;
+    let away = window.scrollY > 200;
+
+    const scheduleClose = () => { clearTimeout(autoClose); autoClose = setTimeout(close, HOLD); };
+    const burst = () => { open(); scheduleClose(); };
+
+    if (!away) setTimeout(() => { if (window.scrollY < 100) burst(); }, 900);
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > 60 && avatar.classList.contains('is-open')) close();
+      if (y > 200) away = true;
+      else if (away && y < 20) { away = false; burst(); }
+    }, { passive: true });
+
+    link.addEventListener('touchstart', () => {
+      longPressed = false;
+      pressTimer = setTimeout(() => {
+        longPressed = true;
+        clearTimeout(autoClose);
+        open();
+        if (navigator.vibrate) navigator.vibrate(10);
+      }, LONG_PRESS);
+    }, { passive: true });
+    const endPress = () => {
+      clearTimeout(pressTimer);
+      if (longPressed) scheduleClose();
+    };
+    link.addEventListener('touchend', endPress);
+    link.addEventListener('touchcancel', endPress);
+    link.addEventListener('touchmove', () => clearTimeout(pressTimer), { passive: true });
+    link.addEventListener('contextmenu', e => e.preventDefault());
+    link.addEventListener('click', e => {
+      if (longPressed) { e.preventDefault(); longPressed = false; }
+    });
+
+    sats.forEach((el, i) => el.addEventListener('click', () => {
+      el.classList.contains('is-focus') ? unfocus() : focusSat(i);
+      scheduleClose();
+    }));
+    document.addEventListener('touchstart', e => {
+      if (avatar.classList.contains('is-open') && !avatar.contains(e.target)) close();
+    }, { passive: true });
+  }
+
+  link.addEventListener('focus', () => { if (link.matches(':focus-visible')) open(); });
+  link.addEventListener('blur', close);
+})();
 
 // Cards
 const stack = document.getElementById('project-stack');
