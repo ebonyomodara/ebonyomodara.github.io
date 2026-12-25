@@ -14,7 +14,7 @@ Static portfolio site. No build step, no framework. Edit content in markdown and
 ## Folder structure
 
 ```
-index.html                   Homepage (all sections: hero, projects, about, feeds, contact)
+index.html                   Homepage (all sections: hero, projects, about (3 views), contact)
 project.html                 Template that renders any project detail page
 project-styles.css           Styles for project detail pages
 
@@ -86,6 +86,7 @@ Name every image `{project-slug}-{description}.{ext}` (see Naming conventions be
 - **Profile photos** (hero circle + hover satellites): `assets/about-me-photos/`
   - Square, at least 400×400px. The main photo is inside `#hero-avatar` in `index.html`. Satellite photos are `.orbit-photo` entries; each sets its offset from center (`--x`, `--y`), diameter (`--s`) and stagger delay (`--d`) inline. Hover behaviour (close distance, hover scale, push) is tuned at the top of the hero photo script.
 - **About photo**: also `assets/about-me-photos/`, referenced in the `about-image` block in `index.html`. Portrait, 4:5 ratio, at least 600×750px.
+- **About views**: "How I work" pills are `.skill` buttons (description in `data-desc`); "What I like" items are `.like` blocks (desktop position `--x`/`--y`, mobile `--mx`/`--my`, size `--s`). Swap each emoji for a transparent PNG with `<img src="...">` inside `.like__icon`.
 
 ### Add a new project
 
