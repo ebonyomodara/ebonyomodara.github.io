@@ -426,16 +426,21 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 @media (max-width: 700px) { .work-inner { grid-template-columns: 1fr; gap: 28px; } }
 
 .skill-cloud {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-content: flex-start;
 }
 
+/* Every pill: same text size and height; width follows the text */
 .skill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 100px;
@@ -443,14 +448,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   color: var(--ink-soft);
   cursor: default;
   white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s, box-shadow 0.2s;
+  transition: color 0.35s ease, border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
 }
-.skill--lg { font-size: 15px; padding: 9px 18px; }
-.skill--md { font-size: 13px; padding: 7px 15px; }
-.skill--sm { font-size: 12px; padding: 5px 12px; }
-.skill img { width: 1.15em; height: 1.15em; display: block; }
-.skill .emoji { font-size: 1.1em; line-height: 1; }
+.skill img { width: 15px; height: 15px; display: block; transition: filter 0.35s ease, opacity 0.35s ease; }
+.skill .emoji { font-size: 14px; line-height: 1; transition: filter 0.35s ease, opacity 0.35s ease; }
 .skill.is-active { color: var(--ink); border-color: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+
+/* While one pill is open, the rest fade back */
+.skill-cloud.has-active .skill:not(.is-active) {
+  color: var(--ink-muted);
+  background: transparent;
+  border-color: var(--line);
+}
+.skill-cloud.has-active .skill:not(.is-active) img,
+.skill-cloud.has-active .skill:not(.is-active) .emoji { filter: grayscale(1); opacity: 0.45; }
 
 .skill-desc {
   flex: 1 1 220px;
@@ -462,14 +473,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   border: 1px solid var(--ink);
   border-radius: 12px;
   padding: 10px 14px;
-  animation: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: top left;
 }
 .skill-desc--long { flex-basis: 100%; }
-
-@keyframes pop-in {
-  from { opacity: 0; transform: scale(0.92); }
-  to { opacity: 1; transform: scale(1); }
-}
 
 /* View 3: What I like */
 .likes-inner {
@@ -569,6 +575,34 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   .like__desc { max-width: 180px; }
 }
 
+/* ---- Subtle prev/next arrows for the About views ---- */
+.about-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  opacity: 0.55;
+  transform: translateY(-50%);
+  transition: opacity 0.3s ease, color 0.3s ease, transform 0.3s ease, background 0.3s ease;
+}
+.about-arrow svg { width: 18px; height: 18px; }
+.about-arrow--prev { left: max(12px, calc(50% - var(--max-w) / 2 - 56px)); }
+.about-arrow--next { right: max(12px, calc(50% - var(--max-w) / 2 - 56px)); }
+.about-arrow:hover { opacity: 1; color: var(--ink); background: rgba(0,0,0,0.04); }
+.about-arrow--prev:hover { transform: translate(-2px, -50%); }
+.about-arrow--next:hover { transform: translate(2px, -50%); }
+.about-arrow[hidden] { display: flex; opacity: 0; pointer-events: none; }
+@media (max-width: 700px) { .about-arrow { display: none !important; } }
+
 /* ---- Floating About nav pill ---- */
 .about-nav {
   position: fixed;
@@ -621,7 +655,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 @media (prefers-reduced-motion: reduce) {
   .about-track { scroll-behavior: auto; }
   .about-image, .about-image img, .like, .like__icon, .like__desc, .about-nav { transition-duration: 0.01s; }
-  .skill-desc { animation: none; }
 }
 
 /* ---- Connect ---- */
@@ -775,6 +808,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 <div class="section-fade"></div>
 
 <section class="about-section" id="about">
+  <button type="button" class="about-arrow about-arrow--prev" id="about-prev" aria-label="Previous" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+  <button type="button" class="about-arrow about-arrow--next" id="about-next" aria-label="Next">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
   <div class="about-track" id="about-track">
 
     <!-- View 1: About me -->
@@ -803,24 +842,24 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
           <p>I also keep investing in my own technical skills, so I understand what I'm designing and can work closely with the people who build it.</p>
         </div>
         <div class="skill-cloud" id="skill-cloud">
-          <button type="button" class="skill skill--lg" data-desc="Making design and implementation decisions based on evidence is my favourite part of optimising user experience. My research degree trained me in both qualitative and quantitative methods and statistical analysis, so I'm as comfortable interviewing people and mapping how they move through apps, websites and interactive tools as I am designing surveys, running A/B tests and making sense of the numbers.">User research</button>
-          <button type="button" class="skill skill--md" data-desc="Design and prototyping, from first wireframes to clickable flows."><img src="https://cdn.simpleicons.org/figma" alt="">Figma</button>
-          <button type="button" class="skill skill--sm" data-desc="Generating lots of ideas quickly, alone or with a team, then narrowing them down before committing to a direction.">Ideation</button>
-          <button type="button" class="skill skill--md" data-desc="Requirements engineering and spec-driven development for AI in customer support: turning what customers and agents need into clear specs, checking those requirements are built in properly, and designing the experience inside the AI system itself.">AI implementation</button>
-          <button type="button" class="skill skill--lg" data-desc="AI-assisted design: vibe coding, preliminary (never substitute) research, and interactive prototyping connected with my other tools. I enjoy exploring other AI models as well."><img src="https://cdn.simpleicons.org/claude" alt="">Claude</button>
-          <button type="button" class="skill skill--sm" data-desc="Designing responsive, accessible websites, including this one.">Web design</button>
-          <button type="button" class="skill skill--md" data-desc="I have a BSc in Psychology and an MSc in Human-Computer Interaction in the Netherlands. I like to keep learning beyond that: I've completed the McKinsey Forward Program and hold the Google UX Design Certificate."><span class="emoji" aria-hidden="true">🎓</span>Education</button>
-          <button type="button" class="skill skill--md" data-desc="Building personas grounded in real data, shaped by my BSc in Psychology. Extensive experience with emotional customers who are already facing a problem taught me to design for how people feel, not just what they do.">Personas</button>
-          <button type="button" class="skill skill--sm" data-desc="The basics of Python, accelerated by vibe coding."><img src="https://cdn.simpleicons.org/python" alt="">Python</button>
-          <button type="button" class="skill skill--lg" data-desc="Mapping every step, channel and feeling in a person's journey, from first visit to support ticket, to find the moments of friction worth designing for.">Journey mapping</button>
-          <button type="button" class="skill skill--sm" data-desc="Testing design alternatives with real users and letting the data, not opinions, decide which version ships.">A/B testing</button>
-          <button type="button" class="skill skill--md" data-desc="Helping users and customer support teams adapt to new systems through clear communication, training and support during the transition.">Change management</button>
-          <button type="button" class="skill skill--md" data-desc="I use GitHub for both work and play. From hosting this portfolio to my hobby of historical research, I value version control and open-source tech."><img src="https://cdn.simpleicons.org/github" alt="">GitHub</button>
-          <button type="button" class="skill skill--lg" data-desc="Designing support journeys and automations that get people to an answer faster, for customers and support agents alike.">Customer support flows</button>
-          <button type="button" class="skill skill--sm" data-desc="Designing with hardware and wearables, where the interaction leaves the screen.">Physical technology</button>
-          <button type="button" class="skill skill--md" data-desc="I love leading workshops that uncover how people really use a product and where it lets them down.">Workshop facilitation</button>
-          <button type="button" class="skill skill--md" data-desc="Building prototypes people can click, tap and test, so feedback comes from real use rather than imagination.">Interactive prototyping</button>
-          <button type="button" class="skill skill--sm" data-desc="Day-to-day expertise in domains, DNS and web hosting from designing customer care at team.blue.">Domains &amp; hosting</button>
+          <button type="button" class="skill" data-desc="Making design and implementation decisions based on evidence is my favourite part of optimising user experience. My research degree trained me in both qualitative and quantitative methods and statistical analysis, so I'm as comfortable interviewing people and mapping how they move through apps, websites and interactive tools as I am designing surveys, running A/B tests and making sense of the numbers.">User research</button>
+          <button type="button" class="skill" data-desc="Design and prototyping, from first wireframes to clickable flows."><img src="https://cdn.simpleicons.org/figma" alt="">Figma</button>
+          <button type="button" class="skill" data-desc="Generating lots of ideas quickly, alone or with a team, then narrowing them down before committing to a direction.">Ideation</button>
+          <button type="button" class="skill" data-desc="Requirements engineering and spec-driven development for AI in customer support: turning what customers and agents need into clear specs, checking those requirements are built in properly, and designing the experience inside the AI system itself.">AI implementation</button>
+          <button type="button" class="skill" data-desc="AI-assisted design: vibe coding, preliminary (never substitute) research, and interactive prototyping connected with my other tools. I enjoy exploring other AI models as well."><img src="https://cdn.simpleicons.org/claude" alt="">Claude</button>
+          <button type="button" class="skill" data-desc="Designing responsive, accessible websites, including this one.">Web design</button>
+          <button type="button" class="skill" data-desc="I have a BSc in Psychology and an MSc in Human-Computer Interaction in the Netherlands. I like to keep learning beyond that: I've completed the McKinsey Forward Program and hold the Google UX Design Certificate."><span class="emoji" aria-hidden="true">🎓</span>Education</button>
+          <button type="button" class="skill" data-desc="Building personas grounded in real data, shaped by my BSc in Psychology. Extensive experience with emotional customers who are already facing a problem taught me to design for how people feel, not just what they do.">Personas</button>
+          <button type="button" class="skill" data-desc="The basics of Python, accelerated by vibe coding."><img src="https://cdn.simpleicons.org/python" alt="">Python</button>
+          <button type="button" class="skill" data-desc="Mapping every step, channel and feeling in a person's journey, from first visit to support ticket, to find the moments of friction worth designing for.">Journey mapping</button>
+          <button type="button" class="skill" data-desc="Testing design alternatives with real users and letting the data, not opinions, decide which version ships.">A/B testing</button>
+          <button type="button" class="skill" data-desc="Helping users and customer support teams adapt to new systems through clear communication, training and support during the transition.">Change management</button>
+          <button type="button" class="skill" data-desc="I use GitHub for both work and play. From hosting this portfolio to my hobby of historical research, I value version control and open-source tech."><img src="https://cdn.simpleicons.org/github" alt="">GitHub</button>
+          <button type="button" class="skill" data-desc="Designing support journeys and automations that get people to an answer faster, for customers and support agents alike.">Customer support flows</button>
+          <button type="button" class="skill" data-desc="Designing with hardware and wearables, where the interaction leaves the screen.">Physical technology</button>
+          <button type="button" class="skill" data-desc="I love leading workshops that uncover how people really use a product and where it lets them down.">Workshop facilitation</button>
+          <button type="button" class="skill" data-desc="Building prototypes people can click, tap and test, so feedback comes from real use rather than imagination.">Interactive prototyping</button>
+          <button type="button" class="skill" data-desc="Day-to-day expertise in domains, DNS and web hosting from designing customer care at team.blue.">Domains &amp; hosting</button>
         </div>
       </div>
     </div>
@@ -1106,19 +1145,24 @@ document.getElementById('filters').addEventListener('click', e => {
 });
 
 // ---- About: three side-scrolling views + floating nav ----
-const BOUNCE = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
+const SMOOTH = 'cubic-bezier(0.22, 1, 0.36, 1)'; // fast start, long soft landing, no overshoot
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Animate elements from where they were to where a DOM change puts them (FLIP)
-function flip(els, mutate) {
+// Animate elements from where they are (even mid-animation) to where a DOM change puts them (FLIP)
+const flipAnims = new WeakMap();
+function flip(els, mutate, duration = 620) {
   const first = new Map(els.map(el => [el, el.getBoundingClientRect()]));
   mutate();
+  els.forEach(el => { const a = flipAnims.get(el); if (a) a.cancel(); });
+  if (reduceMotion) return;
   els.forEach(el => {
     const f = first.get(el), l = el.getBoundingClientRect();
     const dx = f.left - l.left, dy = f.top - l.top;
     if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
-    el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }],
-      { duration: 450, easing: BOUNCE });
+    flipAnims.set(el, el.animate(
+      [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }],
+      { duration, easing: SMOOTH }));
   });
 }
 
@@ -1134,6 +1178,8 @@ function flip(els, mutate) {
     current = i;
     fitHeight();
     navBtns.forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    document.getElementById('about-prev').hidden = i === 0;
+    document.getElementById('about-next').hidden = i === views.length - 1;
     if (seen) views.forEach((v, k) => v.classList.toggle('is-current', k === i));
   }
   const goTo = (i, instant) => track.scrollTo({ left: i * track.clientWidth, behavior: instant ? 'auto' : 'smooth' });
@@ -1155,6 +1201,9 @@ function flip(els, mutate) {
   views.forEach(v => new ResizeObserver(fitHeight).observe(v));
 
   navBtns.forEach((b, i) => b.addEventListener('click', () => goTo(i)));
+  const prev = document.getElementById('about-prev'), next = document.getElementById('about-next');
+  prev.addEventListener('click', () => goTo(Math.max(0, current - 1)));
+  next.addEventListener('click', () => goTo(Math.min(views.length - 1, current + 1)));
   addEventListener('resize', () => goTo(current, true));
 
   // Links to #about always land on the first view
@@ -1194,45 +1243,72 @@ function flip(els, mutate) {
   const desc = document.createElement('div');
   desc.className = 'skill-desc';
   desc.setAttribute('aria-live', 'polite');
-  let active = null, lockUntil = 0, hideTimer = null, pt = null;
+  let active = null, lockUntil = 0, hideTimer = null, intentTimer = null, pending = null;
+
+  // Fade the outgoing description out where it stood, instead of letting it vanish
+  function ghostOut() {
+    if (!desc.isConnected || reduceMotion) return;
+    const g = desc.cloneNode(true);
+    g.removeAttribute('aria-live');
+    Object.assign(g.style, {
+      position: 'absolute', left: desc.offsetLeft + 'px', top: desc.offsetTop + 'px',
+      width: desc.offsetWidth + 'px', margin: 0, pointerEvents: 'none'
+    });
+    cloud.appendChild(g);
+    g.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.97)' }],
+      { duration: 220, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove();
+  }
 
   function show(pill) {
     clearTimeout(hideTimer);
     if (pill === active) return;
+    ghostOut();
     flip(pills, () => {
       if (active) active.classList.remove('is-active');
       desc.textContent = pill.dataset.desc;
       desc.classList.toggle('skill-desc--long', pill.dataset.desc.length > 160);
       pill.after(desc);
       pill.classList.add('is-active');
+      cloud.classList.add('has-active');
       active = pill;
     });
-    desc.style.animation = 'none'; void desc.offsetWidth; desc.style.animation = '';
-    settle();
+    if (!reduceMotion) {
+      desc.animate([{ opacity: 0, transform: 'translateY(6px) scale(0.98)' }, { opacity: 1, transform: 'none' }],
+        { duration: 480, delay: 90, easing: SMOOTH, fill: 'backwards' });
+    }
+    lockUntil = performance.now() + 320;
   }
   function hide() {
+    clearTimeout(intentTimer);
     if (!active) return;
-    flip(pills, () => { desc.remove(); active.classList.remove('is-active'); active = null; });
-    settle();
-  }
-  // While pills are moving, ignore hovers; afterwards pick up whatever is under the cursor
-  function settle() {
-    lockUntil = performance.now() + 460;
-    setTimeout(() => {
-      if (!finePointer || !pt) return;
-      const el = document.elementFromPoint(pt.x, pt.y);
-      const pill = el && el.closest('.skill');
-      if (pill && cloud.contains(pill) && pill !== active) show(pill);
-    }, 480);
+    ghostOut();
+    flip(pills, () => {
+      desc.remove();
+      active.classList.remove('is-active');
+      cloud.classList.remove('has-active');
+      active = null;
+    });
+    lockUntil = performance.now() + 320;
   }
 
   if (finePointer) {
-    cloud.addEventListener('mousemove', e => { pt = { x: e.clientX, y: e.clientY }; });
-    pills.forEach(p => p.addEventListener('mouseenter', () => {
-      if (performance.now() >= lockUntil) show(p);
-    }));
-    cloud.addEventListener('mouseenter', () => clearTimeout(hideTimer));
-    cloud.addEventListener('mouseleave', () => { pt = null; hideTimer = setTimeout(hide, 180); });
+    // Hover intent: a pill has to stay under the cursor briefly before the layout changes,
+    // so sweeping across the cloud doesn't set off a chain of reshuffles
+    cloud.addEventListener('mousemove', e => {
+      clearTimeout(hideTimer);
+      const pill = e.target.closest('.skill');
+      if (!pill || pill === active) { if (!pill) { pending = null; clearTimeout(intentTimer); } return; }
+      if (pill === pending) return;
+      pending = pill;
+      clearTimeout(intentTimer);
+      const wait = Math.max(110, lockUntil - performance.now());
+      intentTimer = setTimeout(() => { if (pending === pill) { pending = null; show(pill); } }, wait);
+    });
+    cloud.addEventListener('mouseleave', () => {
+      pending = null;
+      clearTimeout(intentTimer);
+      hideTimer = setTimeout(hide, 220);
+    });
   }
   pills.forEach(p => {
     p.addEventListener('click', () => (p === active && !finePointer) ? hide() : show(p));
