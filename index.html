@@ -145,8 +145,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
+.hero__photo-link {
+  transform: translate(var(--mdx, 0px), var(--mdy, 0px));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .hero__avatar.is-open .hero__photo {
-  transform: scale(1.15);
+  transform: scale(var(--mk, 1.15));
   box-shadow: 0 6px 24px rgba(0,0,0,0.06);
 }
 
@@ -512,9 +517,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .likes-inner > p { font-size: 14px; color: var(--ink-muted); }
 
 .likes-field {
-  --u: 10.5px; /* pixels per real-world centimetre */
+  --u: 11.5px; /* pixels per real-world centimetre */
   position: relative;
-  height: 460px;
+  height: 500px;
   margin-top: 24px;
 }
 
@@ -550,6 +555,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   transform: rotate(var(--r, 0deg));
   pointer-events: none;
 }
+.like__icon--board img { border-radius: 3px; }
 .like__icon--book img { border-radius: 2px 4px 4px 2px; box-shadow: inset 3px 0 0 rgba(0,0,0,0.15); }
 .like.is-active .like__icon { transform: scale(1.08) rotate(-3deg); filter: drop-shadow(0 14px 18px rgba(0,0,0,0.18)); }
 
@@ -590,7 +596,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .like__btn:hover { background: #333; }
 
 @media (max-width: 700px) {
-  .likes-field { height: 560px; --u: 6.5px; }
+  .likes-field { height: 520px; --u: 7px; }
   .like { left: var(--mx); top: var(--my); }
   .like__desc { max-width: 180px; }
 }
@@ -890,31 +896,31 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
         <h2>What I like</h2>
         <p>Hover over (or tap) an item to learn more.</p>
         <div class="likes-field" id="likes-field">
-          <div class="like" style="--x:14%;--y:32%;--mx:22%;--my:11%;--w:12.4">
+          <div class="like" style="--x:17%;--y:30%;--mx:22%;--my:13%;--w:12.4">
             <button type="button" class="like__icon like__icon--book" aria-label="Book"><img src="assets/what-i-like-photos/what-i-like-book.jpg" alt="Women's Liberation and the African Freedom Struggle by Thomas Sankara"></button>
             <div class="like__desc">I love reading. Right now I'm reading <em>Women's Liberation and the African Freedom Struggle</em> by Thomas Sankara.</div>
           </div>
-          <div class="like" style="--x:35%;--y:20%;--mx:76%;--my:12%;--w:8.9">
-            <button type="button" class="like__icon" aria-label="Chess queen"><img src="assets/what-i-like-photos/what-i-like-chess-queen.png" alt="Wooden chess queen"></button>
+          <div class="like" style="--x:48%;--y:25%;--mx:72%;--my:13%;--w:18">
+            <button type="button" class="like__icon like__icon--board" aria-label="Chess board"><img src="assets/what-i-like-photos/what-i-like-chess-board.jpg" alt="Wooden chess board set up for a game, seen from above"></button>
             <div class="like__desc">On a 100+ day streak of practising chess, and enjoying every game.</div>
           </div>
-          <div class="like" style="--x:51%;--y:44%;--mx:26%;--my:33%;--w:3.8;--min:30px">
+          <div class="like" style="--x:44%;--y:60%;--mx:24%;--my:39%;--w:8.5">
             <button type="button" class="like__icon" aria-label="Canada and Netherlands flag pin"><img src="assets/what-i-like-photos/what-i-like-canada-netherlands-pin.webp" alt="Crossed Canadian and Dutch flag pin"></button>
             <div class="like__desc">Learning Dutch. I'm Canadian, I've lived in the Netherlands for many years (and have Dutch citizenship), and I love it here, so it's well past time. My understanding is okay; speaking is my focus now.</div>
           </div>
-          <div class="like" style="--x:71%;--y:27%;--mx:70%;--my:37%;--w:16.7">
+          <div class="like" style="--x:80%;--y:32%;--mx:72%;--my:40%;--w:16.7">
             <button type="button" class="like__icon" aria-label="Coffee cup"><img src="assets/what-i-like-photos/what-i-like-coffee-cup.webp" alt="Cup of black coffee from above"></button>
             <div class="like__desc">Caffeine lover. Homebrewed coffee, matcha and English breakfast tea are the quickest way to my heart (and to the office).</div>
           </div>
-          <div class="like" style="--x:30%;--y:74%;--mx:30%;--my:61%;--w:20">
+          <div class="like" style="--x:20%;--y:74%;--mx:27%;--my:65%;--w:20">
             <button type="button" class="like__icon" aria-label="Crochet hook and yarn"><img src="assets/what-i-like-photos/what-i-like-crochet.avif" alt="Crochet hook and balls of yellow yarn"></button>
             <div class="like__desc">My favourite movie-watching sport is crocheting.</div>
           </div>
-          <div class="like" style="--x:58%;--y:78%;--mx:76%;--my:63%;--w:6.9;--min:34px">
+          <div class="like" style="--x:53%;--y:84%;--mx:76%;--my:64%;--w:6.9;--min:40px">
             <button type="button" class="like__icon" aria-label="Arduino board"><img src="assets/what-i-like-photos/what-i-like-arduino.png" alt="Arduino Uno board"></button>
             <div class="like__desc">Physical computing is my next hobby. I've tinkered with Arduino boards before and want to pick it back up.</div>
           </div>
-          <div class="like" style="--x:86%;--y:66%;--mx:68%;--my:87%;--w:14;--r:62deg">
+          <div class="like" style="--x:78%;--y:72%;--mx:68%;--my:87%;--w:14;--r:62deg">
             <button type="button" class="like__icon" aria-label="Pencil"><img src="assets/what-i-like-photos/what-i-like-pencil.webp" alt="Pencil"></button>
             <div class="like__desc">Connect with me on LinkedIn, even just for a chat.<br><a href="#" class="like__btn" target="_blank" rel="noopener">LinkedIn ↗</a></div>
           </div>
@@ -988,7 +994,8 @@ fetch('content/projects.json')
   });
   const CLOSE_RADIUS = 220; // px from the photo's centre before the cluster folds away
   const FOCUS_SCALE = 1.4, OTHER_SCALE = 0.9, PUSH = 20, LIFT = 12;
-  let settleTimer = null;
+  const MAIN_PUSH = 10, MAIN_SCALE = 1.08; // main photo steps aside and shrinks a touch for a hovered circle
+  let settleTimer = null, intro = false, introTimer = null;
 
   function open() {
     if (avatar.classList.contains('is-open')) return;
@@ -997,15 +1004,20 @@ fetch('content/projects.json')
   }
   function close() {
     clearTimeout(settleTimer);
+    clearTimeout(introTimer);
+    intro = false;
     unfocus();
     avatar.classList.remove('is-open', 'is-settled');
   }
   function focusSat(i) {
+    const l = Math.hypot(pos[i].x, pos[i].y) || 1;
+    avatar.style.setProperty('--mdx', (-pos[i].x / l * MAIN_PUSH) + 'px');
+    avatar.style.setProperty('--mdy', (-pos[i].y / l * MAIN_PUSH) + 'px');
+    avatar.style.setProperty('--mk', MAIN_SCALE);
     sats.forEach((el, j) => {
       el.classList.toggle('is-focus', j === i);
       if (j === i) {
         // nudge the enlarged circle outward so it doesn't cover the main photo
-        const l = Math.hypot(pos[i].x, pos[i].y) || 1;
         el.style.setProperty('--k', FOCUS_SCALE);
         el.style.setProperty('--dx', (pos[i].x / l * LIFT) + 'px');
         el.style.setProperty('--dy', (pos[i].y / l * LIFT) + 'px');
@@ -1019,6 +1031,7 @@ fetch('content/projects.json')
     });
   }
   function unfocus() {
+    ['--mdx', '--mdy', '--mk'].forEach(p => avatar.style.removeProperty(p));
     sats.forEach(el => {
       el.classList.remove('is-focus');
       ['--k', '--dx', '--dy'].forEach(p => el.style.removeProperty(p));
@@ -1028,13 +1041,24 @@ fetch('content/projects.json')
   const isMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (isMouse) {
-    link.addEventListener('mouseenter', open);
+    // Show the cluster once on load: burst (~0.8s), hold about a second, fold away.
+    // Hovering during the intro hands control to the visitor, so it stays open.
+    if (window.scrollY < 100) {
+      setTimeout(() => {
+        if (window.scrollY >= 100 || avatar.classList.contains('is-open')) return;
+        open();
+        intro = true;
+        introTimer = setTimeout(close, 1800);
+      }, 600);
+    }
+    const takeOver = () => { intro = false; clearTimeout(introTimer); };
+    link.addEventListener('mouseenter', () => { takeOver(); open(); });
     sats.forEach((el, i) => {
-      el.addEventListener('mouseenter', () => focusSat(i));
+      el.addEventListener('mouseenter', () => { takeOver(); focusSat(i); });
       el.addEventListener('mouseleave', unfocus);
     });
     document.addEventListener('mousemove', e => {
-      if (!avatar.classList.contains('is-open')) return;
+      if (!avatar.classList.contains('is-open') || intro) return;
       const r = link.getBoundingClientRect();
       const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
       if (d > CLOSE_RADIUS) close();
@@ -1368,9 +1392,9 @@ function flip(els, mutate, duration = 620) {
       const reach = zoneR + oR + 24;
       const push = Math.min(140, Math.max(8, (reach - dist) * 0.85));
       // keep pushed items inside the field
-      const m = 28;
-      const nx = Math.min(field.clientWidth - m, Math.max(m, o.offsetLeft + vx / dist * push));
-      const ny = Math.min(field.clientHeight - m, Math.max(m, o.offsetTop + vy / dist * push));
+      const mx = o.offsetWidth / 2, my = o.offsetHeight / 2; // keep the whole object, not just its centre, inside
+      const nx = Math.min(field.clientWidth - mx, Math.max(mx, o.offsetLeft + vx / dist * push));
+      const ny = Math.min(field.clientHeight - my, Math.max(my, o.offsetTop + vy / dist * push));
       o.style.setProperty('--dx', (nx - o.offsetLeft) + 'px');
       o.style.setProperty('--dy', (ny - o.offsetTop) + 'px');
       o.style.setProperty('--k', dist < reach ? 0.88 : 0.95);
