@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ebony Omodara</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap" rel="stylesheet">
@@ -246,22 +248,55 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 
 .projects__head h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 
-.filters { display: flex; gap: 6px; flex-wrap: wrap; }
-
-.filters button {
-  background: none;
-  border: 1px solid transparent;
-  font-family: var(--font);
-  font-size: 13px;
-  color: var(--ink-muted);
-  cursor: pointer;
-  padding: 5px 14px;
+/* Category switcher: same pill styling as the floating About nav */
+.filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
   border-radius: 100px;
-  transition: all 0.15s;
+  background: var(--bg);
+  border: 1px solid var(--line);
 }
 
-.filters button.is-active { color: var(--ink); border-color: var(--ink); }
-.filters button:not(.is-active):hover { color: var(--ink-soft); border-color: var(--line); }
+.filters button {
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 100px;
+  background: none;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.filters button:hover { color: var(--ink); }
+.filters button.is-active { background: var(--ink); color: var(--bg); }
+
+/* Categories sit side by side and scroll sideways */
+.project-track {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  transition: height 0.4s ease;
+  /* room for the cards' hover lift so it isn't clipped */
+  padding-top: 6px;
+  margin-top: -6px;
+}
+.project-track::-webkit-scrollbar { display: none; }
+.project-panel {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+@media (prefers-reduced-motion: reduce) { .project-track { scroll-behavior: auto; } }
 
 /* ---- Cards ---- */
 .project-stack { display: flex; flex-direction: column; gap: 24px; }
@@ -331,16 +366,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   content: '';
   position: absolute;
   inset: 0;
+  background-color: #EFEEE8;
   background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    linear-gradient(rgba(220,219,213,0.75) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220,219,213,0.75) 1px, transparent 1px);
   background-size: 28px 28px;
+  /* fade the tint and grid out at the top and bottom so it blends into the sections around it */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
   opacity: 0;
   transition: opacity 0.8s ease;
   pointer-events: none;
 }
-.about-section[data-view="2"] { background-color: #EFEEE8; }
-.about-section[data-view="2"]::before { opacity: 0.7; }
+.about-section[data-view="2"]::before { opacity: 1; }
 .about-track { position: relative; z-index: 1; }
 
 .about-track {
@@ -445,8 +483,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .about-image:hover::after { opacity: 1; }
 
 /* View 2: How I work */
-.work-inner { align-items: start; grid-template-columns: 5fr 6fr; }
-@media (max-width: 700px) { .work-inner { grid-template-columns: 1fr; gap: 28px; } }
+/* Title on its own row so the pills start level with the body text, not the title */
+.work-inner {
+  align-items: start;
+  grid-template-columns: 5fr 6fr;
+  grid-template-areas: "title ." "text pills";
+  gap: 0 48px;
+}
+.work-title {
+  grid-area: title;
+  font-size: clamp(24px, 3.8vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+  color: var(--ink);
+}
+.work-inner .about-text { grid-area: text; }
+.work-inner .skill-cloud { grid-area: pills; }
+@media (max-width: 700px) {
+  .work-inner { grid-template-columns: 1fr; grid-template-areas: "title" "text" "pills"; }
+  .work-inner .skill-cloud { margin-top: 12px; }
+}
 
 .skill-cloud {
   position: relative;
@@ -575,12 +632,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   padding: 10px 14px;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-50%) scale(0.92);
+  transform: translate(var(--sx, 0px), -50%) scale(0.92);
   transform-origin: left center;
   transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .like--left .like__desc { left: auto; right: calc(100% + 10px); transform-origin: right center; }
-.like.is-active .like__desc { opacity: 1; pointer-events: auto; transform: translateY(-50%) scale(1); }
+.like.is-active .like__desc { opacity: 1; pointer-events: auto; transform: translate(var(--sx, 0px), -50%) scale(1); }
 
 .like__btn {
   display: inline-block;
@@ -596,7 +653,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .like__btn:hover { background: #333; }
 
 @media (max-width: 700px) {
-  .likes-field { height: 520px; --u: 7px; }
+  .likes-field { height: 500px; --u: 8.5px; }
   .like { left: var(--mx); top: var(--my); }
   .like__desc { max-width: 180px; }
 }
@@ -827,7 +884,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
         <button data-cat="Publications">Publications</button>
       </div>
     </div>
-    <div class="project-stack" id="project-stack"></div>
+    <div class="project-track" id="project-track"></div>
   </section>
 </div>
 
@@ -861,8 +918,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
     <!-- View 2: How I work -->
     <div class="about-view" id="how-i-work" data-label="How I work">
       <div class="about-inner work-inner">
+        <h2 class="work-title">How I work</h2>
         <div class="about-text">
-          <h2>How I work</h2>
           <p>I start with people: what they're trying to do, where they get stuck, and what the evidence says. From there I move between research, design and build until the solution actually fits.</p>
           <p>I use AI alongside my creativity, never in place of it. It helps me prototype faster, explore more directions and take on the repetitive parts, which leaves more room for judgement and craft.</p>
           <p>I also keep investing in my own technical skills, so I understand what I'm designing and can work closely with the people who build it.</p>
@@ -896,31 +953,31 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
         <h2>What I like</h2>
         <p>Hover over (or tap) an item to learn more.</p>
         <div class="likes-field" id="likes-field">
-          <div class="like" style="--x:17%;--y:30%;--mx:22%;--my:13%;--w:12.4">
+          <div class="like" style="--x:17%;--y:30%;--mx:27%;--my:16%;--w:12.4;--r:-5deg">
             <button type="button" class="like__icon like__icon--book" aria-label="Book"><img src="assets/what-i-like-photos/what-i-like-book.jpg" alt="Women's Liberation and the African Freedom Struggle by Thomas Sankara"></button>
             <div class="like__desc">I love reading. Right now I'm reading <em>Women's Liberation and the African Freedom Struggle</em> by Thomas Sankara.</div>
           </div>
-          <div class="like" style="--x:48%;--y:25%;--mx:72%;--my:13%;--w:18">
+          <div class="like" style="--x:48%;--y:25%;--mx:73%;--my:17%;--w:18">
             <button type="button" class="like__icon like__icon--board" aria-label="Chess board"><img src="assets/what-i-like-photos/what-i-like-chess-board.jpg" alt="Wooden chess board set up for a game, seen from above"></button>
             <div class="like__desc">On a 100+ day streak of practising chess, and enjoying every game.</div>
           </div>
-          <div class="like" style="--x:44%;--y:60%;--mx:24%;--my:39%;--w:8.5">
+          <div class="like" style="--x:44%;--y:60%;--mx:26%;--my:43%;--w:8.5;--r:9deg">
             <button type="button" class="like__icon" aria-label="Canada and Netherlands flag pin"><img src="assets/what-i-like-photos/what-i-like-canada-netherlands-pin.webp" alt="Crossed Canadian and Dutch flag pin"></button>
             <div class="like__desc">Learning Dutch. I'm Canadian, I've lived in the Netherlands for many years (and have Dutch citizenship), and I love it here, so it's well past time. My understanding is okay; speaking is my focus now.</div>
           </div>
-          <div class="like" style="--x:80%;--y:32%;--mx:72%;--my:40%;--w:16.7">
+          <div class="like" style="--x:80%;--y:32%;--mx:71%;--my:47%;--w:16.7;--r:12deg">
             <button type="button" class="like__icon" aria-label="Coffee cup"><img src="assets/what-i-like-photos/what-i-like-coffee-cup.webp" alt="Cup of black coffee from above"></button>
             <div class="like__desc">Caffeine lover. Homebrewed coffee, matcha and English breakfast tea are the quickest way to my heart (and to the office).</div>
           </div>
-          <div class="like" style="--x:20%;--y:74%;--mx:27%;--my:65%;--w:20">
+          <div class="like" style="--x:20%;--y:74%;--mx:30%;--my:69%;--w:20;--r:-7deg">
             <button type="button" class="like__icon" aria-label="Crochet hook and yarn"><img src="assets/what-i-like-photos/what-i-like-crochet.avif" alt="Crochet hook and balls of yellow yarn"></button>
             <div class="like__desc">My favourite movie-watching sport is crocheting.</div>
           </div>
-          <div class="like" style="--x:53%;--y:84%;--mx:76%;--my:64%;--w:6.9;--min:40px">
+          <div class="like" style="--x:53%;--y:84%;--mx:77%;--my:69%;--w:6.9;--min:40px;--r:6deg">
             <button type="button" class="like__icon" aria-label="Arduino board"><img src="assets/what-i-like-photos/what-i-like-arduino.png" alt="Arduino Uno board"></button>
             <div class="like__desc">Physical computing is my next hobby. I've tinkered with Arduino boards before and want to pick it back up.</div>
           </div>
-          <div class="like" style="--x:78%;--y:72%;--mx:68%;--my:87%;--w:14;--r:62deg">
+          <div class="like" style="--x:78%;--y:72%;--mx:54%;--my:88%;--w:14;--r:62deg">
             <button type="button" class="like__icon" aria-label="Pencil"><img src="assets/what-i-like-photos/what-i-like-pencil.webp" alt="Pencil"></button>
             <div class="like__desc">Connect with me on LinkedIn, even just for a chat.<br><a href="#" class="like__btn" target="_blank" rel="noopener">LinkedIn ↗</a></div>
           </div>
@@ -972,16 +1029,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 
 <script>
 let projects = [];
-
-fetch('content/projects.json')
-  .then(res => res.json())
-  .then(data => {
-    projects = data;
-    renderProjects(getFiltered('Featured'));
-  })
-  .catch(() => {
-    document.getElementById('project-stack').innerHTML = '<div class="state-msg">Could not load projects.</div>';
-  });
+const SMOOTH = 'cubic-bezier(0.22, 1, 0.36, 1)'; // fast start, long soft landing, no overshoot
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Hero photo: satellite photos burst out around the main photo
 (() => {
@@ -1041,14 +1091,14 @@ fetch('content/projects.json')
   const isMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (isMouse) {
-    // Show the cluster once on load: burst (~0.8s), hold about a second, fold away.
+    // Show the cluster once on load: open for under a second, then fold away.
     // Hovering during the intro hands control to the visitor, so it stays open.
     if (window.scrollY < 100) {
       setTimeout(() => {
         if (window.scrollY >= 100 || avatar.classList.contains('is-open')) return;
         open();
         intro = true;
-        introTimer = setTimeout(close, 1800);
+        introTimer = setTimeout(close, 900);
       }, 600);
     }
     const takeOver = () => { intro = false; clearTimeout(introTimer); };
@@ -1070,7 +1120,7 @@ fetch('content/projects.json')
     // Touch screens have no hover, and a tap goes to About, so instead:
     // 1) burst once on load, 2) burst again on scrolling back to the top,
     // 3) long-press the photo to open it, 4) tap a circle to enlarge it.
-    const HOLD = 2600, LONG_PRESS = 450;
+    const HOLD = 1300, LONG_PRESS = 450;
     let autoClose = null, pressTimer = null, longPressed = false;
     let away = window.scrollY > 200;
 
@@ -1120,9 +1170,7 @@ fetch('content/projects.json')
   link.addEventListener('blur', close);
 })();
 
-// Cards
-const stack = document.getElementById('project-stack');
-
+// ---- Projects: one panel per category, scrolled sideways ----
 function makeCard(p, isFeature, isSingle) {
   const a = document.createElement('a');
   a.href = 'project.html?slug=' + p.slug;
@@ -1145,7 +1193,7 @@ function makeCard(p, isFeature, isSingle) {
   return a;
 }
 
-function renderProjects(items, stacked) {
+function renderProjects(stack, items, stacked) {
   stack.innerHTML = '';
   if (!items.length) {
     stack.innerHTML = '<div class="state-msg">No projects in this category yet.</div>';
@@ -1173,25 +1221,68 @@ function renderProjects(items, stacked) {
   }
 }
 
-// Default: show Featured
 function getFiltered(cat) {
   if (cat === 'Featured') return projects.filter(p => p.featured);
   return projects.filter(p => p.category === cat);
 }
 
-// Filters
-document.getElementById('filters').addEventListener('click', e => {
-  const btn = e.target.closest('button');
-  if (!btn) return;
-  document.querySelectorAll('.filters button').forEach(b => b.classList.remove('is-active'));
-  btn.classList.add('is-active');
-  renderProjects(getFiltered(btn.dataset.cat), btn.dataset.cat === 'Research');
-});
+(() => {
+  const track = document.getElementById('project-track');
+  const buttons = [...document.querySelectorAll('#filters button')];
+  let panels = [], current = 0;
+
+  function fitHeight() {
+    if (panels[current]) track.style.height = (panels[current].offsetHeight + 6) + 'px';
+  }
+  function setCurrent(i) {
+    current = i;
+    buttons.forEach((b, k) => b.classList.toggle('is-active', k === i));
+    fitHeight();
+  }
+
+  // One panel per filter button, in the same order
+  panels = buttons.map(b => {
+    const panel = document.createElement('div');
+    panel.className = 'project-panel';
+    panel.setAttribute('aria-label', b.dataset.cat);
+    const stack = document.createElement('div');
+    stack.className = 'project-stack';
+    panel.appendChild(stack);
+    track.appendChild(panel);
+    new ResizeObserver(fitHeight).observe(panel);
+    return panel;
+  });
+
+  fetch('content/projects.json')
+    .then(res => res.json())
+    .then(data => {
+      projects = data;
+      buttons.forEach((b, i) => renderProjects(panels[i].firstChild, getFiltered(b.dataset.cat), b.dataset.cat === 'Research'));
+      fitHeight();
+    })
+    .catch(() => {
+      panels[0].firstChild.innerHTML = '<div class="state-msg">Could not load projects.</div>';
+    });
+
+  buttons.forEach((b, i) => b.addEventListener('click', () => {
+    track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+    setCurrent(i);
+  }));
+
+  let ticking = false;
+  track.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== current) setCurrent(i);
+    });
+  }, { passive: true });
+  addEventListener('resize', () => { track.scrollTo({ left: current * track.clientWidth, behavior: 'auto' }); fitHeight(); });
+})();
 
 // ---- About: three side-scrolling views + floating nav ----
-const SMOOTH = 'cubic-bezier(0.22, 1, 0.36, 1)'; // fast start, long soft landing, no overshoot
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Animate elements from where they are (even mid-animation) to where a DOM change puts them (FLIP)
 const flipAnims = new WeakMap();
@@ -1374,15 +1465,23 @@ function flip(els, mutate, duration = 620) {
     if (active) active.classList.remove('is-active');
     active = like;
     const cx = like.offsetLeft, cy = like.offsetTop; // centre (box is translated -50%)
-    const left = cx > field.clientWidth / 2;
+    const W = field.clientWidth, pad = 4;
+    const d = like.querySelector('.like__desc');
+    const iw = like.offsetWidth / 2, dW = d.offsetWidth;
+    // Prefer the side with more room; if the description fits on neither, slide it back on screen
+    const fitsLeft = cx - iw - 10 - dW >= pad, fitsRight = cx + iw + 10 + dW <= W - pad;
+    let left = cx > W / 2;
+    if (left && !fitsLeft && fitsRight) left = false;
+    else if (!left && !fitsRight && fitsLeft) left = true;
+    const edge = left ? cx - iw - 10 - dW : cx + iw + 10 + dW;
+    const sx = left ? Math.max(0, pad - edge) : Math.min(0, W - pad - edge);
+    d.style.setProperty('--sx', sx + 'px');
     like.classList.toggle('like--left', left);
     like.classList.add('is-active');
     field.classList.add('has-active');
 
     // Treat icon + description as one zone and push the other items out of it
-    const d = like.querySelector('.like__desc');
-    const iw = like.offsetWidth / 2;
-    const zx = cx + (left ? -1 : 1) * (iw + 10 + d.offsetWidth / 2);
+    const zx = cx + sx + (left ? -1 : 1) * (iw + 10 + dW / 2);
     const zoneR = Math.max(iw + 5 + d.offsetWidth / 2, d.offsetHeight / 2);
     likes.forEach(o => {
       if (o === like) { ['--dx', '--dy', '--k'].forEach(p => o.style.removeProperty(p)); return; }
