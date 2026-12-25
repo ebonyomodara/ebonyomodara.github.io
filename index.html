@@ -563,21 +563,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 80px var(--page-px) 120px;
-  text-align: center;
 }
-.likes-inner h2 {
+/* Title sits top-left, where the other views put theirs; the objects are arranged around it */
+.likes-title { position: absolute; left: 0; top: 48px; max-width: 260px; }
+.likes-title h2 {
   font-size: clamp(24px, 3.8vw, 32px);
   font-weight: 600;
   letter-spacing: -0.025em;
   margin-bottom: 8px;
+  color: var(--ink);
 }
-.likes-inner > p { font-size: 14px; color: var(--ink-muted); }
+.likes-title p { font-size: 14px; color: var(--ink-muted); }
 
 .likes-field {
   --u: 11.5px; /* pixels per real-world centimetre */
   position: relative;
-  height: 500px;
-  margin-top: 24px;
+  height: 560px;
 }
 
 .like {
@@ -653,7 +654,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .like__btn:hover { background: #333; }
 
 @media (max-width: 700px) {
-  .likes-field { height: 500px; --u: 8.5px; }
+  .likes-field { height: 600px; --u: 8.5px; }
+  .likes-title { top: 0; }
   .like { left: var(--mx); top: var(--my); }
   .like__desc { max-width: 180px; }
 }
@@ -752,9 +754,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 }
 
 .connect__emoji {
-  font-size: 48px;
+  width: 72px;
+  height: auto;
   margin-bottom: 20px;
   display: inline-block;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
   cursor: default;
   transition: transform 0.3s ease;
 }
@@ -950,35 +954,37 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
     <!-- View 3: What I like. Images are sized to real life: --w is the image's width in cm, scaled by --u -->
     <div class="about-view" id="what-i-like" data-label="What I like">
       <div class="likes-inner">
-        <h2>What I like</h2>
-        <p>Hover over (or tap) an item to learn more.</p>
         <div class="likes-field" id="likes-field">
-          <div class="like" style="--x:17%;--y:30%;--mx:27%;--my:16%;--w:12.4;--r:-5deg">
-            <button type="button" class="like__icon like__icon--book" aria-label="Book"><img src="assets/what-i-like-photos/what-i-like-book.jpg" alt="Women's Liberation and the African Freedom Struggle by Thomas Sankara"></button>
-            <div class="like__desc">I love reading. Right now I'm reading <em>Women's Liberation and the African Freedom Struggle</em> by Thomas Sankara.</div>
+          <div class="likes-title">
+            <h2>What I like</h2>
+            <p>Hover over (or tap) an item to learn more.</p>
           </div>
-          <div class="like" style="--x:48%;--y:25%;--mx:73%;--my:17%;--w:18">
+          <div class="like" style="--x:14%;--y:50%;--mx:27%;--my:30%;--w:12.4;--r:-5deg">
+            <button type="button" class="like__icon like__icon--book" aria-label="Book"><img src="assets/what-i-like-photos/what-i-like-book.jpg" alt="Women's Liberation and the African Freedom Struggle by Thomas Sankara"></button>
+            <div class="like__desc">I love reading. A recent favourite from 2026: <em>Women's Liberation and the African Freedom Struggle</em> by Thomas Sankara.</div>
+          </div>
+          <div class="like" style="--x:57%;--y:24%;--mx:73%;--my:31%;--w:18">
             <button type="button" class="like__icon like__icon--board" aria-label="Chess board"><img src="assets/what-i-like-photos/what-i-like-chess-board.jpg" alt="Wooden chess board set up for a game, seen from above"></button>
             <div class="like__desc">On a 100+ day streak of practising chess, and enjoying every game.</div>
           </div>
-          <div class="like" style="--x:44%;--y:60%;--mx:26%;--my:43%;--w:8.5;--r:9deg">
+          <div class="like" style="--x:39%;--y:56%;--mx:26%;--my:52%;--w:8.5;--r:9deg">
             <button type="button" class="like__icon" aria-label="Canada and Netherlands flag pin"><img src="assets/what-i-like-photos/what-i-like-canada-netherlands-pin.webp" alt="Crossed Canadian and Dutch flag pin"></button>
             <div class="like__desc">Learning Dutch. I'm Canadian, I've lived in the Netherlands for many years (and have Dutch citizenship), and I love it here, so it's well past time. My understanding is okay; speaking is my focus now.</div>
           </div>
-          <div class="like" style="--x:80%;--y:32%;--mx:71%;--my:47%;--w:16.7;--r:12deg">
+          <div class="like" style="--x:87%;--y:42%;--mx:71%;--my:56%;--w:16.7;--r:12deg">
             <button type="button" class="like__icon" aria-label="Coffee cup"><img src="assets/what-i-like-photos/what-i-like-coffee-cup.webp" alt="Cup of black coffee from above"></button>
             <div class="like__desc">Caffeine lover. Homebrewed coffee, matcha and English breakfast tea are the quickest way to my heart (and to the office).</div>
           </div>
-          <div class="like" style="--x:20%;--y:74%;--mx:30%;--my:69%;--w:20;--r:-7deg">
+          <div class="like" style="--x:26%;--y:80%;--mx:30%;--my:74%;--w:20;--r:-7deg">
             <button type="button" class="like__icon" aria-label="Crochet hook and yarn"><img src="assets/what-i-like-photos/what-i-like-crochet.avif" alt="Crochet hook and balls of yellow yarn"></button>
             <div class="like__desc">My favourite movie-watching sport is crocheting.</div>
           </div>
-          <div class="like" style="--x:53%;--y:84%;--mx:77%;--my:69%;--w:6.9;--min:40px;--r:6deg">
+          <div class="like" style="--x:60%;--y:65%;--mx:77%;--my:74%;--w:6.9;--min:40px;--r:6deg">
             <button type="button" class="like__icon" aria-label="Arduino board"><img src="assets/what-i-like-photos/what-i-like-arduino.png" alt="Arduino Uno board"></button>
             <div class="like__desc">Physical computing is my next hobby. I've tinkered with Arduino boards before and want to pick it back up.</div>
           </div>
-          <div class="like" style="--x:78%;--y:72%;--mx:54%;--my:88%;--w:14;--r:62deg">
-            <button type="button" class="like__icon" aria-label="Pencil"><img src="assets/what-i-like-photos/what-i-like-pencil.webp" alt="Pencil"></button>
+          <div class="like" style="--x:80%;--y:80%;--mx:56%;--my:91%;--w:20;--r:-8deg">
+            <button type="button" class="like__icon" aria-label="Envelope"><img src="assets/what-i-like-photos/what-i-like-envelope.png" alt="Pink envelope"></button>
             <div class="like__desc">Connect with me on LinkedIn, even just for a chat.<br><a href="#" class="like__btn" target="_blank" rel="noopener">LinkedIn ↗</a></div>
           </div>
         </div>
@@ -1005,12 +1011,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 
 <section class="connect" id="connect">
   <div>
-    <span class="connect__emoji">🍵</span>
+    <img class="connect__emoji" src="assets/connect-with-me-photos/matcha.png" alt="Matcha latte from above">
     <h2>Connect with me.</h2>
-    <p class="connect__sub">I'm open to learn where I can support.</p>
+    <p class="connect__sub">I'm open to learn where I can support, and always happy to connect and chat.</p>
     <div class="connect__links">
       <a href="#" class="connect__link connect__link--primary" target="_blank">LinkedIn ↗</a>
-      <a href="mailto:hello@ebonyomodara.com" class="connect__link connect__link--secondary">Email me</a>
     </div>
   </div>
 </section>
@@ -1023,7 +1028,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 
 <div class="container">
   <footer class="footer">
-    <p class="footer__copy">&copy; 2026 Ebony Omodara</p>
+    <p class="footer__copy">&copy; 2027 Ebony Omodara</p>
   </footer>
 </div>
 
