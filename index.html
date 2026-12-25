@@ -657,11 +657,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
         </div>
       </a>
       <div class="hero__orbit" aria-hidden="true">
-        <span class="orbit-photo" style="--x:-142px;--y:-66px;--s:78px;--d:0ms"><img src="assets/about-me-photos/about-me-linkedin-2025.jpg" alt=""></span>
-        <span class="orbit-photo" style="--x:110px;--y:-94px;--s:56px;--d:60ms"><img src="assets/about-me-photos/about-me-ux-event-2025.jpg" alt=""></span>
-        <span class="orbit-photo" style="--x:160px;--y:6px;--s:48px;--d:120ms"><img src="assets/about-me-photos/about-me-trying-vr-2024.jpg" alt=""></span>
-        <span class="orbit-photo" style="--x:108px;--y:92px;--s:70px;--d:180ms"><img src="assets/about-me-photos/about-me-tech-conference-2024.jpg" alt=""></span>
-        <span class="orbit-photo" style="--x:-126px;--y:86px;--s:66px;--d:240ms"><img src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpg" alt=""></span>
+        <span class="orbit-photo" style="--x:-90px;--y:-60px;--s:78px;--d:0ms"><img src="assets/about-me-photos/about-me-linkedin-2025.jpg" alt=""></span>
+        <span class="orbit-photo" style="--x:60px;--y:-76px;--s:56px;--d:60ms"><img src="assets/about-me-photos/about-me-ux-event-2025.jpg" alt=""></span>
+        <span class="orbit-photo" style="--x:94px;--y:-18px;--s:48px;--d:120ms"><img src="assets/about-me-photos/about-me-trying-vr-2024.jpg" alt=""></span>
+        <span class="orbit-photo" style="--x:90px;--y:52px;--s:70px;--d:180ms"><img src="assets/about-me-photos/about-me-tech-conference-2024.jpg" alt=""></span>
+        <span class="orbit-photo" style="--x:-86px;--y:55px;--s:66px;--d:240ms"><img src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpg" alt=""></span>
       </div>
     </div>
     <h1>Full-time experience designer.</h1>
@@ -798,8 +798,8 @@ fetch('content/projects.json')
     const cs = getComputedStyle(el);
     return { x: parseFloat(cs.getPropertyValue('--x')), y: parseFloat(cs.getPropertyValue('--y')) };
   });
-  const CLOSE_RADIUS = 240; // px from the photo's centre before the cluster folds away
-  const FOCUS_SCALE = 1.22, OTHER_SCALE = 0.92, PUSH = 14;
+  const CLOSE_RADIUS = 220; // px from the photo's centre before the cluster folds away
+  const FOCUS_SCALE = 1.4, OTHER_SCALE = 0.9, PUSH = 20, LIFT = 12;
   let settleTimer = null;
 
   function open() {
@@ -816,9 +816,11 @@ fetch('content/projects.json')
     sats.forEach((el, j) => {
       el.classList.toggle('is-focus', j === i);
       if (j === i) {
+        // nudge the enlarged circle outward so it doesn't cover the main photo
+        const l = Math.hypot(pos[i].x, pos[i].y) || 1;
         el.style.setProperty('--k', FOCUS_SCALE);
-        el.style.setProperty('--dx', '0px');
-        el.style.setProperty('--dy', '0px');
+        el.style.setProperty('--dx', (pos[i].x / l * LIFT) + 'px');
+        el.style.setProperty('--dy', (pos[i].y / l * LIFT) + 'px');
         return;
       }
       const vx = pos[j].x - pos[i].x, vy = pos[j].y - pos[i].y;
