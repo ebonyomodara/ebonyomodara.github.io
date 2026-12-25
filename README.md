@@ -27,6 +27,7 @@ content/
 assets/
   project-photos/            Covers and images for case studies, named {project-slug}-{description}.ext
   about-me-photos/           Profile photos (hero circle, hover satellites and about section)
+  what-i-like-photos/        Objects for the About > What I like view
 ```
 
 
@@ -86,7 +87,7 @@ Name every image `{project-slug}-{description}.{ext}` (see Naming conventions be
 - **Profile photos** (hero circle + hover satellites): `assets/about-me-photos/`
   - Square, at least 400×400px. The main photo is inside `#hero-avatar` in `index.html`. Satellite photos are `.orbit-photo` entries; each sets its offset from center (`--x`, `--y`), diameter (`--s`) and stagger delay (`--d`) inline. Hover behaviour (close distance, hover scale, push) is tuned at the top of the hero photo script.
 - **About photo**: also `assets/about-me-photos/`, referenced in the `about-image` block in `index.html`. Portrait, 4:5 ratio, at least 600×750px.
-- **About views**: "How I work" pills are `.skill` buttons (description in `data-desc`); "What I like" items are `.like` blocks (desktop position `--x`/`--y`, mobile `--mx`/`--my`, size `--s`). Swap each emoji for a transparent PNG with `<img src="...">` inside `.like__icon`.
+- **About views**: "How I work" pills are `.skill` buttons (description in `data-desc`); "What I like" items are `.like` blocks (desktop position `--x`/`--y`, mobile `--mx`/`--my`). Their images live in `assets/what-i-like-photos/` as `what-i-like-{item}.{ext}` (transparent background where possible) and are drawn at real-world scale: `--w` is the image width in centimetres, multiplied by `--u` (px per cm, set on `.likes-field`). `--min` sets a smallest size for tiny objects; `--r` rotates an image.
 
 ### Add a new project
 

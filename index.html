@@ -318,7 +318,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   display: flex;
   align-items: center;
   position: relative;
+  transition: background-color 0.6s ease;
 }
+
+/* "What I like" gets a slightly deeper tone and a faint grid */
+.about-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.about-section[data-view="2"] { background-color: #EFEEE8; }
+.about-section[data-view="2"]::before { opacity: 0.7; }
+.about-track { position: relative; z-index: 1; }
 
 .about-track {
   display: flex;
@@ -494,8 +512,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .likes-inner > p { font-size: 14px; color: var(--ink-muted); }
 
 .likes-field {
+  --u: 10.5px; /* pixels per real-world centimetre */
   position: relative;
-  height: 440px;
+  height: 460px;
   margin-top: 24px;
 }
 
@@ -517,21 +536,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   display: block;
   background: none;
   border: none;
-  padding: 6px;
+  padding: 4px;
   cursor: pointer;
-  font-size: var(--s, 44px);
-  line-height: 1;
-  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.10));
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  line-height: 0;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,0.14));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
 }
-.like__icon img { width: 1em; height: 1em; object-fit: contain; display: block; }
-.like.is-active .like__icon { transform: scale(1.2) rotate(-6deg); }
-
-/* Crossed flags */
-.flags { position: relative; display: block; width: 1.45em; height: 1em; }
-.flags svg { position: absolute; top: 0.2em; width: 0.9em; height: 0.6em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); }
-.flags svg:first-child { left: 0; transform: rotate(-16deg); }
-.flags svg:last-child { left: 0.55em; top: 0.3em; transform: rotate(16deg); }
+/* Real-world scale: --w (cm) × --u (px per cm), never smaller than --min so tiny things stay tappable */
+.like__icon img {
+  width: max(var(--min, 0px), calc(var(--w) * var(--u)));
+  height: auto;
+  display: block;
+  transform: rotate(var(--r, 0deg));
+  pointer-events: none;
+}
+.like__icon--book img { border-radius: 2px 4px 4px 2px; box-shadow: inset 3px 0 0 rgba(0,0,0,0.15); }
+.like.is-active .like__icon { transform: scale(1.08) rotate(-3deg); filter: drop-shadow(0 14px 18px rgba(0,0,0,0.18)); }
 
 .like__desc {
   position: absolute;
@@ -570,7 +590,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .like__btn:hover { background: #333; }
 
 @media (max-width: 700px) {
-  .likes-field { height: 520px; }
+  .likes-field { height: 560px; --u: 6.5px; }
   .like { left: var(--mx); top: var(--my); }
   .like__desc { max-width: 180px; }
 }
@@ -864,39 +884,39 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       </div>
     </div>
 
-    <!-- View 3: What I like (emoji placeholders: swap for transparent images later) -->
+    <!-- View 3: What I like. Images are sized to real life: --w is the image's width in cm, scaled by --u -->
     <div class="about-view" id="what-i-like" data-label="What I like">
       <div class="likes-inner">
         <h2>What I like</h2>
         <p>Hover over (or tap) an item to learn more.</p>
         <div class="likes-field" id="likes-field">
-          <div class="like" style="--x:12%;--y:22%;--mx:18%;--my:7%;--s:56px">
-            <button type="button" class="like__icon" aria-label="Chess">♟️</button>
+          <div class="like" style="--x:14%;--y:32%;--mx:22%;--my:11%;--w:12.4">
+            <button type="button" class="like__icon like__icon--book" aria-label="Book"><img src="assets/what-i-like-photos/what-i-like-book.jpg" alt="Women's Liberation and the African Freedom Struggle by Thomas Sankara"></button>
+            <div class="like__desc">I love reading. Right now I'm reading <em>Women's Liberation and the African Freedom Struggle</em> by Thomas Sankara.</div>
+          </div>
+          <div class="like" style="--x:35%;--y:20%;--mx:76%;--my:12%;--w:8.9">
+            <button type="button" class="like__icon" aria-label="Chess queen"><img src="assets/what-i-like-photos/what-i-like-chess-queen.png" alt="Wooden chess queen"></button>
             <div class="like__desc">On a 100+ day streak of practising chess, and enjoying every game.</div>
           </div>
-          <div class="like" style="--x:40%;--y:10%;--mx:76%;--my:19%;--s:46px">
-            <button type="button" class="like__icon" aria-label="Dutch and Canadian flags"><span class="flags"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#D52B1E"/><rect x="22.5" width="7.5" height="20" fill="#D52B1E"/><path d="M15 4l1.2 2.6 1.6-.8-.5 3.6 2-1.6.4 1.3 1.6-.3-.9 2.3.8.5-3.6 2.6.4 1.3-2.9-.4V18h-.4v-2.9l-2.9.4.4-1.3-3.6-2.6.8-.5-.9-2.3 1.6.3.4-1.3 2 1.6-.5-3.6 1.6.8z" fill="#D52B1E"/></svg><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#21468B"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#AE1C28"/></svg></span></button>
+          <div class="like" style="--x:51%;--y:44%;--mx:26%;--my:33%;--w:3.8;--min:30px">
+            <button type="button" class="like__icon" aria-label="Canada and Netherlands flag pin"><img src="assets/what-i-like-photos/what-i-like-canada-netherlands-pin.webp" alt="Crossed Canadian and Dutch flag pin"></button>
             <div class="like__desc">Learning Dutch. I'm Canadian, I've lived in the Netherlands for many years (and have Dutch citizenship), and I love it here, so it's well past time. My understanding is okay; speaking is my focus now.</div>
           </div>
-          <div class="like" style="--x:80%;--y:18%;--mx:22%;--my:32%;--s:50px">
-            <button type="button" class="like__icon" aria-label="Book">📖</button>
-            <div class="like__desc">I love reading, and I'm almost always in the middle of a book.</div>
-          </div>
-          <div class="like" style="--x:22%;--y:64%;--mx:78%;--my:45%;--s:48px">
-            <button type="button" class="like__icon" aria-label="Crochet">🧶</button>
-            <div class="like__desc">My favourite movie-watching sport is crocheting.</div>
-          </div>
-          <div class="like" style="--x:56%;--y:46%;--mx:24%;--my:58%;--s:58px">
-            <button type="button" class="like__icon" aria-label="Moka pot">☕</button>
+          <div class="like" style="--x:71%;--y:27%;--mx:70%;--my:37%;--w:16.7">
+            <button type="button" class="like__icon" aria-label="Coffee cup"><img src="assets/what-i-like-photos/what-i-like-coffee-cup.webp" alt="Cup of black coffee from above"></button>
             <div class="like__desc">Caffeine lover. Homebrewed coffee, matcha and English breakfast tea are the quickest way to my heart (and to the office).</div>
           </div>
-          <div class="like" style="--x:86%;--y:66%;--mx:76%;--my:72%;--s:46px">
-            <button type="button" class="like__icon" aria-label="Pencil">✏️</button>
-            <div class="like__desc">Connect with me on LinkedIn, even just for a chat.<br><a href="#" class="like__btn" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+          <div class="like" style="--x:30%;--y:74%;--mx:30%;--my:61%;--w:20">
+            <button type="button" class="like__icon" aria-label="Crochet hook and yarn"><img src="assets/what-i-like-photos/what-i-like-crochet.avif" alt="Crochet hook and balls of yellow yarn"></button>
+            <div class="like__desc">My favourite movie-watching sport is crocheting.</div>
           </div>
-          <div class="like" style="--x:44%;--y:86%;--mx:28%;--my:88%;--s:44px">
-            <button type="button" class="like__icon" aria-label="Arduino board">🔌</button>
+          <div class="like" style="--x:58%;--y:78%;--mx:76%;--my:63%;--w:6.9;--min:34px">
+            <button type="button" class="like__icon" aria-label="Arduino board"><img src="assets/what-i-like-photos/what-i-like-arduino.png" alt="Arduino Uno board"></button>
             <div class="like__desc">Physical computing is my next hobby. I've tinkered with Arduino boards before and want to pick it back up.</div>
+          </div>
+          <div class="like" style="--x:86%;--y:66%;--mx:68%;--my:87%;--w:14;--r:62deg">
+            <button type="button" class="like__icon" aria-label="Pencil"><img src="assets/what-i-like-photos/what-i-like-pencil.webp" alt="Pencil"></button>
+            <div class="like__desc">Connect with me on LinkedIn, even just for a chat.<br><a href="#" class="like__btn" target="_blank" rel="noopener">LinkedIn ↗</a></div>
           </div>
         </div>
       </div>
@@ -1180,6 +1200,7 @@ function flip(els, mutate, duration = 620) {
     navBtns.forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
     document.getElementById('about-prev').hidden = i === 0;
     document.getElementById('about-next').hidden = i === views.length - 1;
+    section.dataset.view = i;
     if (seen) views.forEach((v, k) => v.classList.toggle('is-current', k === i));
   }
   const goTo = (i, instant) => track.scrollTo({ left: i * track.clientWidth, behavior: instant ? 'auto' : 'smooth' });
@@ -1343,14 +1364,16 @@ function flip(els, mutate, duration = 620) {
       if (o === like) { ['--dx', '--dy', '--k'].forEach(p => o.style.removeProperty(p)); return; }
       const vx = o.offsetLeft - (cx + zx) / 2, vy = o.offsetTop - cy;
       const dist = Math.hypot(vx, vy) || 1;
-      const push = Math.min(70, Math.max(8, (zoneR + 70 - dist) * 0.6));
+      const oR = Math.max(o.offsetWidth, o.offsetHeight) / 2; // bigger objects need to move further
+      const reach = zoneR + oR + 24;
+      const push = Math.min(140, Math.max(8, (reach - dist) * 0.85));
       // keep pushed items inside the field
       const m = 28;
       const nx = Math.min(field.clientWidth - m, Math.max(m, o.offsetLeft + vx / dist * push));
       const ny = Math.min(field.clientHeight - m, Math.max(m, o.offsetTop + vy / dist * push));
       o.style.setProperty('--dx', (nx - o.offsetLeft) + 'px');
       o.style.setProperty('--dy', (ny - o.offsetTop) + 'px');
-      o.style.setProperty('--k', dist < zoneR + 70 ? 0.85 : 0.94);
+      o.style.setProperty('--k', dist < reach ? 0.88 : 0.95);
     });
   }
   function deactivate() {
