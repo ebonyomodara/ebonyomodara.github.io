@@ -248,32 +248,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 
 .projects__head h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 
-/* Category switcher: same pill styling as the floating About nav */
-.filters {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 100px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-}
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
 
 .filters button {
-  height: 32px;
-  padding: 0 14px;
-  border: none;
-  border-radius: 100px;
   background: none;
+  border: 1px solid transparent;
   font-family: var(--font);
   font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-soft);
+  color: var(--ink-muted);
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
+  padding: 5px 14px;
+  border-radius: 100px;
+  transition: all 0.15s;
 }
-.filters button:hover { color: var(--ink); }
-.filters button.is-active { background: var(--ink); color: var(--bg); }
+
+.filters button.is-active { color: var(--ink); border-color: var(--ink); }
+.filters button:not(.is-active):hover { color: var(--ink-soft); border-color: var(--line); }
 
 /* Categories sit side by side and scroll sideways */
 .project-track {
@@ -351,18 +341,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .section-fade { height: 120px; background: linear-gradient(to bottom, var(--bg), var(--warm)); }
 .section-fade--up { height: 120px; background: linear-gradient(to bottom, var(--warm), var(--bg)); }
 
-/* ---- About me: three side-scrolling views ---- */
+/* ---- About me: three views stacked one under another ---- */
 .about-section {
-  min-height: 100vh;
   background: var(--warm);
-  display: flex;
-  align-items: center;
   position: relative;
-  transition: background-color 0.6s ease;
 }
 
-/* "What I like" gets a slightly deeper tone and a faint grid */
-.about-section::before {
+.about-view {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* "What I like" gets a slightly deeper tone and a faint grid,
+   faded out at the top and bottom so it blends into the views around it */
+.about-view--likes::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -371,44 +365,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
     linear-gradient(rgba(220,219,213,0.75) 1px, transparent 1px),
     linear-gradient(90deg, rgba(220,219,213,0.75) 1px, transparent 1px);
   background-size: 28px 28px;
-  /* fade the tint and grid out at the top and bottom so it blends into the sections around it */
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
-  opacity: 0;
-  transition: opacity 0.8s ease;
   pointer-events: none;
 }
-.about-section[data-view="2"]::before { opacity: 1; }
-.about-track { position: relative; z-index: 1; }
-
-.about-track {
-  display: flex;
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-  align-items: flex-start; /* each view keeps its own height; JS sizes the track to the current one */
-  transition: height 0.4s ease;
-}
-.about-track::-webkit-scrollbar { display: none; }
-
-.about-view {
-  flex: 0 0 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+.about-view--likes > * { position: relative; }
 
 .about-inner {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 80px var(--page-px) 120px;
+  padding: 80px var(--page-px);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
@@ -562,7 +529,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 80px var(--page-px) 120px;
+  padding: 120px var(--page-px) 140px;
 }
 /* Title sits top-left, where the other views put theirs; the objects are arranged around it */
 .likes-title { position: absolute; left: 0; top: 48px; max-width: 260px; }
@@ -660,86 +627,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   .like__desc { max-width: 180px; }
 }
 
-/* ---- Subtle prev/next arrows for the About views ---- */
-.about-arrow {
-  position: absolute;
-  top: 50%;
-  z-index: 5;
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 50%;
-  background: none;
-  color: var(--ink-muted);
-  cursor: pointer;
-  opacity: 0.55;
-  transform: translateY(-50%);
-  transition: opacity 0.3s ease, color 0.3s ease, transform 0.3s ease, background 0.3s ease;
-}
-.about-arrow svg { width: 18px; height: 18px; }
-.about-arrow--prev { left: max(12px, calc(50% - var(--max-w) / 2 - 56px)); }
-.about-arrow--next { right: max(12px, calc(50% - var(--max-w) / 2 - 56px)); }
-.about-arrow:hover { opacity: 1; color: var(--ink); background: rgba(0,0,0,0.04); }
-.about-arrow--prev:hover { transform: translate(-2px, -50%); }
-.about-arrow--next:hover { transform: translate(2px, -50%); }
-.about-arrow[hidden] { display: flex; opacity: 0; pointer-events: none; }
-@media (max-width: 700px) { .about-arrow { display: none !important; } }
-
-/* ---- Floating About nav pill ---- */
-.about-nav {
-  position: fixed;
-  left: 50%;
-  bottom: 20px;
-  z-index: 50;
-  display: flex;
-  gap: 4px;
-  padding: 5px;
-  border-radius: 100px;
-  background: rgba(255,255,255,0.85);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 28px rgba(0,0,0,0.08);
-  transform: translate(-50%, 140%);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
-}
-.about-nav.is-visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
-
-.about-nav button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-  height: 38px;
-  padding: 0 10px;
-  border: none;
-  border-radius: 100px;
-  background: none;
-  color: var(--ink-soft);
-  font-family: var(--font);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease, gap 0.3s ease;
-}
-.about-nav button svg { width: 18px; height: 18px; flex-shrink: 0; }
-.about-nav button span {
-  max-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  transition: max-width 0.35s ease;
-}
-.about-nav button:hover { color: var(--ink); }
-.about-nav button[aria-current="true"] { background: var(--ink); color: var(--bg); gap: 6px; padding: 0 14px 0 12px; }
-.about-nav button[aria-current="true"] span { max-width: 110px; }
-
 @media (prefers-reduced-motion: reduce) {
-  .about-track { scroll-behavior: auto; }
-  .about-image, .about-image img, .like, .like__icon, .like__desc, .about-nav { transition-duration: 0.01s; }
+  .about-image, .about-image img, .like, .like__icon, .like__desc { transition-duration: 0.01s; }
 }
 
 /* ---- Connect ---- */
@@ -895,16 +784,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 <div class="section-fade"></div>
 
 <section class="about-section" id="about">
-  <button type="button" class="about-arrow about-arrow--prev" id="about-prev" aria-label="Previous" hidden>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-  </button>
-  <button type="button" class="about-arrow about-arrow--next" id="about-next" aria-label="Next">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-  </button>
-  <div class="about-track" id="about-track">
 
     <!-- View 1: About me -->
-    <div class="about-view" id="about-me" data-label="About me">
+    <div class="about-view" id="about-me">
       <div class="about-inner">
         <div class="about-text">
           <h2>About me</h2>
@@ -920,7 +802,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
     </div>
 
     <!-- View 2: How I work -->
-    <div class="about-view" id="how-i-work" data-label="How I work">
+    <div class="about-view" id="how-i-work">
       <div class="about-inner work-inner">
         <h2 class="work-title">How I work</h2>
         <div class="about-text">
@@ -952,7 +834,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
     </div>
 
     <!-- View 3: What I like. Images are sized to real life: --w is the image's width in cm, scaled by --u -->
-    <div class="about-view" id="what-i-like" data-label="What I like">
+    <div class="about-view about-view--likes" id="what-i-like">
       <div class="likes-inner">
         <div class="likes-field" id="likes-field">
           <div class="likes-title">
@@ -990,24 +872,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
         </div>
       </div>
     </div>
-
-  </div>
 </section>
 
-<nav class="about-nav" id="about-nav" aria-label="About sections">
-  <button type="button" data-view="0" aria-current="true" aria-label="About me">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-    <span>About me</span>
-  </button>
-  <button type="button" data-view="1" aria-current="false" aria-label="How I work">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-    <span>How I work</span>
-  </button>
-  <button type="button" data-view="2" aria-current="false" aria-label="What I like">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
-    <span>What I like</span>
-  </button>
-</nav>
 
 <section class="connect" id="connect">
   <div>
@@ -1287,7 +1153,7 @@ function getFiltered(cat) {
   addEventListener('resize', () => { track.scrollTo({ left: current * track.clientWidth, behavior: 'auto' }); fitHeight(); });
 })();
 
-// ---- About: three side-scrolling views + floating nav ----
+// ---- About: shared helpers ----
 
 // Animate elements from where they are (even mid-animation) to where a DOM change puts them (FLIP)
 const flipAnims = new WeakMap();
@@ -1307,60 +1173,11 @@ function flip(els, mutate, duration = 620) {
 }
 
 (() => {
-  const section = document.getElementById('about');
-  const track = document.getElementById('about-track');
-  const views = [...track.querySelectorAll('.about-view')];
-  const nav = document.getElementById('about-nav');
-  const navBtns = [...nav.querySelectorAll('button')];
-  let seen = false, current = 0;
-
-  function setCurrent(i) {
-    current = i;
-    fitHeight();
-    navBtns.forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
-    document.getElementById('about-prev').hidden = i === 0;
-    document.getElementById('about-next').hidden = i === views.length - 1;
-    section.dataset.view = i;
-    if (seen) views.forEach((v, k) => v.classList.toggle('is-current', k === i));
-  }
-  const goTo = (i, instant) => track.scrollTo({ left: i * track.clientWidth, behavior: instant ? 'auto' : 'smooth' });
-
-  let ticking = false;
-  track.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      const i = Math.round(track.scrollLeft / track.clientWidth);
-      if (i !== current) setCurrent(i);
-    });
-  }, { passive: true });
-
-  // Track takes the height of the view that's showing, so short views don't inherit empty space
-  function fitHeight() { track.style.height = views[current].offsetHeight + 'px'; }
-  new ResizeObserver(fitHeight).observe(track);
-  views.forEach(v => new ResizeObserver(fitHeight).observe(v));
-
-  navBtns.forEach((b, i) => b.addEventListener('click', () => goTo(i)));
-  const prev = document.getElementById('about-prev'), next = document.getElementById('about-next');
-  prev.addEventListener('click', () => goTo(Math.max(0, current - 1)));
-  next.addEventListener('click', () => goTo(Math.min(views.length - 1, current + 1)));
-  addEventListener('resize', () => goTo(current, true));
-
-  // Links to #about always land on the first view
-  document.querySelectorAll('a[href="#about"]').forEach(a =>
-    a.addEventListener('click', () => { goTo(0, true); setCurrent(0); }));
-
-  // Show the nav pill while About fills the middle of the screen
-  function checkVisible() {
-    const r = section.getBoundingClientRect(), vh = innerHeight;
-    const on = r.top < vh * 0.55 && r.bottom > vh * 0.45;
-    nav.classList.toggle('is-visible', on);
-    if (on && !seen) { seen = true; setCurrent(current); }
-  }
-  addEventListener('scroll', checkVisible, { passive: true });
-  addEventListener('resize', checkVisible);
-  checkVisible();
+  // View 1 image reveals the first time it scrolls into view
+  const first = document.getElementById('about-me');
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) { first.classList.add('is-current'); obs.disconnect(); }
+  }, { threshold: 0.35 }).observe(first);
 
   // View 1 image: tilt and glare follow the cursor
   const img = document.getElementById('about-image');
