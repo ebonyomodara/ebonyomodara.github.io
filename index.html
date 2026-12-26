@@ -711,8 +711,10 @@ main:focus { outline: none; }
 
 .connect__sub {
   font-size: 15px;
+  line-height: 1.65;
   color: var(--ink-soft);
-  margin-bottom: 32px;
+  max-width: 480px;
+  margin: 0 auto 32px;
 }
 
 .connect h2 {
@@ -755,25 +757,22 @@ main:focus { outline: none; }
   border-color: var(--ink);
 }
 
-/* ---- Footer section nav (replaces "Back to top") ---- */
-.section-nav {
-  padding: 24px 0;
-  background: var(--warm);
-  text-align: center;
-}
-.section-nav ul { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; list-style: none; }
-.section-nav a {
-  display: inline-block; font-size: 13px; color: var(--ink-muted); padding: 4px 0;
-  transition: color 0.15s;
-}
-.section-nav a:hover { color: var(--ink); }
-
-/* ---- Footer ---- */
+/* ---- Footer: copyright on one side, section links on the other ---- */
 .footer {
-  padding: 32px 0;
-  text-align: center;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
+  padding-top: 28px; padding-bottom: 36px;
+  position: relative;
 }
+/* Hairline across the content width only (not the side padding) */
+.footer::before { content: ""; position: absolute; top: 0; left: var(--page-px); right: var(--page-px); border-top: 1px solid var(--line); }
 .footer__copy { font-size: 12px; color: var(--ink-muted); }
+.footer__nav ul { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; }
+.footer__nav a { display: inline-block; font-size: 13px; color: var(--ink-muted); padding: 4px 0; transition: color 0.15s; }
+.footer__nav a:hover { color: var(--ink); }
+@media (max-width: 520px) {
+  .footer { flex-direction: column-reverse; justify-content: center; text-align: center; }
+  .footer__nav ul { justify-content: center; }
+}
 </style>
 </head>
 <body id="top">
@@ -929,31 +928,29 @@ main:focus { outline: none; }
 <section class="connect" id="connect">
   <div>
     <img class="connect__emoji" src="assets/connect-with-me-photos/matcha.png" alt="Matcha latte from above">
-    <h2>Connect with me.</h2>
-    <p class="connect__sub">I'm open to learn where I can support, and always happy to connect and chat.</p>
+    <h2>Let's talk.</h2>
+    <p class="connect__sub">I'm open to work, and always keen to learn and create something new. Whether you'd like a coffee chat, a second pair of eyes on an idea, or a hand bringing a project to life, I'd love to hear from you.</p>
     <div class="connect__links">
-      <a href="#" class="connect__link connect__link--primary" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      <a href="#" class="connect__link connect__link--primary" target="_blank" rel="noopener">Message me on LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer>
-  <nav class="section-nav" aria-label="Sections">
-    <ul>
-      <li><a href="#top">Home</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#about">About me</a></li>
-    </ul>
-  </nav>
+<div class="section-fade--up" aria-hidden="true"></div>
 
-  <div class="section-fade--up"></div>
-
-  <div class="container footer">
+<footer class="container footer">
     <p class="footer__copy">&copy; 2027 Ebony Omodara</p>
-  </div>
-</footer>
+    <nav class="footer__nav" aria-label="Footer">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About me</a></li>
+        <li><a href="#connect">Connect</a></li>
+      </ul>
+    </nav>
+  </footer>
 
 <script>
 let projects = [];

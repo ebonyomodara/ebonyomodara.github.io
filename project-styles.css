@@ -120,18 +120,20 @@ h1 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 600; letter-spacing: -0.0
 .project-nav a { font-size: 14px; color: var(--ink-soft); transition: color 0.15s; }
 .project-nav a:hover { color: var(--ink); }
 
-/* ---- Footer section nav (replaces "Back to top") ---- */
-.section-nav {
-  padding: 24px 0;
-  background: #F5F4F0;
-  text-align: center;
+/* ---- Footer: copyright on one side, section links on the other ---- */
+.footer {
+  margin-top: 96px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
+  padding-top: 28px; padding-bottom: 36px;
+  position: relative;
 }
-.section-nav ul { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; list-style: none; }
-.section-nav a {
-  display: inline-block; font-size: 13px; color: var(--ink-muted); padding: 4px 0;
-  transition: color 0.15s;
-}
-.section-nav a:hover { color: var(--ink); }
-.section-nav { margin-top: 72px; }
-.footer { padding: 32px var(--page-px); text-align: center; }
+/* Hairline across the content width only (not the side padding) */
+.footer::before { content: ""; position: absolute; top: 0; left: var(--page-px); right: var(--page-px); border-top: 1px solid var(--line); }
 .footer__copy { font-size: 12px; color: var(--ink-muted); }
+.footer__nav ul { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; }
+.footer__nav a { display: inline-block; font-size: 13px; color: var(--ink-muted); padding: 4px 0; transition: color 0.15s; }
+.footer__nav a:hover { color: var(--ink); }
+@media (max-width: 520px) {
+  .footer { flex-direction: column-reverse; justify-content: center; text-align: center; }
+  .footer__nav ul { justify-content: center; }
+}
