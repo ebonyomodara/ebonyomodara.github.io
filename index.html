@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #FFFFFF;
@@ -221,16 +221,34 @@ main:focus { outline: none; }
   top: 50%;
   width: var(--s);
   height: var(--s);
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--line);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.3);
   transition: transform 0.3s ease, opacity 0.2s ease, box-shadow 0.3s ease;
 }
 
-.orbit-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.orbit-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  border-radius: 50%; background: var(--line);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Handwritten caption under a photo, shown while it's hovered (wide screens) */
+.orbit-caption {
+  position: absolute; top: 100%; left: 50%;
+  margin-top: 8px;
+  font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  font-weight: 500; font-size: 22px; line-height: 1.1;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(calc(-50% + var(--cx, 0px)), -4px) rotate(-3deg);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.orbit-photo:nth-child(even) .orbit-caption { transform: translate(calc(-50% + var(--cx, 0px)), -4px) rotate(2.5deg); }
+.hero__avatar.is-spread .orbit-photo.is-focus .orbit-caption { opacity: 1; transform: translate(calc(-50% + var(--cx, 0px)), 0) rotate(-3deg); }
+.hero__avatar.is-spread .orbit-photo.is-focus:nth-child(even) .orbit-caption { transform: translate(calc(-50% + var(--cx, 0px)), 0) rotate(2.5deg); }
 
 .hero__avatar.is-open .orbit-photo {
   opacity: 1;
@@ -244,9 +262,15 @@ main:focus { outline: none; }
   transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.3s ease, box-shadow 0.3s ease;
 }
 
-.orbit-photo.is-focus {
-  z-index: 1;
-  box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+.orbit-photo.is-focus { z-index: 1; }
+.orbit-photo.is-focus img { box-shadow: 0 8px 28px rgba(0,0,0,0.14); }
+
+/* Wide screens: photos travel out into the empty space around the text, so glide instead of bounce */
+.hero__avatar.is-spread.is-open .orbit-photo {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d), opacity 0.4s ease var(--d);
+}
+.hero__avatar.is-spread.is-open.is-settled .orbit-photo {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -809,11 +833,11 @@ main:focus { outline: none; }
         </div>
       </a>
       <div class="hero__orbit" aria-hidden="true">
-        <span class="orbit-photo" style="--x:-90px;--y:-60px;--s:78px;--d:0ms"><img src="assets/about-me-photos/about-me-linkedin-2025.jpg" alt=""></span>
-        <span class="orbit-photo" style="--x:60px;--y:-76px;--s:56px;--d:60ms"><img src="assets/about-me-photos/about-me-ux-event-2025.jpg" alt=""></span>
-        <span class="orbit-photo" style="--x:94px;--y:-18px;--s:48px;--d:120ms"><img src="assets/about-me-photos/about-me-trying-vr-2024.jpg" alt=""></span>
-        <span class="orbit-photo" style="--x:90px;--y:52px;--s:70px;--d:180ms"><img src="assets/about-me-photos/about-me-tech-conference-2024.jpg" alt=""></span>
-        <span class="orbit-photo" style="--x:-86px;--y:55px;--s:66px;--d:240ms"><img src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpg" alt=""></span>
+        <span class="orbit-photo" style="--x:-90px;--y:-60px;--s:78px;--d:0ms" data-spread="L,0.72,0.26,150"><img src="assets/about-me-photos/about-me-linkedin-2025.jpg" alt=""><span class="orbit-caption">hi, it's me!</span></span>
+        <span class="orbit-photo" style="--x:60px;--y:-76px;--s:56px;--d:60ms" data-spread="R,0.30,0.19,120"><img src="assets/about-me-photos/about-me-ux-event-2025.jpg" alt=""><span class="orbit-caption">herfuture UX event, 2025</span></span>
+        <span class="orbit-photo" style="--x:94px;--y:-18px;--s:48px;--d:120ms" data-spread="R,0.70,0.50,100"><img src="assets/about-me-photos/about-me-trying-vr-2024.jpg" alt=""><span class="orbit-caption">trying VR, 2024</span></span>
+        <span class="orbit-photo" style="--x:90px;--y:52px;--s:70px;--d:180ms" data-spread="R,0.34,0.80,136"><img src="assets/about-me-photos/about-me-tech-conference-2024.jpg" alt=""><span class="orbit-caption">conference + coffee, 2024</span></span>
+        <span class="orbit-photo" style="--x:-86px;--y:55px;--s:66px;--d:240ms" data-spread="L,0.48,0.74,128"><img src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpg" alt=""><span class="orbit-caption">BSc Psychology, Groningen 2023</span></span>
       </div>
     </div>
     <h1>Full-time experience designer.</h1>
@@ -968,10 +992,46 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const avatar = document.getElementById('hero-avatar');
   const link = document.getElementById('hero-photo-link');
   const sats = [...avatar.querySelectorAll('.orbit-photo')];
-  const pos = sats.map(el => {
-    const cs = getComputedStyle(el);
-    return { x: parseFloat(cs.getPropertyValue('--x')), y: parseFloat(cs.getPropertyValue('--y')) };
-  });
+  const read = el => { const cs = getComputedStyle(el);
+    return { x: parseFloat(cs.getPropertyValue('--x')), y: parseFloat(cs.getPropertyValue('--y')), s: cs.getPropertyValue('--s').trim() }; };
+  const cluster = sats.map(read);          // the close cluster written in the markup
+  let pos = cluster.map(p => ({ ...p }));  // where each photo currently goes
+  const isMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const hero = avatar.closest('.hero');
+  const textEls = [hero.querySelector('h1'), hero.querySelector('.hero__sub')];
+  let spread = false;
+
+  // Wide screens with a mouse: scatter the photos into the free space either side of the text.
+  // Each photo's data-spread is "side, across, down, size": across = 0..1 through that side's
+  // free space (outer edge to text), down = 0..1 through the hero's height.
+  function layout() {
+    const W = document.documentElement.clientWidth;
+    const a = avatar.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+    const h = hero.getBoundingClientRect();
+    const t = textEls.map(el => el.getBoundingClientRect());
+    const tL = Math.min(...t.map(r => r.left)) - 32, tR = Math.max(...t.map(r => r.right)) + 32;
+    const side = Math.min(tL, W - tR) - 24;
+    spread = isMouse && side >= 170;
+    avatar.classList.toggle('is-spread', spread);
+    if (!spread) {
+      pos = cluster.map(p => ({ ...p }));
+      sats.forEach((el, i) => { el.style.setProperty('--x', pos[i].x + 'px'); el.style.setProperty('--y', pos[i].y + 'px'); el.style.setProperty('--s', pos[i].s); });
+      return;
+    }
+    const k = Math.max(0.7, Math.min(1.1, side / 340));
+    pos = sats.map((el, i) => {
+      const [sd, fx, fy, sz] = el.dataset.spread.split(',');
+      const size = +sz * k, r = size / 2;
+      const z0 = sd === 'L' ? 24 : tR, z1 = sd === 'L' ? tL : W - 24;
+      const x = z0 + r + +fx * Math.max(0, z1 - z0 - size);
+      const y = Math.min(Math.max(h.top + +fy * h.height, h.top + r + 8), h.bottom - r - 40); // room for the caption
+      // Keep the caption on screen: slide it inward if it would run past either edge
+      const cw = el.querySelector('.orbit-caption').offsetWidth * 1.12 / 2 + 16;
+      el.style.setProperty('--cx', (Math.max(0, cw - x) - Math.max(0, x + cw - W)) + 'px');
+      return { x: x - ax, y: y - ay, s: size + 'px' };
+    });
+    sats.forEach((el, i) => { el.style.setProperty('--x', pos[i].x + 'px'); el.style.setProperty('--y', pos[i].y + 'px'); el.style.setProperty('--s', pos[i].s); });
+  }
   const CLOSE_RADIUS = 220; // px from the photo's centre before the cluster folds away
   const FOCUS_SCALE = 1.4, OTHER_SCALE = 0.9, PUSH = 20, LIFT = 12;
   const MAIN_PUSH = 10, MAIN_SCALE = 1.08; // main photo steps aside and shrinks a touch for a hovered circle
@@ -979,6 +1039,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function open() {
     if (avatar.classList.contains('is-open')) return;
+    layout();
     avatar.classList.add('is-open');
     settleTimer = setTimeout(() => avatar.classList.add('is-settled'), 800);
   }
@@ -990,6 +1051,14 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     avatar.classList.remove('is-open', 'is-settled');
   }
   function focusSat(i) {
+    if (spread) {
+      // Spread out there's room: just lift the hovered photo and show its caption
+      sats.forEach((el, j) => {
+        el.classList.toggle('is-focus', j === i);
+        el.style.setProperty('--k', j === i ? 1.12 : 0.96);
+      });
+      return;
+    }
     const l = Math.hypot(pos[i].x, pos[i].y) || 1;
     avatar.style.setProperty('--mdx', (-pos[i].x / l * MAIN_PUSH) + 'px');
     avatar.style.setProperty('--mdy', (-pos[i].y / l * MAIN_PUSH) + 'px');
@@ -1018,8 +1087,6 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     });
   }
 
-  const isMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
   if (isMouse) {
     // Show the cluster once on load: open for under a second, then fold away.
     // Hovering during the intro hands control to the visitor, so it stays open.
@@ -1028,7 +1095,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (window.scrollY >= 100 || avatar.classList.contains('is-open')) return;
         open();
         intro = true;
-        introTimer = setTimeout(close, 900);
+        introTimer = setTimeout(close, spread ? 1400 : 900); // spread photos travel further, so linger a little
       }, 600);
     }
     const takeOver = () => { intro = false; clearTimeout(introTimer); };
@@ -1039,6 +1106,12 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     });
     document.addEventListener('mousemove', e => {
       if (!avatar.classList.contains('is-open') || intro) return;
+      if (spread) {
+        // The whole hero is the boundary: fold away once the mouse leaves it
+        const h = hero.getBoundingClientRect();
+        if (e.clientY < h.top - 8 || e.clientY > h.bottom + 8) close();
+        return;
+      }
       const r = link.getBoundingClientRect();
       const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
       if (d > CLOSE_RADIUS) close();
@@ -1046,6 +1119,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.addEventListener('scroll', () => {
       if (avatar.classList.contains('is-open')) close();
     }, { passive: true });
+    addEventListener('resize', () => { if (avatar.classList.contains('is-open')) layout(); });
   } else {
     // Touch screens have no hover, and a tap goes to About, so instead:
     // 1) burst once on load, 2) burst again on scrolling back to the top,
