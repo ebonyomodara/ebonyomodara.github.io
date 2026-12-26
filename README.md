@@ -113,6 +113,10 @@ Search `index.html` for `linkedin` and `mailto:` and replace with your real URLs
 
 The filter buttons on the homepage are: Featured, Product Design, Research, Publications. To change them, edit the `<button>` elements in `index.html` (search for `filters`). Make sure the `data-cat` value matches what you use in `projects.json`.
 
+If you add, rename or remove a category, also update the `CATEGORIES` list at the top of the script in `project.html`, which builds the project-page breadcrumbs.
+
+Each category has its own link, so you can share one directly: `index.html?category=research#projects`. The category name is lowercased, with spaces turned into dashes (Product Design → `product-design`). Project pages use these links for their breadcrumb (Projects › Category › Project) and their "Back to … projects" link.
+
 
 ## Previewing locally
 

@@ -13,35 +13,91 @@
 </head>
 <body>
 
-<div class="container">
-  <nav class="nav">
-    <a href="index.html" class="nav__name">Ebony Omodara</a>
-    <div class="nav__links">
-      <a href="index.html#projects">Projects</a>
-      <a href="index.html#about">About</a>
-      <a href="#" target="_blank">LinkedIn ↗</a>
-    </div>
-  </nav>
-</div>
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<div class="container">
-  <p class="breadcrumb"><a href="index.html">Projects</a> / <span id="crumb">Project</span></p>
-  <h1 id="project-title">Loading...</h1>
+<header class="site-header" id="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav__name">Ebony Omodara</a>
+      <ul class="nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#about">About me</a></li>
+        <li><a href="#" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container" tabindex="-1">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li id="crumb-cat-item" hidden><a id="crumb-cat" href="index.html#projects"></a></li>
+      <li><a id="crumb" href="" aria-current="page">Project</a></li>
+    </ol>
+  </nav>
+  <h1 id="project-title">Loading…</h1>
   <div class="project-meta" id="project-meta"></div>
-  <div class="project-cover" id="project-cover"></div>
-  <div class="project-body" id="project-body">
-    <p>Loading project...</p>
+  <div class="project-cover" id="project-cover" role="img" aria-label="" hidden></div>
+  <div class="project-body" id="project-body" aria-live="polite">
+    <p>Loading project…</p>
   </div>
   <div class="project-nav">
-    <a href="index.html#projects">← Back to projects</a>
+    <a href="index.html#projects" id="back-link"><span aria-hidden="true">← </span>Back to projects</a>
   </div>
-</div>
+</main>
+
+<footer>
+  <nav class="section-nav" aria-label="Sections">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#about">About me</a></li>
+    </ul>
+  </nav>
+  <div class="container footer">
+    <p class="footer__copy">&copy; 2027 Ebony Omodara</p>
+  </div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script>
 const params = new URLSearchParams(window.location.search);
 const slug = params.get('slug');
 const body = document.getElementById('project-body');
+
+// ---- Breadcrumb: Projects > Category > Project ----
+// The category is the one the visitor came from (?from=research), else the project's own
+// category, else Featured. Each crumb links back to that exact place on the home page.
+const CATEGORIES = ['Featured', 'Product Design', 'Research', 'Publications'];
+const catSlug = c => c.toLowerCase().replace(/\s+/g, '-');
+const catHref = c => c === 'Featured' ? 'index.html#projects' : `index.html?category=${catSlug(c)}#projects`;
+function setCategory(cat) {
+  const link = document.getElementById('crumb-cat');
+  link.textContent = cat;
+  link.href = catHref(cat);
+  document.getElementById('crumb-cat-item').hidden = false;
+  const back = document.getElementById('back-link');
+  back.href = catHref(cat);
+  back.lastChild.textContent = cat === 'Featured' ? 'Back to featured projects' : `Back to ${cat} projects`;
+}
+const from = CATEGORIES.find(c => catSlug(c) === params.get('from'));
+if (from) setCategory(from);
+else if (slug) {
+  fetch('content/projects.json').then(r => r.json()).then(list => {
+    const p = list.find(x => x.slug === slug);
+    if (!p) return;
+    setCategory(CATEGORIES.includes(p.category) ? p.category : 'Featured');
+  }).catch(() => {});
+}
+document.getElementById('crumb').href = location.pathname.split('/').pop() + location.search;
+
+// Header hairline once the page scrolls
+const header = document.getElementById('site-header');
+const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 if (!slug) {
   body.innerHTML = '<p>No project specified.</p>';
@@ -75,10 +131,12 @@ if (!slug) {
       const cover = document.getElementById('project-cover');
       if (meta.cover) {
         const img = new Image();
-        img.onload = () => { cover.style.backgroundImage = `url(${meta.cover})`; };
+        img.onload = () => { cover.style.backgroundImage = `url(${meta.cover})`; cover.hidden = false; };
+        cover.setAttribute('aria-label', meta.coverAlt || `Cover image for ${meta.title || 'this project'}`);
         img.src = meta.cover;
       }
       body.innerHTML = marked.parse(md.trim());
+      body.removeAttribute('aria-live');
     })
     .catch(() => { body.innerHTML = '<p>This project could not be found.</p>'; });
 }

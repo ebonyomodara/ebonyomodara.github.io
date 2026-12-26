@@ -15,7 +15,7 @@
   --ink: #1A1A18;
   --ink-soft: #555550;
   --ink-faint: #8A8980;
-  --ink-muted: #A8A7A0;
+  --ink-muted: #6B6A64; /* 4.5:1+ on white and the warm tints (WCAG AA) */
   --line: #E6E6E3;
   --warm: #F5F4F0;
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -24,7 +24,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; } /* keep targets clear of the sticky header */
 
 body {
   background: var(--bg);
@@ -36,7 +36,23 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+main:focus { outline: none; }
+
+/* Visible only to screen readers */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* First thing a keyboard user reaches; hidden until focused */
+.skip-link {
+  position: fixed; top: 12px; left: 12px; z-index: 200;
+  background: var(--ink); color: #fff; font-size: 14px; font-weight: 500;
+  padding: 10px 16px; border-radius: 100px;
+  transform: translateY(-160%); transition: transform 0.2s ease;
+}
+.skip-link:focus { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -50,17 +66,37 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   padding-right: var(--page-px);
 }
 
-/* ---- Nav ---- */
+/* ---- Nav (sticks to the top so the sections are always one click away) ---- */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.88);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+.site-header.is-scrolled { border-bottom-color: var(--line); }
 .nav {
   padding: 32px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  transition: padding 0.3s ease;
 }
-.nav__name { font-size: 14px; font-weight: 500; }
-.nav__links { display: flex; gap: 24px; }
-.nav__links a { font-size: 13px; color: var(--ink-soft); transition: color 0.15s; }
+.site-header.is-scrolled .nav { padding: 14px 0; }
+.nav__name { font-size: 14px; font-weight: 500; padding: 6px 0; }
+.nav__links { display: flex; gap: 6px; list-style: none; flex-wrap: wrap; justify-content: flex-end; }
+.nav__links a {
+  display: inline-block; font-size: 13px; color: var(--ink-soft);
+  padding: 6px 10px; border-radius: 100px; border: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
 .nav__links a:hover { color: var(--ink); }
+.nav__links a[aria-current] { color: var(--ink); border-color: var(--ink); }
+@media (max-width: 520px) {
+  .nav__name { display: none; } /* "Home" does the same job; keeps all links on one line */
+  .nav { justify-content: center; }
+}
 
 /* ---- Hero (tall, near full viewport) ---- */
 .hero {
@@ -263,6 +299,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 }
 
 .filters button.is-active { color: var(--ink); border-color: var(--ink); }
+.project-panel[inert] { pointer-events: none; }
 .filters button:not(.is-active):hover { color: var(--ink-soft); border-color: var(--line); }
 
 /* Categories sit side by side and scroll sideways */
@@ -707,27 +744,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   border-color: var(--ink);
 }
 
-/* ---- Scroll to top ---- */
-.scroll-top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+/* ---- Footer section nav (replaces "Back to top") ---- */
+.section-nav {
   padding: 24px 0;
   background: var(--warm);
   text-align: center;
 }
-
-.scroll-top a {
-  font-size: 13px;
-  color: var(--ink-muted);
-  transition: color 0.15s;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.section-nav ul { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; }
+.section-nav a {
+  display: inline-block; font-size: 13px; color: var(--ink-soft);
+  padding: 6px 14px; border-radius: 100px; border: 1px solid var(--line); background: var(--bg);
+  transition: color 0.15s, border-color 0.15s;
 }
-
-.scroll-top a:hover { color: var(--ink); }
+.section-nav a:hover { color: var(--ink); border-color: var(--ink); }
 
 /* ---- Footer ---- */
 .footer {
@@ -737,23 +766,30 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .footer__copy { font-size: 12px; color: var(--ink-muted); }
 </style>
 </head>
-<body>
+<body id="top">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header" id="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Main">
+      <a href="#top" class="nav__name">Ebony Omodara</a>
+      <ul class="nav__links">
+        <li><a href="#top" data-spy="home">Home</a></li>
+        <li><a href="#projects" data-spy="projects">Projects</a></li>
+        <li><a href="#about" data-spy="about">About me</a></li>
+        <li><a href="#" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
 
 <div class="container">
-  <nav class="nav" id="top">
-    <a href="#" class="nav__name">Ebony Omodara</a>
-    <div class="nav__links">
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#" target="_blank">LinkedIn ↗</a>
-    </div>
-  </nav>
-</div>
-
-<div class="container">
-  <section class="hero">
+  <section class="hero" id="home" aria-label="Introduction">
     <div class="hero__avatar" id="hero-avatar">
-      <a href="#about" class="hero__photo-link" id="hero-photo-link">
+      <a href="#about" class="hero__photo-link" id="hero-photo-link" aria-label="About me">
         <div class="hero__photo">
           <img src="assets/about-me-photos/about-me-masters-hci-2025.jpg" alt="Ebony Omodara at her Masters of HCI graduation">
         </div>
@@ -772,14 +808,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 </div>
 
 <div class="container">
-  <section class="projects" id="projects">
+  <section class="projects" id="projects" aria-labelledby="projects-title">
     <div class="projects__head">
-      <h2>Projects</h2>
-      <div class="filters" id="filters">
-        <button class="is-active" data-cat="Featured">Featured</button>
-        <button data-cat="Product Design">Product Design</button>
-        <button data-cat="Research">Research</button>
-        <button data-cat="Publications">Publications</button>
+      <h2 id="projects-title">Projects</h2>
+      <div class="filters" id="filters" role="tablist" aria-label="Project categories">
+        <button type="button" role="tab" class="is-active" data-cat="Featured">Featured</button>
+        <button type="button" role="tab" data-cat="Product Design">Product Design</button>
+        <button type="button" role="tab" data-cat="Research">Research</button>
+        <button type="button" role="tab" data-cat="Publications">Publications</button>
       </div>
     </div>
     <div class="project-track" id="project-track"></div>
@@ -886,22 +922,28 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
     <h2>Connect with me.</h2>
     <p class="connect__sub">I'm open to learn where I can support, and always happy to connect and chat.</p>
     <div class="connect__links">
-      <a href="#" class="connect__link connect__link--primary" target="_blank">LinkedIn ↗</a>
+      <a href="#" class="connect__link connect__link--primary" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </div>
 </section>
 
-<div class="scroll-top">
-  <a href="#top">Back to top ↑</a>
-</div>
+</main>
 
-<div class="section-fade--up"></div>
+<footer>
+  <nav class="section-nav" aria-label="Sections">
+    <ul>
+      <li><a href="#top">Home</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About me</a></li>
+    </ul>
+  </nav>
 
-<div class="container">
-  <footer class="footer">
+  <div class="section-fade--up"></div>
+
+  <div class="container footer">
     <p class="footer__copy">&copy; 2027 Ebony Omodara</p>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <script>
 let projects = [];
@@ -1102,6 +1144,9 @@ function getFiltered(cat) {
   return projects.filter(p => p.category === cat);
 }
 
+// Category <-> URL slug, shared with project.html breadcrumbs ("Product Design" <-> "product-design")
+const catSlug = c => c.toLowerCase().replace(/\s+/g, '-');
+
 (() => {
   const track = document.getElementById('project-track');
   const buttons = [...document.querySelectorAll('#filters button')];
@@ -1110,17 +1155,41 @@ function getFiltered(cat) {
   function fitHeight() {
     if (panels[current]) track.style.height = (panels[current].offsetHeight + 6) + 'px';
   }
-  function setCurrent(i) {
+  // Categories are an ARIA tab list: one selected tab, the others' panels are inert
+  // so keyboard and screen-reader users never land on cards that are scrolled out of view.
+  function setCurrent(i, updateUrl = true) {
     current = i;
-    buttons.forEach((b, k) => b.classList.toggle('is-active', k === i));
+    buttons.forEach((b, k) => {
+      const on = k === i;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on);
+      b.tabIndex = on ? 0 : -1;
+      panels[k].inert = !on;
+    });
     fitHeight();
+    if (updateUrl) {
+      // Remember the category in the address so Back, reloads and shared links return to it
+      const url = new URL(location.href);
+      if (i === 0) url.searchParams.delete('category');
+      else url.searchParams.set('category', catSlug(buttons[i].dataset.cat));
+      history.replaceState(history.state, '', url);
+    }
+  }
+  function goTo(i) {
+    track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? 'instant' : 'smooth' });
+    setCurrent(i);
   }
 
   // One panel per filter button, in the same order
   panels = buttons.map(b => {
+    const slug = catSlug(b.dataset.cat);
     const panel = document.createElement('div');
     panel.className = 'project-panel';
-    panel.setAttribute('aria-label', b.dataset.cat);
+    panel.id = 'panel-' + slug;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', 'tab-' + slug);
+    b.id = 'tab-' + slug;
+    b.setAttribute('aria-controls', panel.id);
     const stack = document.createElement('div');
     stack.className = 'project-stack';
     panel.appendChild(stack);
@@ -1129,21 +1198,43 @@ function getFiltered(cat) {
     return panel;
   });
 
+  // Open on the category named in the address (?category=research), if any
+  const wanted = new URLSearchParams(location.search).get('category');
+  const start = Math.max(0, buttons.findIndex(b => catSlug(b.dataset.cat) === wanted));
+  setCurrent(start, false);
+
   fetch('content/projects.json')
     .then(res => res.json())
     .then(data => {
       projects = data;
-      buttons.forEach((b, i) => renderProjects(panels[i].firstChild, getFiltered(b.dataset.cat), b.dataset.cat === 'Research'));
+      buttons.forEach((b, i) => {
+        renderProjects(panels[i].firstChild, getFiltered(b.dataset.cat), b.dataset.cat === 'Research');
+        // Tell the project page which category it was opened from, for its breadcrumb
+        panels[i].querySelectorAll('a.pcard').forEach(a => { a.href += '&from=' + catSlug(b.dataset.cat); });
+      });
+      track.scrollTo({ left: current * track.clientWidth, behavior: 'instant' });
       fitHeight();
+      // Arrived from a link like index.html?category=research#projects: the cards just changed
+      // the page height, so line the section up under the header again
+      if (location.hash === '#projects') requestAnimationFrame(() =>
+        document.getElementById('projects').scrollIntoView({ behavior: 'instant' }));
     })
     .catch(() => {
       panels[0].firstChild.innerHTML = '<div class="state-msg">Could not load projects.</div>';
     });
 
-  buttons.forEach((b, i) => b.addEventListener('click', () => {
-    track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
-    setCurrent(i);
-  }));
+  buttons.forEach((b, i) => {
+    b.addEventListener('click', () => goTo(i));
+    // Arrow keys move between categories (standard tab-list keyboard pattern)
+    b.addEventListener('keydown', e => {
+      const last = buttons.length - 1;
+      const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      goTo(next);
+      buttons[next].focus();
+    });
+  });
 
   let ticking = false;
   track.addEventListener('scroll', () => {
@@ -1155,7 +1246,36 @@ function getFiltered(cat) {
       if (i !== current) setCurrent(i);
     });
   }, { passive: true });
-  addEventListener('resize', () => { track.scrollTo({ left: current * track.clientWidth, behavior: 'auto' }); fitHeight(); });
+  addEventListener('resize', () => { track.scrollTo({ left: current * track.clientWidth, behavior: 'instant' }); fitHeight(); });
+})();
+
+// ---- Header: hairline once scrolled, and mark the section in view (aria-current) ----
+(() => {
+  const header = document.getElementById('site-header');
+  const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const links = [...document.querySelectorAll('.nav__links a[data-spy]')];
+  const ids = ['home', 'projects', 'about', 'connect'].map(id => document.getElementById(id));
+  let last;
+  function spy() {
+    // The current section is the last one whose top has passed 40% of the screen;
+    // at the very bottom the final section wins. "connect" belongs to no link.
+    const line = innerHeight * 0.4;
+    let active = ids[0].id;
+    ids.forEach(el => { if (el.getBoundingClientRect().top <= line) active = el.id; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) active = 'connect';
+    if (active === last) return;
+    last = active;
+    links.forEach(a => {
+      if (a.dataset.spy === active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
+  addEventListener('resize', spy);
+  spy();
 })();
 
 // ---- About: shared helpers ----
