@@ -213,6 +213,46 @@ main:focus { outline: none; }
   margin-bottom: 16px;
 }
 
+/* "experience" rolls through what it covers: support, interface, automation, research */
+.role { position: relative; display: inline-block; margin-right: 0.14em; }
+.role__window {
+  display: inline-block;
+  height: 1.3em; line-height: 1.3em;
+  /* A clipped box sits on its bottom edge, so lower it by the text's depth below the baseline;
+     the taller window keeps descenders (p, y) unclipped without making the line taller */
+  vertical-align: -0.22em;
+  margin: -0.15em 0 -0.08em;
+  overflow: hidden;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.role__reel { display: flex; flex-direction: column; align-items: flex-start; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.role__reel span { display: block; white-space: nowrap; height: 1.3em; }
+.role__reel.no-anim { transition: none; }
+/* Phones: "designer." always takes the second line, so short and long words don't reflow the hero */
+.role__br { display: none; }
+@media (max-width: 520px) { .role__br { display: inline; } }
+
+/* Footnote-style rainbow dot at the word's bottom right, echoing the photo ring */
+.role__dot {
+  position: absolute; right: -19px; bottom: -4px;
+  width: 24px; height: 24px; /* comfortable tap target around a tiny dot */
+  padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center;
+  border-radius: 50%;
+}
+.role__dot::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: conic-gradient(#FF6B6B, #FFD93D, #6BCB77, #4D96FF, #9B59B6, #FF6B6B);
+  animation: slow-spin 6s linear infinite, role-pulse 2.8s ease-in-out infinite;
+}
+.role__dot:hover::before, .role.is-rolling .role__dot::before { width: 9px; height: 9px; }
+.role__dot:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
+@keyframes role-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(155, 89, 182, 0.0); }
+  50% { box-shadow: 0 0 0 4px rgba(77, 150, 255, 0.14); }
+}
+@media (prefers-reduced-motion: reduce) { .role__dot::before { animation: none; } }
+
 .hero__sub {
   font-size: 16px;
   color: var(--ink-soft);
@@ -870,7 +910,7 @@ main:focus { outline: none; }
         </div>
       </a>
     </div>
-    <h1>Full-time experience designer.</h1>
+    <h1 aria-label="Full-time experience designer.">Full-time <span class="role" id="role"><span class="role__window" aria-hidden="true"><span class="role__reel"><span>experience</span><span>support</span><span>interface</span><span>automation</span><span>research</span><span>experience</span></span></span><button type="button" class="role__dot" id="role-dot" aria-label="What experience means: support, interface, automation and research design"></button></span> <br class="role__br">designer.</h1>
     <p class="hero__sub">I help discover what users need and design buildable systems. Currently working as a customer support designer at <a href="https://team.blue" target="_blank" rel="noopener">team.blue<span class="sr-only"> (opens in a new tab)</span></a> designing and implementing automations to help customers reach their domain and hosting goals even when they aren't sure what's in their way.</p>
   </section>
 </div>
@@ -1062,6 +1102,51 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   link.addEventListener('mouseleave', stop);
   link.addEventListener('focus', () => { if (link.matches(':focus-visible')) start(); });
   link.addEventListener('blur', stop);
+})();
+
+// Hero title: "experience" rolls through support, interface, automation and research, then lands back
+(() => {
+  const role = document.getElementById('role');
+  const win = role.querySelector('.role__window');
+  const reel = role.querySelector('.role__reel');
+  const words = [...reel.children];
+  const last = words.length - 1; // a second "experience" at the end, so the loop never rolls backwards
+  const HOLD = 850;
+  let i = 0, timer = null, hovering = false;
+
+  function show(n, animate = true) {
+    i = n;
+    reel.classList.toggle('no-anim', !animate);
+    reel.style.transform = `translateY(${-n * words[0].offsetHeight}px)`;
+    win.style.width = (words[n].getBoundingClientRect().width + 2) + 'px';
+  }
+  function step(delay) {
+    timer = setTimeout(() => {
+      show(i + 1);
+      if (i < last) return step(HOLD);
+      // Landed on the second "experience": once the roll settles, swap to the first copy (looks identical)
+      timer = setTimeout(() => {
+        show(0, false);
+        if (hovering) step(HOLD);
+        else { role.classList.remove('is-rolling'); timer = null; }
+      }, 650);
+    }, delay);
+  }
+  function play() {
+    if (timer) return;
+    role.classList.add('is-rolling');
+    step(150);
+  }
+  show(0, false);
+  document.fonts?.ready.then(() => show(i, false)); // widths are right once Inter has loaded
+  addEventListener('resize', () => show(i, false));
+
+  if (finePointer) {
+    role.addEventListener('mouseenter', () => { hovering = true; play(); });
+    role.addEventListener('mouseleave', () => { hovering = false; });
+  }
+  document.getElementById('role-dot').addEventListener('click', play);
+  if (!reduceMotion && scrollY < 100) setTimeout(play, 1100);
 })();
 
 // ---- Projects: one panel per category, scrolled sideways ----
