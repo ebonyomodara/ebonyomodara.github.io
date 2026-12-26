@@ -140,9 +140,6 @@ main:focus { outline: none; }
   border-radius: 50%;
   position: relative;
   z-index: 2;
-  -webkit-touch-callout: none; /* long-press opens the photos, not the iOS image menu */
-  -webkit-user-select: none;
-  user-select: none;
 }
 
 .hero__photo-link::before {
@@ -163,7 +160,8 @@ main:focus { outline: none; }
   animation: slow-spin 6s linear infinite;
 }
 
-.hero__avatar.is-open .hero__photo-link::before,
+.hero__photo-link:hover::before,
+.hero__photo-link:focus-visible::before,
 .hero__photo-link:active::before {
   opacity: 1;
   inset: -5px;
@@ -192,92 +190,20 @@ main:focus { outline: none; }
   transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
-.hero__photo-link {
-  transform: translate(var(--mdx, 0px), var(--mdy, 0px));
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero__avatar.is-open .hero__photo {
-  transform: scale(var(--mk, 1.15));
+.hero__photo-link:hover .hero__photo,
+.hero__photo-link:focus-visible .hero__photo {
+  transform: scale(1.15);
   box-shadow: 0 6px 24px rgba(0,0,0,0.06);
 }
 
-.hero__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-/* Satellite photos that burst out of the main photo (state set in JS) */
-.hero__orbit {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.orbit-photo {
-  --dx: 0px;
-  --dy: 0px;
-  --k: 1;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--s);
-  height: var(--s);
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.3);
-  transition: transform 0.3s ease, opacity 0.2s ease, box-shadow 0.3s ease;
-}
-
-.orbit-photo img {
+/* Photos crossfade inside the circle while it's hovered */
+.hero__photo .photo-slide {
+  position: absolute; inset: 0;
   width: 100%; height: 100%; object-fit: cover; display: block;
-  border-radius: 50%; background: var(--line);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-  transition: box-shadow 0.3s ease;
-}
-
-/* Handwritten caption under a photo, shown while it's hovered (wide screens) */
-.orbit-caption {
-  position: absolute; top: 100%; left: 50%;
-  margin-top: 8px;
-  font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive;
-  font-weight: 500; font-size: 22px; line-height: 1.1;
-  color: var(--ink-soft);
-  white-space: nowrap;
   opacity: 0;
-  transform: translate(calc(-50% + var(--cx, 0px)), -4px) rotate(-3deg);
-  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
+  transition: opacity 0.4s ease;
 }
-.orbit-photo:nth-child(even) .orbit-caption { transform: translate(calc(-50% + var(--cx, 0px)), -4px) rotate(2.5deg); }
-.hero__avatar.is-spread .orbit-photo.is-focus .orbit-caption { opacity: 1; transform: translate(calc(-50% + var(--cx, 0px)), 0) rotate(-3deg); }
-.hero__avatar.is-spread .orbit-photo.is-focus:nth-child(even) .orbit-caption { transform: translate(calc(-50% + var(--cx, 0px)), 0) rotate(2.5deg); }
-
-.hero__avatar.is-open .orbit-photo {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translate(calc(-50% + var(--x) + var(--dx)), calc(-50% + var(--y) + var(--dy))) scale(var(--k));
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d), opacity 0.3s ease var(--d), box-shadow 0.3s ease;
-}
-
-/* Once the burst has finished, hover adjustments respond with no stagger */
-.hero__avatar.is-open.is-settled .orbit-photo {
-  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.3s ease, box-shadow 0.3s ease;
-}
-
-.orbit-photo.is-focus { z-index: 1; }
-.orbit-photo.is-focus img { box-shadow: 0 8px 28px rgba(0,0,0,0.14); }
-
-/* Wide screens: photos travel out into the empty space around the text, so glide instead of bounce */
-.hero__avatar.is-spread.is-open .orbit-photo {
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d), opacity 0.4s ease var(--d);
-}
-.hero__avatar.is-spread.is-open.is-settled .orbit-photo {
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .orbit-photo,
-  .hero__avatar.is-open .orbit-photo,
-  .hero__avatar.is-open.is-settled .orbit-photo { transition: opacity 0.2s ease; }
-}
+.hero__photo .photo-slide.is-active { opacity: 1; }
 
 .hero h1 {
   font-size: clamp(28px, 4.5vw, 40px);
@@ -411,20 +337,80 @@ main:focus { outline: none; }
 .section-fade { height: 120px; background: linear-gradient(to bottom, var(--bg), var(--warm)); }
 .section-fade--up { height: 120px; background: linear-gradient(to bottom, var(--warm), var(--bg)); }
 
-/* ---- About me: three views stacked one under another ---- */
+/* ---- About me: three views side by side, scrolled sideways ---- */
 .about-section {
   background: var(--warm);
   position: relative;
-  /* Hidden "What I like" descriptions sit past the edge; don't let them widen the page on phones */
+  /* Hidden "Off the clock" descriptions sit past the edge; don't let them widen the page on phones */
   overflow-x: clip;
 }
 
+.about-track {
+  display: flex;
+  align-items: flex-start; /* each view keeps its own height; JS sizes the track to the current one */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.about-track::-webkit-scrollbar { display: none; }
+
 .about-view {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+
+/* ---- Floating page dots (frosted pill) ---- */
+.about-pager {
+  position: fixed; left: 50%; bottom: 22px; z-index: 50;
+  display: flex; align-items: center; gap: 2px;
+  padding: 6px 10px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid rgba(255,255,255,0.7);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.10), inset 0 1px 0 rgba(255,255,255,0.6);
+  opacity: 0; pointer-events: none;
+  transform: translate(-50%, 16px) scale(0.96);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.about-pager.is-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); }
+.about-pager button {
+  position: relative;
+  width: 28px; height: 28px; /* comfortable tap target around a small dot */
+  padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.about-pager button::before {
+  content: ""; width: 8px; height: 8px; border-radius: 100px;
+  background: #8A8980;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+}
+.about-pager button:hover::before { background: var(--ink-soft); }
+.about-pager button[aria-current="true"] { width: 48px; }
+.about-pager button[aria-current="true"]::before { width: 34px; background: var(--ink-soft); }
+.about-pager button:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; border-radius: 100px; }
+/* Name of the page, shown above the pill on hover or keyboard focus */
+.about-pager button::after {
+  content: attr(data-label);
+  position: absolute; bottom: calc(100% + 12px); left: 50%;
+  transform: translate(-50%, 4px);
+  font-size: 12px; font-weight: 500; color: var(--bg); white-space: nowrap;
+  background: var(--ink); padding: 4px 10px; border-radius: 100px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.about-pager button:hover::after,
+.about-pager button:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
 
 /* "What I like" gets a slightly deeper tone and a faint grid,
    faded out at the top and bottom so it blends into the views around it */
@@ -480,7 +466,7 @@ main:focus { outline: none; }
 .about-text a:hover { border-color: var(--ink); }
 
 /* View 1 image: reveals when the view arrives, then tilts toward the cursor */
-.about-image-wrap { perspective: 900px; }
+.about-image-wrap { perspective: 900px; position: relative; margin: 0; }
 
 .about-image {
   --rx: 0deg;
@@ -497,15 +483,59 @@ main:focus { outline: none; }
   transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, transform 0.25s ease, box-shadow 0.3s ease;
 }
 .about-image img {
+  position: absolute; inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
   transform: scale(1.12);
-  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+.about-image img.is-active { opacity: 1; }
+/* The whole photo is a button that shows the next one */
+.about-image__next {
+  position: absolute; inset: 0; z-index: 2;
+  border: 0; background: none; cursor: pointer; border-radius: inherit;
+}
+.about-image__next:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* Curved handwritten caption hugging the top-right corner */
+.about-caption {
+  position: absolute; z-index: 3;
+  width: 240px; height: 240px;
+  right: -70px; top: -70px; /* the photo's corner sits at (170, 70) in the SVG */
+  overflow: visible; pointer-events: none;
+}
+.about-caption text {
+  font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  font-weight: 500; font-size: 22px;
+  fill: var(--ink-soft);
+  transition: opacity 0.25s ease;
+}
+.about-caption.is-swapping text { opacity: 0; }
+
+/* Small dots under the photo, same language as the page pill */
+.about-dots { display: flex; justify-content: center; gap: 0; margin-top: 14px; }
+.about-dot {
+  width: 22px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.about-dot::before {
+  content: ""; width: 6px; height: 6px; border-radius: 100px; background: #A8A7A0;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+}
+.about-dot:hover::before { background: var(--ink-soft); }
+.about-dot[aria-current="true"] { width: 32px; }
+.about-dot[aria-current="true"]::before { width: 20px; background: var(--ink-soft); }
+@media (max-width: 700px) {
+  .about-inner:not(.work-inner) { gap: 60px; } /* room for the caption above the photo */
+  .about-image-wrap { width: calc(100% - 40px); } /* leave space at the right for the caption */
 }
 .about-view.is-current .about-image { clip-path: inset(0 0 0 0 round 14px); opacity: 1; }
 .about-view.is-current .about-image img { transform: scale(1); }
+.about-image { cursor: pointer; }
 .about-image:hover { box-shadow: 0 18px 40px rgba(0,0,0,0.10); }
 .about-image:hover img { transform: scale(1.04); }
 
@@ -705,7 +735,9 @@ main:focus { outline: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-image, .about-image img, .like, .like__icon, .like__desc { transition-duration: 0.01s; }
+  .about-track { scroll-behavior: auto; }
+  .about-image, .about-image img, .like, .like__icon, .like__desc, .about-pager, .about-pager button,
+  .about-pager button::before, .about-dot, .about-dot::before { transition-duration: 0.01s; }
 }
 
 /* ---- Connect ---- */
@@ -829,16 +861,14 @@ main:focus { outline: none; }
     <div class="hero__avatar" id="hero-avatar">
       <a href="#about" class="hero__photo-link" id="hero-photo-link" aria-label="About me">
         <div class="hero__photo">
-          <img src="assets/about-me-photos/about-me-masters-hci-2025.jpg" alt="Ebony Omodara at her Masters of HCI graduation">
+          <img class="photo-slide is-active" src="assets/about-me-photos/about-me-masters-hci-2025.jpg" alt="Ebony Omodara at her MSc Human-Computer Interaction graduation">
+          <img class="photo-slide" src="assets/about-me-photos/about-me-linkedin-2025.jpg" alt="" loading="lazy">
+          <img class="photo-slide" src="assets/about-me-photos/about-me-ux-event-2025.jpg" alt="" loading="lazy">
+          <img class="photo-slide" src="assets/about-me-photos/about-me-trying-vr-2024.jpg" alt="" loading="lazy">
+          <img class="photo-slide" src="assets/about-me-photos/about-me-tech-conference-2024.jpg" alt="" loading="lazy">
+          <img class="photo-slide" src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpg" alt="" loading="lazy">
         </div>
       </a>
-      <div class="hero__orbit" aria-hidden="true">
-        <span class="orbit-photo" style="--x:-90px;--y:-60px;--s:78px;--d:0ms" data-spread="L,0.72,0.26,150"><img src="assets/about-me-photos/about-me-linkedin-2025.jpg" alt=""><span class="orbit-caption">hi, it's me!</span></span>
-        <span class="orbit-photo" style="--x:60px;--y:-76px;--s:56px;--d:60ms" data-spread="R,0.30,0.19,120"><img src="assets/about-me-photos/about-me-ux-event-2025.jpg" alt=""><span class="orbit-caption">herfuture UX event, 2025</span></span>
-        <span class="orbit-photo" style="--x:94px;--y:-18px;--s:48px;--d:120ms" data-spread="R,0.70,0.50,100"><img src="assets/about-me-photos/about-me-trying-vr-2024.jpg" alt=""><span class="orbit-caption">trying VR, 2024</span></span>
-        <span class="orbit-photo" style="--x:90px;--y:52px;--s:70px;--d:180ms" data-spread="R,0.34,0.80,136"><img src="assets/about-me-photos/about-me-tech-conference-2024.jpg" alt=""><span class="orbit-caption">conference + coffee, 2024</span></span>
-        <span class="orbit-photo" style="--x:-86px;--y:55px;--s:66px;--d:240ms" data-spread="L,0.48,0.74,128"><img src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpg" alt=""><span class="orbit-caption">BSc Psychology, Groningen 2023</span></span>
-      </div>
     </div>
     <h1>Full-time experience designer.</h1>
     <p class="hero__sub">I help discover what users need and design buildable systems. Currently working as a customer support designer at <a href="https://team.blue" target="_blank" rel="noopener">team.blue<span class="sr-only"> (opens in a new tab)</span></a> designing and implementing automations to help customers reach their domain and hosting goals even when they aren't sure what's in their way.</p>
@@ -862,26 +892,47 @@ main:focus { outline: none; }
 
 <div class="section-fade"></div>
 
-<section class="about-section" id="about">
+<section class="about-section" id="about" aria-label="About">
+  <div class="about-track" id="about-track">
 
     <!-- View 1: About me -->
-    <div class="about-view" id="about-me">
+    <div class="about-view" id="about-me" role="group" aria-roledescription="slide" aria-label="About me, 1 of 3">
       <div class="about-inner">
         <div class="about-text">
           <h2>About me</h2>
           <p>One MSc in Human-Computer Interaction, one BSc in Psychology, and a few roles in creative tech later, I've learned to move between research, design and build to fit what people actually need. I research, understand, design and advocate for technology that fits people, not the other way around.</p>
           <p>Right now I'm doing that at <a href="https://team.blue" target="_blank" rel="noopener">team.blue</a>, designing customer care for domain and web hosting so that technology supports the people doing the work instead of replacing them.</p>
         </div>
-        <div class="about-image-wrap">
+        <figure class="about-image-wrap">
           <div class="about-image" id="about-image">
-            <img src="assets/about-me-photos/about-me-masters-hci-2025.jpg" alt="Ebony Omodara at her Masters of HCI graduation">
+              <img class="about-slide is-active" src="assets/about-me-photos/about-me-masters-hci-2025.jpg" alt="Ebony at her MSc Human-Computer Interaction graduation" data-caption="MSc HCI graduation, 2025">
+              <img class="about-slide" src="assets/about-me-photos/about-me-linkedin-2025.jpg" alt="Portrait of Ebony smiling in a blue jumper" data-caption="hi, it&#x27;s me!" loading="lazy">
+              <img class="about-slide" src="assets/about-me-photos/about-me-ux-event-2025.jpg" alt="Ebony with the group at a herfuture UX audit workshop" data-caption="UX audit workshop, 2025" loading="lazy">
+              <img class="about-slide" src="assets/about-me-photos/about-me-trying-vr-2024.jpg" alt="Ebony trying a VR headset" data-caption="trying VR, 2024" loading="lazy">
+              <img class="about-slide" src="assets/about-me-photos/about-me-tech-conference-2024.jpg" alt="Ebony at a tech conference with a coffee and lanyard" data-caption="conference + coffee, 2024" loading="lazy">
+              <img class="about-slide" src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpg" alt="Ebony at her BSc Psychology graduation in Groningen" data-caption="BSc Psychology, Groningen 2023" loading="lazy">
+            <button type="button" class="about-image__next" id="about-next-photo" aria-label="Show next photo"></button>
           </div>
-        </div>
+          <!-- Handwritten caption that curves around the photo's top-right corner -->
+          <svg class="about-caption" viewBox="0 0 240 240" aria-hidden="true">
+            <path id="about-caption-arc" d="M 20 60 L 148 60 A 32 32 0 0 1 180 92 L 180 230" fill="none"/>
+            <text><textPath href="#about-caption-arc" startOffset="50%" text-anchor="middle" id="about-caption-text">MSc HCI graduation, 2025</textPath></text>
+          </svg>
+          <figcaption class="sr-only" id="about-caption-live" aria-live="polite">MSc HCI graduation, 2025</figcaption>
+          <div class="about-dots" role="group" aria-label="Photos">
+            <button type="button" class="about-dot" aria-current="true" aria-label="Photo 1 of 6: MSc HCI graduation, 2025"></button>
+            <button type="button" class="about-dot" aria-label="Photo 2 of 6: hi, it&#x27;s me!"></button>
+            <button type="button" class="about-dot" aria-label="Photo 3 of 6: UX audit workshop, 2025"></button>
+            <button type="button" class="about-dot" aria-label="Photo 4 of 6: trying VR, 2024"></button>
+            <button type="button" class="about-dot" aria-label="Photo 5 of 6: conference + coffee, 2024"></button>
+            <button type="button" class="about-dot" aria-label="Photo 6 of 6: BSc Psychology, Groningen 2023"></button>
+          </div>
+        </figure>
       </div>
     </div>
 
     <!-- View 2: How I work -->
-    <div class="about-view" id="how-i-work">
+    <div class="about-view" id="how-i-work" role="group" aria-roledescription="slide" aria-label="How I work, 2 of 3">
       <div class="about-inner work-inner">
         <h2 class="work-title">How I work</h2>
         <div class="about-text">
@@ -913,7 +964,7 @@ main:focus { outline: none; }
     </div>
 
     <!-- View 3: What I like. Images are sized to real life: --w is the image's width in cm, scaled by --u -->
-    <div class="about-view about-view--likes" id="what-i-like">
+    <div class="about-view about-view--likes" id="what-i-like" role="group" aria-roledescription="slide" aria-label="Off the clock, 3 of 3">
       <div class="likes-inner">
         <div class="likes-field" id="likes-field">
           <div class="likes-title">
@@ -951,7 +1002,15 @@ main:focus { outline: none; }
         </div>
       </div>
     </div>
+  </div>
 </section>
+
+<!-- Floating page dots for the three About views; shown while About is on screen -->
+<nav class="about-pager" id="about-pager" aria-label="About pages">
+  <button type="button" aria-current="true" data-label="About me" aria-label="About me"></button>
+  <button type="button" data-label="How I work" aria-label="How I work"></button>
+  <button type="button" data-label="Off the clock" aria-label="Off the clock"></button>
+</nav>
 
 
 <section class="connect" id="connect">
@@ -987,191 +1046,22 @@ const SMOOTH = 'cubic-bezier(0.22, 1, 0.36, 1)'; // fast start, long soft landin
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Hero photo: satellite photos burst out around the main photo
+// Hero photo: hovering (or keyboard focus) flips through the other photos inside the circle
 (() => {
-  const avatar = document.getElementById('hero-avatar');
   const link = document.getElementById('hero-photo-link');
-  const sats = [...avatar.querySelectorAll('.orbit-photo')];
-  const read = el => { const cs = getComputedStyle(el);
-    return { x: parseFloat(cs.getPropertyValue('--x')), y: parseFloat(cs.getPropertyValue('--y')), s: cs.getPropertyValue('--s').trim() }; };
-  const cluster = sats.map(read);          // the close cluster written in the markup
-  let pos = cluster.map(p => ({ ...p }));  // where each photo currently goes
-  const isMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const hero = avatar.closest('.hero');
-  const textEls = [hero.querySelector('h1'), hero.querySelector('.hero__sub')];
-  let spread = false;
-
-  // Wide screens with a mouse: scatter the photos into the free space either side of the text.
-  // Each photo's data-spread is "side, across, down, size": across = 0..1 through that side's
-  // free space (outer edge to text), down = 0..1 through the hero's height.
-  function layout() {
-    const W = document.documentElement.clientWidth;
-    const a = avatar.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
-    const h = hero.getBoundingClientRect();
-    const t = textEls.map(el => el.getBoundingClientRect());
-    const tL = Math.min(...t.map(r => r.left)) - 32, tR = Math.max(...t.map(r => r.right)) + 32;
-    const side = Math.min(tL, W - tR) - 24;
-    spread = isMouse && side >= 170;
-    avatar.classList.toggle('is-spread', spread);
-    if (!spread) {
-      pos = cluster.map(p => ({ ...p }));
-      sats.forEach((el, i) => { el.style.setProperty('--x', pos[i].x + 'px'); el.style.setProperty('--y', pos[i].y + 'px'); el.style.setProperty('--s', pos[i].s); });
-      return;
-    }
-    const k = Math.max(0.7, Math.min(1.1, side / 340));
-    pos = sats.map((el, i) => {
-      const [sd, fx, fy, sz] = el.dataset.spread.split(',');
-      const size = +sz * k, r = size / 2;
-      const z0 = sd === 'L' ? 24 : tR, z1 = sd === 'L' ? tL : W - 24;
-      const x = z0 + r + +fx * Math.max(0, z1 - z0 - size);
-      const y = Math.min(Math.max(h.top + +fy * h.height, h.top + r + 8), h.bottom - r - 40); // room for the caption
-      // Keep the caption on screen: slide it inward if it would run past either edge
-      const cw = el.querySelector('.orbit-caption').offsetWidth * 1.12 / 2 + 16;
-      el.style.setProperty('--cx', (Math.max(0, cw - x) - Math.max(0, x + cw - W)) + 'px');
-      return { x: x - ax, y: y - ay, s: size + 'px' };
-    });
-    sats.forEach((el, i) => { el.style.setProperty('--x', pos[i].x + 'px'); el.style.setProperty('--y', pos[i].y + 'px'); el.style.setProperty('--s', pos[i].s); });
+  const slides = [...link.querySelectorAll('.photo-slide')];
+  let timer = null, current = 0;
+  const show = i => { slides.forEach((el, k) => el.classList.toggle('is-active', k === i)); current = i; };
+  function start() {
+    if (timer) return;
+    show(1);
+    timer = setInterval(() => show(current % (slides.length - 1) + 1), 700);
   }
-  const CLOSE_RADIUS = 220; // px from the photo's centre before the cluster folds away
-  const FOCUS_SCALE = 1.4, OTHER_SCALE = 0.9, PUSH = 20, LIFT = 12;
-  const MAIN_PUSH = 10, MAIN_SCALE = 1.08; // main photo steps aside and shrinks a touch for a hovered circle
-  let settleTimer = null, intro = false, introTimer = null;
-
-  function open() {
-    if (avatar.classList.contains('is-open')) return;
-    layout();
-    avatar.classList.add('is-open');
-    settleTimer = setTimeout(() => avatar.classList.add('is-settled'), 800);
-  }
-  function close() {
-    clearTimeout(settleTimer);
-    clearTimeout(introTimer);
-    intro = false;
-    unfocus();
-    avatar.classList.remove('is-open', 'is-settled');
-  }
-  function focusSat(i) {
-    if (spread) {
-      // Spread out there's room: just lift the hovered photo and show its caption
-      sats.forEach((el, j) => {
-        el.classList.toggle('is-focus', j === i);
-        el.style.setProperty('--k', j === i ? 1.12 : 0.96);
-      });
-      return;
-    }
-    const l = Math.hypot(pos[i].x, pos[i].y) || 1;
-    avatar.style.setProperty('--mdx', (-pos[i].x / l * MAIN_PUSH) + 'px');
-    avatar.style.setProperty('--mdy', (-pos[i].y / l * MAIN_PUSH) + 'px');
-    avatar.style.setProperty('--mk', MAIN_SCALE);
-    sats.forEach((el, j) => {
-      el.classList.toggle('is-focus', j === i);
-      if (j === i) {
-        // nudge the enlarged circle outward so it doesn't cover the main photo
-        el.style.setProperty('--k', FOCUS_SCALE);
-        el.style.setProperty('--dx', (pos[i].x / l * LIFT) + 'px');
-        el.style.setProperty('--dy', (pos[i].y / l * LIFT) + 'px');
-        return;
-      }
-      const vx = pos[j].x - pos[i].x, vy = pos[j].y - pos[i].y;
-      const len = Math.hypot(vx, vy) || 1;
-      el.style.setProperty('--k', OTHER_SCALE);
-      el.style.setProperty('--dx', (vx / len * PUSH) + 'px');
-      el.style.setProperty('--dy', (vy / len * PUSH) + 'px');
-    });
-  }
-  function unfocus() {
-    ['--mdx', '--mdy', '--mk'].forEach(p => avatar.style.removeProperty(p));
-    sats.forEach(el => {
-      el.classList.remove('is-focus');
-      ['--k', '--dx', '--dy'].forEach(p => el.style.removeProperty(p));
-    });
-  }
-
-  if (isMouse) {
-    // Show the cluster once on load: open for under a second, then fold away.
-    // Hovering during the intro hands control to the visitor, so it stays open.
-    if (window.scrollY < 100) {
-      setTimeout(() => {
-        if (window.scrollY >= 100 || avatar.classList.contains('is-open')) return;
-        open();
-        intro = true;
-        introTimer = setTimeout(close, spread ? 1400 : 900); // spread photos travel further, so linger a little
-      }, 600);
-    }
-    const takeOver = () => { intro = false; clearTimeout(introTimer); };
-    link.addEventListener('mouseenter', () => { takeOver(); open(); });
-    sats.forEach((el, i) => {
-      el.addEventListener('mouseenter', () => { takeOver(); focusSat(i); });
-      el.addEventListener('mouseleave', unfocus);
-    });
-    document.addEventListener('mousemove', e => {
-      if (!avatar.classList.contains('is-open') || intro) return;
-      if (spread) {
-        // The whole hero is the boundary: fold away once the mouse leaves it
-        const h = hero.getBoundingClientRect();
-        if (e.clientY < h.top - 8 || e.clientY > h.bottom + 8) close();
-        return;
-      }
-      const r = link.getBoundingClientRect();
-      const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
-      if (d > CLOSE_RADIUS) close();
-    }, { passive: true });
-    window.addEventListener('scroll', () => {
-      if (avatar.classList.contains('is-open')) close();
-    }, { passive: true });
-    addEventListener('resize', () => { if (avatar.classList.contains('is-open')) layout(); });
-  } else {
-    // Touch screens have no hover, and a tap goes to About, so instead:
-    // 1) burst once on load, 2) burst again on scrolling back to the top,
-    // 3) long-press the photo to open it, 4) tap a circle to enlarge it.
-    const HOLD = 1300, LONG_PRESS = 450;
-    let autoClose = null, pressTimer = null, longPressed = false;
-    let away = window.scrollY > 200;
-
-    const scheduleClose = () => { clearTimeout(autoClose); autoClose = setTimeout(close, HOLD); };
-    const burst = () => { open(); scheduleClose(); };
-
-    if (!away) setTimeout(() => { if (window.scrollY < 100) burst(); }, 900);
-
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      if (y > 60 && avatar.classList.contains('is-open')) close();
-      if (y > 200) away = true;
-      else if (away && y < 20) { away = false; burst(); }
-    }, { passive: true });
-
-    link.addEventListener('touchstart', () => {
-      longPressed = false;
-      pressTimer = setTimeout(() => {
-        longPressed = true;
-        clearTimeout(autoClose);
-        open();
-        if (navigator.vibrate) navigator.vibrate(10);
-      }, LONG_PRESS);
-    }, { passive: true });
-    const endPress = () => {
-      clearTimeout(pressTimer);
-      if (longPressed) scheduleClose();
-    };
-    link.addEventListener('touchend', endPress);
-    link.addEventListener('touchcancel', endPress);
-    link.addEventListener('touchmove', () => clearTimeout(pressTimer), { passive: true });
-    link.addEventListener('contextmenu', e => e.preventDefault());
-    link.addEventListener('click', e => {
-      if (longPressed) { e.preventDefault(); longPressed = false; }
-    });
-
-    sats.forEach((el, i) => el.addEventListener('click', () => {
-      el.classList.contains('is-focus') ? unfocus() : focusSat(i);
-      scheduleClose();
-    }));
-    document.addEventListener('touchstart', e => {
-      if (avatar.classList.contains('is-open') && !avatar.contains(e.target)) close();
-    }, { passive: true });
-  }
-
-  link.addEventListener('focus', () => { if (link.matches(':focus-visible')) open(); });
-  link.addEventListener('blur', close);
+  function stop() { clearInterval(timer); timer = null; show(0); }
+  link.addEventListener('mouseenter', start);
+  link.addEventListener('mouseleave', stop);
+  link.addEventListener('focus', () => { if (link.matches(':focus-visible')) start(); });
+  link.addEventListener('blur', stop);
 })();
 
 // ---- Projects: one panel per category, scrolled sideways ----
@@ -1390,6 +1280,26 @@ function flip(els, mutate, duration = 620) {
     if (entries[0].isIntersecting) { first.classList.add('is-current'); obs.disconnect(); }
   }, { threshold: 0.35 }).observe(first);
 
+  // View 1 photo: click the photo (or a dot) to flip through; caption follows
+  const slides = [...document.querySelectorAll('.about-slide')];
+  const dots = [...document.querySelectorAll('.about-dot')];
+  const capSvg = document.querySelector('.about-caption');
+  const capText = document.getElementById('about-caption-text');
+  const capLive = document.getElementById('about-caption-live');
+  let photo = 0, capTimer = null;
+  function showPhoto(i) {
+    photo = (i + slides.length) % slides.length;
+    slides.forEach((el, k) => el.classList.toggle('is-active', k === photo));
+    dots.forEach((d, k) => k === photo ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+    const cap = slides[photo].dataset.caption;
+    capLive.textContent = cap;
+    capSvg.classList.add('is-swapping');
+    clearTimeout(capTimer);
+    capTimer = setTimeout(() => { capText.textContent = cap; capSvg.classList.remove('is-swapping'); }, reduceMotion ? 0 : 220);
+  }
+  document.getElementById('about-next-photo').addEventListener('click', () => showPhoto(photo + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => showPhoto(i)));
+
   // View 1 image: tilt and glare follow the cursor
   const img = document.getElementById('about-image');
   if (finePointer) {
@@ -1403,6 +1313,65 @@ function flip(els, mutate, duration = 620) {
     });
     img.addEventListener('mouseleave', () => ['--rx', '--ry'].forEach(p => img.style.removeProperty(p)));
   }
+})();
+
+// ---- About: three views scrolled sideways, with floating page dots ----
+(() => {
+  const section = document.getElementById('about');
+  const track = document.getElementById('about-track');
+  const views = [...track.querySelectorAll('.about-view')];
+  const pager = document.getElementById('about-pager');
+  const btns = [...pager.querySelectorAll('button')];
+  let current = 0;
+
+  // The track takes the height of the view that's showing, so short views don't inherit empty space
+  const fitHeight = () => { track.style.height = views[current].offsetHeight + 'px'; };
+  function setCurrent(i) {
+    current = i;
+    btns.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    // Off-screen views are inert, so Tab and screen readers stay on the page that's showing
+    views.forEach((v, k) => { v.inert = k !== i; });
+    fitHeight();
+  }
+  const goTo = (i, instant) => {
+    track.scrollTo({ left: i * track.clientWidth, behavior: instant || reduceMotion ? 'instant' : 'smooth' });
+    setCurrent(i);
+  };
+
+  let ticking = false;
+  track.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== current) setCurrent(i);
+    });
+  }, { passive: true });
+  views.forEach(v => new ResizeObserver(fitHeight).observe(v));
+  addEventListener('resize', () => goTo(current, true));
+
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => goTo(i));
+    b.addEventListener('keydown', e => {
+      const n = { ArrowRight: Math.min(i + 1, btns.length - 1), ArrowLeft: Math.max(i - 1, 0), Home: 0, End: btns.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); goTo(n); btns[n].focus();
+    });
+  });
+
+  // Links to #about land on the first page
+  document.querySelectorAll('a[href="#about"]').forEach(a => a.addEventListener('click', () => goTo(0, true)));
+
+  // The pill floats in while About fills the middle of the screen
+  function checkVisible() {
+    const r = section.getBoundingClientRect(), vh = innerHeight;
+    pager.classList.toggle('is-visible', r.top < vh * 0.6 && r.bottom > vh * 0.55);
+  }
+  addEventListener('scroll', checkVisible, { passive: true });
+  addEventListener('resize', checkVisible);
+  setCurrent(0);
+  checkVisible();
 })();
 
 // ---- View 2: skill pills make room for a description ----

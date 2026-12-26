@@ -85,7 +85,7 @@ Name every image `{project-slug}-{description}.{ext}` (see Naming conventions be
 - **Project images** (covers, figures): `assets/project-photos/`
   - Cover: recommended 16:9, JPG or PNG. Set it as `cover:` in the project's markdown frontmatter and in its `projects.json` entry.
 - **Profile photos** (hero circle + hover satellites): `assets/about-me-photos/`
-  - Square, at least 400×400px. The main photo is inside `#hero-avatar` in `index.html`. Satellite photos are `.orbit-photo` entries; each sets its offset from center (`--x`, `--y`), diameter (`--s`) and stagger delay (`--d`) inline. Hover behaviour (close distance, hover scale, push) is tuned at the top of the hero photo script.
+  - Square, at least 400×400px. The hero circle (`#hero-avatar` in `index.html`) holds one `.photo-slide` per photo; the first shows by default and the rest cycle while it's hovered. The About me photo (`#about-image`) holds the same photos as `.about-slide` images: each has a `data-caption` (the handwritten text that curves around its corner) and a matching `.about-dot` button underneath.
 - **About photo**: also `assets/about-me-photos/`, referenced in the `about-image` block in `index.html`. Portrait, 4:5 ratio, at least 600×750px.
 - **About views**: "How I work" pills are `.skill` buttons (description in `data-desc`); "Off the clock" items are `.like` blocks (desktop position `--x`/`--y`, mobile `--mx`/`--my`). Their images live in `assets/what-i-like-photos/` as `what-i-like-{item}.{ext}` (transparent background where possible) and are drawn at real-world scale: `--w` is the image width in centimetres, multiplied by `--u` (px per cm, set on `.likes-field`). `--min` sets a smallest size for tiny objects; `--r` rotates an image.
 
