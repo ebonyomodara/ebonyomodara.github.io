@@ -670,9 +670,14 @@ main:focus { outline: none; }
 
 @media (max-width: 700px) {
   .likes-field { height: 600px; --u: 8.5px; }
-  .likes-title { top: 0; }
+  .likes-title { top: 0; max-width: none; } /* full width keeps the subtitle to two lines */
   .like { left: var(--mx); top: var(--my); }
   .like__desc { max-width: 180px; }
+}
+@media (max-width: 360px) {
+  /* The subtitle needs a third line here: lift the title so it clears the objects */
+  .likes-field { margin-top: 28px; }
+  .likes-title { top: -28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -888,36 +893,36 @@ main:focus { outline: none; }
       <div class="likes-inner">
         <div class="likes-field" id="likes-field">
           <div class="likes-title">
-            <h2>What I like</h2>
-            <p>Hover over (or tap) an item to learn more.</p>
+            <h2>Off the clock</h2>
+            <p>The things I do away from my desk that shape how I design. Hover over or tap an item to see how.</p>
           </div>
           <div class="like" style="--x:14%;--y:50%;--mx:27%;--my:30%;--w:12.4;--r:-5deg">
             <button type="button" class="like__icon like__icon--book" aria-label="Book"><img src="assets/what-i-like-photos/what-i-like-book.jpg" alt="Women's Liberation and the African Freedom Struggle by Thomas Sankara"></button>
-            <div class="like__desc">I love reading. A recent favourite from 2026: <em>Women's Liberation and the African Freedom Struggle</em> by Thomas Sankara.</div>
+            <div class="like__desc">Reading keeps me curious about how systems shape people's lives. A 2026 favourite: <em>Women's Liberation and the African Freedom Struggle</em> by Thomas Sankara.</div>
           </div>
           <div class="like" style="--x:57%;--y:24%;--mx:73%;--my:31%;--w:18">
             <button type="button" class="like__icon like__icon--board" aria-label="Chess board"><img src="assets/what-i-like-photos/what-i-like-chess-board.jpg" alt="Wooden chess board set up for a game, seen from above"></button>
-            <div class="like__desc">On a 100+ day streak of practising chess, and enjoying every game.</div>
+            <div class="like__desc">100+ days of practising chess. It's taught me to think a few moves ahead, the way I map how a user might move through a product.</div>
           </div>
           <div class="like" style="--x:39%;--y:56%;--mx:26%;--my:52%;--w:8.5;--r:9deg">
             <button type="button" class="like__icon" aria-label="Canada and Netherlands flag pin"><img src="assets/what-i-like-photos/what-i-like-canada-netherlands-pin.webp" alt="Crossed Canadian and Dutch flag pin"></button>
-            <div class="like__desc">Learning Dutch. I'm Canadian, I've lived in the Netherlands for many years (and have Dutch citizenship), and I love it here, so it's well past time. My understanding is okay; speaking is my focus now.</div>
+            <div class="like__desc">Canadian, Dutch citizen, and now learning Dutch. Being a beginner again reminds me what it's like when you don't quite understand the interface yet.</div>
           </div>
           <div class="like" style="--x:87%;--y:42%;--mx:71%;--my:56%;--w:16.7;--r:12deg">
             <button type="button" class="like__icon" aria-label="Coffee cup"><img src="assets/what-i-like-photos/what-i-like-coffee-cup.webp" alt="Cup of black coffee from above"></button>
-            <div class="like__desc">Caffeine lover. Homebrewed coffee, matcha and English breakfast tea are the quickest way to my heart (and to the office).</div>
+            <div class="like__desc">Homebrewed coffee, matcha or English breakfast tea. My best ideas usually start over a cup with someone else.</div>
           </div>
           <div class="like" style="--x:26%;--y:80%;--mx:30%;--my:74%;--w:20;--r:-7deg">
             <button type="button" class="like__icon" aria-label="Crochet hook and yarn"><img src="assets/what-i-like-photos/what-i-like-crochet.avif" alt="Crochet hook and balls of yellow yarn"></button>
-            <div class="like__desc">My favourite movie-watching sport is crocheting.</div>
+            <div class="like__desc">I crochet while watching films. It's design at a small scale: follow a pattern, then break it once you understand it.</div>
           </div>
           <div class="like" style="--x:60%;--y:65%;--mx:77%;--my:74%;--w:6.9;--min:40px;--r:6deg">
             <button type="button" class="like__icon" aria-label="Arduino board"><img src="assets/what-i-like-photos/what-i-like-arduino.png" alt="Arduino Uno board"></button>
-            <div class="like__desc">Physical computing is my next hobby. I've tinkered with Arduino boards before and want to pick it back up.</div>
+            <div class="like__desc">Physical computing is my next hobby. Building with my hands keeps me close to how things actually work, not just how they look.</div>
           </div>
           <div class="like" style="--x:80%;--y:80%;--mx:56%;--my:91%;--w:20;--r:-8deg">
             <button type="button" class="like__icon" aria-label="Envelope"><img src="assets/what-i-like-photos/what-i-like-envelope.png" alt="Pink envelope"></button>
-            <div class="like__desc">Connect with me on LinkedIn, even just for a chat.<br><a href="#" class="like__btn" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+            <div class="like__desc">Want to swap ideas or work on something together? Connect with me on LinkedIn, even just for a chat.<br><a href="#" class="like__btn" target="_blank" rel="noopener">LinkedIn ↗</a></div>
           </div>
         </div>
       </div>
@@ -1421,14 +1426,25 @@ function flip(els, mutate, duration = 620) {
     const cx = like.offsetLeft, cy = like.offsetTop; // centre (box is translated -50%)
     const W = field.clientWidth, pad = 4;
     const d = like.querySelector('.like__desc');
-    const iw = like.offsetWidth / 2, dW = d.offsetWidth;
+    const iw = like.offsetWidth / 2, dW = d.offsetWidth, dH = d.offsetHeight;
+    // Descriptions may use the empty page margin beside the field (wide screens), not just the field
+    const fr = field.getBoundingClientRect();
+    const margin = Math.max(0, Math.min(fr.left, innerWidth - fr.right) - 24);
+    const minX = pad - margin, maxX = W - pad + margin;
+    // Title box, relative to the field, so a description doesn't cover "Off the clock"
+    const title = field.querySelector('.likes-title');
+    const tL = title.offsetLeft, tR = tL + title.offsetWidth, tT = title.offsetTop, tB = tT + title.offsetHeight;
+    const hitsTitle = l => { const x0 = l ? cx - iw - 10 - dW : cx + iw + 10, x1 = x0 + dW;
+      return x0 < tR && x1 > tL && cy - dH / 2 < tB && cy + dH / 2 > tT; };
     // Prefer the side with more room; if the description fits on neither, slide it back on screen
-    const fitsLeft = cx - iw - 10 - dW >= pad, fitsRight = cx + iw + 10 + dW <= W - pad;
+    const fitsLeft = cx - iw - 10 - dW >= minX, fitsRight = cx + iw + 10 + dW <= maxX;
     let left = cx > W / 2;
     if (left && !fitsLeft && fitsRight) left = false;
     else if (!left && !fitsRight && fitsLeft) left = true;
+    // ...and steer clear of the title when the other side also fits
+    if (hitsTitle(left) && (left ? fitsRight : fitsLeft) && !hitsTitle(!left)) left = !left;
     const edge = left ? cx - iw - 10 - dW : cx + iw + 10 + dW;
-    const sx = left ? Math.max(0, pad - edge) : Math.min(0, W - pad - edge);
+    const sx = left ? Math.max(0, minX - edge) : Math.min(0, maxX - edge);
     d.style.setProperty('--sx', sx + 'px');
     like.classList.toggle('like--left', left);
     like.classList.add('is-active');
