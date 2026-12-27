@@ -455,8 +455,15 @@ main:focus { outline: none; }
     linear-gradient(rgba(220,219,213,0.75) 1px, transparent 1px),
     linear-gradient(90deg, rgba(220,219,213,0.75) 1px, transparent 1px);
   background-size: 28px 28px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
+  /* fades in from the top, the bottom and the left edge (the How I work side) */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent),
+    linear-gradient(to right, transparent, #000 var(--side-fade, 220px));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent),
+    linear-gradient(to right, transparent, #000 var(--side-fade, 220px));
+  mask-composite: intersect;
   pointer-events: none;
 }
 .about-view--likes > * { position: relative; }
@@ -754,6 +761,7 @@ main:focus { outline: none; }
 
 @media (max-width: 700px) {
   .about-section { --view-top: 72px; }
+  .about-view--likes::before { --side-fade: 90px; }
   .likes-inner { padding-top: var(--view-top); }
   .likes-field { height: 600px; --u: 8.5px; }
   .likes-title { top: 0; max-width: none; } /* full width keeps the subtitle to two lines */
@@ -779,7 +787,7 @@ main:focus { outline: none; }
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: var(--warm);
+  background: var(--bg);
   padding: 80px var(--page-px);
 }
 
@@ -1051,6 +1059,8 @@ main:focus { outline: none; }
   <button type="button" data-label="Off the clock" aria-label="Off the clock"></button>
 </nav>
 
+<!-- About's warm tone fades back to white before Let's talk -->
+<div class="section-fade--up" aria-hidden="true"></div>
 
 <section class="connect" id="connect">
   <div>
@@ -1064,8 +1074,6 @@ main:focus { outline: none; }
 </section>
 
 </main>
-
-<div class="section-fade--up" aria-hidden="true"></div>
 
 <footer class="container footer">
     <p class="footer__copy">&copy; 2027 Ebony Omodara</p>
