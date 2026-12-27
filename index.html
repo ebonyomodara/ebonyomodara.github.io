@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #FFFFFF;
@@ -145,7 +145,7 @@ main:focus { outline: none; }
 .hero__photo-link::before {
   content: '';
   position: absolute;
-  inset: -4px;
+  inset: -2px;
   border-radius: 50%;
   background: conic-gradient(
     rgba(255,107,107,0.35),
@@ -156,7 +156,7 @@ main:focus { outline: none; }
     rgba(255,107,107,0.35)
   );
   opacity: 0;
-  transition: opacity 0.4s ease, inset 0.4s ease;
+  transition: opacity 0.8s ease, inset 0.4s ease;
   animation: slow-spin 6s linear infinite;
 }
 
@@ -164,19 +164,14 @@ main:focus { outline: none; }
 .hero__photo-link:focus-visible::before,
 .hero__photo-link:active::before,
 .hero__photo-link.is-inviting::before {
-  opacity: 1;
-  inset: -5px;
+  opacity: 0.7;
+  inset: -2.5px;
 }
 
 @keyframes slow-spin { to { transform: rotate(360deg); } }
 
-/* First load: the ring glows in full colour for a moment to invite a hover */
-.hero__photo-link.is-inviting::before {
-  inset: -8px;
-  background: conic-gradient(#FF6B6B, #FFD93D, #6BCB77, #4D96FF, #9B59B6, #FF6B6B);
-  filter: blur(7px) saturate(1.3);
-  animation: slow-spin 3s linear infinite;
-}
+/* First load: the faint ring shows for a moment to invite a hover */
+.hero__photo-link.is-inviting::before { opacity: 0.55; inset: -2px; }
 
 .hero__photo-link::after {
   content: '';
@@ -235,19 +230,12 @@ main:focus { outline: none; }
   transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .role__reel { display: flex; flex-direction: column; align-items: flex-start; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-.role__reel span { display: block; white-space: nowrap; height: 1.3em; transition: color 0.3s ease; }
+.role__reel span { display: block; white-space: nowrap; height: 1.3em; font-weight: 800; transition: color 0.3s ease; } /* bolder than the rest of the title */
 .role__reel.no-anim { transition: none; }
 /* Phones: "designer." always takes the second line, so short and long words don't reflow the hero */
 .role__br { display: none; }
 @media (max-width: 520px) { .role__br { display: inline; } }
 
-/* Underline invites a hover or tap; it takes the colour of the word showing */
-.role::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -0.02em;
-  height: 0.07em; min-height: 2px; border-radius: 2px;
-  background: var(--role-c, currentColor);
-  transition: background-color 0.4s ease;
-}
 /* The whole word is the button (tap on phones, Tab + Enter on keyboards) */
 .role__btn {
   position: absolute; inset: -0.1em -0.05em; z-index: 1;
@@ -383,7 +371,6 @@ main:focus { outline: none; }
 /* ---- About me: three views side by side, scrolled sideways ---- */
 .about-section {
   --view-top: 112px; /* every view's heading starts this far down */
-  --fade: 90px;      /* how far the coloured backgrounds fade in from the top and bottom */
   background: var(--warm);
   position: relative;
   /* Hidden "Off the clock" descriptions sit past the edge; don't let them widen the page on phones */
@@ -457,47 +444,22 @@ main:focus { outline: none; }
 .about-pager button:hover::after,
 .about-pager button:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
 
-/* How I work and Off the clock get their own backgrounds, faded in at the top and bottom
-   so they melt into the sections above and below */
-.about-view--work::before,
+/* "Off the clock" gets a slightly deeper tone and a faint grid,
+   faded out at the top and bottom so it blends into the views around it */
 .about-view--likes::before {
   content: '';
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
-}
-.about-view--work > *, .about-view--likes > * { position: relative; }
-
-/* How I work: rich dark green, shaded with light from the top and from the left side */
-.about-view--work::before {
-  background:
-    radial-gradient(70% 90% at 0% 40%, rgba(84, 145, 112, 0.45), transparent 70%),
-    linear-gradient(180deg, #24503D 0%, #163A2C 45%, #0F2B20 100%);
-}
-.about-view--work .work-title { color: #fff; }
-.about-view--work .about-text p { color: rgba(255,255,255,0.82); }
-.about-view--work .skill-cloud.has-active .skill:not(.is-active) {
-  color: rgba(255,255,255,0.72);
-  background: rgba(255,255,255,0.08);
-  border-color: rgba(255,255,255,0.18);
-}
-.about-view--work .skill.is-active { border-color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
-.about-view--work .skill-desc { border-color: #fff; color: var(--ink); }
-.about-view--work :focus-visible { outline-color: #fff; }
-
-/* Off the clock: a light oak table, grain drawn with an SVG noise filter, planks every 170px */
-.about-view--likes::before {
-  background-color: #C79A68;
+  background-color: #EFEEE8;
   background-image:
-    linear-gradient(180deg, rgba(255,255,255,0.10), rgba(0,0,0,0.10)),
-    repeating-linear-gradient(180deg, transparent 0 168px, rgba(70,40,15,0.30) 168px 170px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='510'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0016 0.16' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.33 0 0 0 0 0.2 0 0 0 0 0.09 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.9' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.18 0 0 0 0 0.08 0 0 0 0.9 -0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    linear-gradient(rgba(220,219,213,0.75) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220,219,213,0.75) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
+  pointer-events: none;
 }
-.about-view--likes::before { background-size: auto, auto, 1800px 510px; }
-.about-view--likes .likes-title h2 { color: var(--ink); }
-.about-view--likes .likes-title p { color: #2E2418; }
+.about-view--likes > * { position: relative; }
 
 .about-inner {
   width: 100%;
@@ -791,7 +753,7 @@ main:focus { outline: none; }
 .like__btn:hover { background: #333; }
 
 @media (max-width: 700px) {
-  .about-section { --view-top: 72px; --fade: 48px; }
+  .about-section { --view-top: 72px; }
   .likes-inner { padding-top: var(--view-top); }
   .likes-field { height: 600px; --u: 8.5px; }
   .likes-title { top: 0; max-width: none; } /* full width keeps the subtitle to two lines */
@@ -838,6 +800,13 @@ main:focus { outline: none; }
 
 .connect__emoji:hover {
   transform: scale(1.3);
+}
+/* The same little grow, played once when Connect scrolls into view */
+.connect__emoji.is-popping { animation: matcha-pop 0.9s cubic-bezier(0.34, 1.4, 0.64, 1); }
+@keyframes matcha-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.3); }
+  100% { transform: scale(1); }
 }
 
 .connect__sub {
@@ -940,7 +909,7 @@ main:focus { outline: none; }
         </div>
       </a>
     </div>
-    <h1 aria-label="Full-time experience designer.">Full-time <span class="role" id="role"><span class="role__window" aria-hidden="true"><span class="role__reel"><span>experience</span><span style="color:#047857">support</span><span style="color:#1D4ED8">interface</span><span style="color:#BE185D">automation</span><span style="color:#C2410C">research</span><span>experience</span></span></span></span><button type="button" class="role__btn" id="role-dot" aria-label="What experience means: support, interface, automation and research design"></button></span> <br class="role__br">designer.</h1>
+    <h1 aria-label="Full-time experience designer.">Full-time <span class="role" id="role"><span class="role__window" aria-hidden="true"><span class="role__reel"><span>experience</span><span style="color:#047857">support</span><span style="color:#1D4ED8">interface</span><span style="color:#BE185D">automation</span><span style="color:#C2410C">research</span><span>experience</span></span></span><button type="button" class="role__btn" id="role-dot" aria-label="What experience means: support, interface, automation and research design"></button></span> <br class="role__br">designer.</h1>
     <p class="hero__sub">I help discover what users need and design buildable systems. Currently working as a customer support designer at <a href="https://team.blue" target="_blank" rel="noopener">team.blue<span class="sr-only"> (opens in a new tab)</span></a> designing and implementing automations to help customers reach their domain and hosting goals even when they aren't sure what's in their way.</p>
   </section>
 </div>
@@ -975,34 +944,34 @@ main:focus { outline: none; }
         </div>
         <figure class="about-image-wrap">
           <div class="about-image" id="about-image">
-              <img class="about-slide is-active" src="assets/about-me-photos/about-me-masters-hci-2025.jpg" alt="Ebony at her MSc Human-Computer Interaction graduation" data-caption="MSc HCI graduation, 2025">
-              <img class="about-slide" src="assets/about-me-photos/about-me-ux-event-2025.jpg" alt="Ebony with the group at a herfuture UX audit workshop" data-caption="UX audit workshop, 2025" loading="lazy">
-              <img class="about-slide" src="assets/about-me-photos/about-me-trying-vr-2024.jpg" alt="Ebony trying a VR headset" data-caption="trying VR, 2024" loading="lazy">
-              <img class="about-slide" src="assets/about-me-photos/about-me-tech-conference-2024.jpg" alt="Ebony at a tech conference with a coffee and lanyard" data-caption="conference + coffee, 2024" loading="lazy">
-              <img class="about-slide" src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpg" alt="Ebony at her BSc Psychology graduation in Groningen" data-caption="BSc Psychology, Groningen 2023" loading="lazy">
+              <img class="about-slide is-active" src="assets/about-me-photos/about-me-masters-hci-2025.jpg" alt="Ebony at her MSc Human-Computer Interaction graduation" data-caption="MSc HCI graduation">
+              <img class="about-slide" src="assets/about-me-photos/about-me-ux-event-2025.jpg" alt="Ebony with the group at a herfuture UX audit workshop" data-caption="UX audit workshop" loading="lazy">
+              <img class="about-slide" src="assets/about-me-photos/about-me-trying-vr-2024.jpg" alt="Ebony trying a VR headset" data-caption="playing with Immersive experiences" loading="lazy">
+              <img class="about-slide" src="assets/about-me-photos/about-me-tech-conference-2024.jpg" alt="Ebony at a tech conference with a coffee and lanyard" data-caption="conference + coffee" loading="lazy">
+              <img class="about-slide" src="assets/about-me-photos/about-me-bachelors-psychology-2023.jpg" alt="Ebony at her BSc Psychology graduation in Groningen" data-caption="BSc Psychology, Groningen" loading="lazy">
               <img class="about-slide" src="assets/about-me-photos/about-me-linkedin-2025.jpg" alt="Portrait of Ebony smiling in a blue jumper" data-caption="hi, it&#x27;s me!" loading="lazy">
             <button type="button" class="about-image__next" id="about-next-photo" aria-label="Show next photo"></button>
             <div class="about-dots" role="group" aria-label="Photos">
-              <button type="button" class="about-dot" aria-current="true" aria-label="Photo 1 of 6: MSc HCI graduation, 2025"></button>
-              <button type="button" class="about-dot" aria-label="Photo 2 of 6: UX audit workshop, 2025"></button>
-              <button type="button" class="about-dot" aria-label="Photo 3 of 6: trying VR, 2024"></button>
-              <button type="button" class="about-dot" aria-label="Photo 4 of 6: conference + coffee, 2024"></button>
-              <button type="button" class="about-dot" aria-label="Photo 5 of 6: BSc Psychology, Groningen 2023"></button>
+              <button type="button" class="about-dot" aria-current="true" aria-label="Photo 1 of 6: MSc HCI graduation"></button>
+              <button type="button" class="about-dot" aria-label="Photo 2 of 6: UX audit workshop"></button>
+              <button type="button" class="about-dot" aria-label="Photo 3 of 6: playing with Immersive experiences"></button>
+              <button type="button" class="about-dot" aria-label="Photo 4 of 6: conference + coffee"></button>
+              <button type="button" class="about-dot" aria-label="Photo 5 of 6: BSc Psychology, Groningen"></button>
               <button type="button" class="about-dot" aria-label="Photo 6 of 6: hi, it&#x27;s me!"></button>
             </div>
           </div>
           <!-- Handwritten caption along the top edge, bending gently round the top-right corner -->
           <svg class="about-caption" viewBox="0 0 240 240" aria-hidden="true">
             <path id="about-caption-arc" d="M -130 58 L 120 58 C 150 58 176 66 194 96" fill="none"/>
-            <text><textPath href="#about-caption-arc" startOffset="100%" text-anchor="end" id="about-caption-text">MSc HCI graduation, 2025</textPath></text>
+            <text><textPath href="#about-caption-arc" startOffset="100%" text-anchor="end" id="about-caption-text">MSc HCI graduation</textPath></text>
           </svg>
-          <figcaption class="sr-only" id="about-caption-live" aria-live="polite">MSc HCI graduation, 2025</figcaption>
+          <figcaption class="sr-only" id="about-caption-live" aria-live="polite">MSc HCI graduation</figcaption>
         </figure>
       </div>
     </div>
 
     <!-- View 2: How I work -->
-    <div class="about-view about-view--work" id="how-i-work" role="group" aria-roledescription="slide" aria-label="How I work, 2 of 3">
+    <div class="about-view" id="how-i-work" role="group" aria-roledescription="slide" aria-label="How I work, 2 of 3">
       <div class="about-inner work-inner">
         <h2 class="work-title">How I work</h2>
         <div class="about-text">
@@ -1154,7 +1123,6 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     reel.classList.toggle('no-anim', !animate);
     reel.style.transform = `translateY(${-n * words[0].offsetHeight}px)`;
     win.style.width = (words[n].getBoundingClientRect().width + 2) + 'px';
-    role.style.setProperty('--role-c', getComputedStyle(words[n]).color);
   }
   function step(delay) {
     timer = setTimeout(() => {
@@ -1177,12 +1145,23 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.fonts?.ready.then(() => show(i, false)); // widths are right once Inter has loaded
   addEventListener('resize', () => show(i, false));
 
-  if (finePointer) {
-    role.addEventListener('mouseenter', () => { hovering = true; play(); });
-    role.addEventListener('mouseleave', () => { hovering = false; });
-  }
+  // Hovering the word keeps it rolling; leaving lets it land back on "experience"
+  role.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; play(); } });
+  role.addEventListener('pointerleave', () => { hovering = false; });
   document.getElementById('role-dot').addEventListener('click', play);
   if (!reduceMotion && scrollY < 100) setTimeout(play, 1100);
+})();
+
+// Connect: the matcha does its little grow when the section scrolls into view
+(() => {
+  const cup = document.querySelector('.connect__emoji');
+  if (reduceMotion || !cup) return;
+  new IntersectionObserver((entries, obs) => {
+    if (!entries[0].isIntersecting) return;
+    cup.classList.add('is-popping');
+    cup.addEventListener('animationend', () => cup.classList.remove('is-popping'), { once: true });
+    obs.disconnect();
+  }, { threshold: 0.6 }).observe(cup);
 })();
 
 // ---- Projects: one panel per category, scrolled sideways ----
