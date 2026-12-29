@@ -756,12 +756,12 @@ main:focus { outline: none; }
   padding: 10px 14px;
   opacity: 0;
   pointer-events: none;
-  transform: translate(var(--sx, 0px), -50%) scale(0.92);
+  transform: translate(var(--sx, 0px), calc(-50% + var(--sy, 0px))) scale(0.92);
   transform-origin: left center;
   transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .like--left .like__desc { left: auto; right: calc(100% + 10px); transform-origin: right center; }
-.like.is-active .like__desc { opacity: 1; pointer-events: auto; transform: translate(var(--sx, 0px), -50%) scale(1); }
+.like.is-active .like__desc { opacity: 1; pointer-events: auto; transform: translate(var(--sx, 0px), calc(-50% + var(--sy, 0px))) scale(1); }
 
 .like__btn {
   display: inline-block;
@@ -1062,6 +1062,10 @@ main:focus { outline: none; }
           <div class="like" style="--x:60%;--y:65%;--mx:77%;--my:74%;--w:6.9;--min:40px;--r:6deg">
             <button type="button" class="like__icon" aria-label="Arduino board"><img src="assets/what-i-like-photos/what-i-like-arduino.png" alt="Arduino Uno board"></button>
             <div class="like__desc">Physical computing is my next hobby. Building with my hands keeps me close to how things actually work, not just how they look.</div>
+          </div>
+          <div class="like" style="--x:87%;--y:13%;--mx:34%;--my:61%;--w:14;--r:-4deg">
+            <button type="button" class="like__icon" aria-label="Glasses"><img src="assets/what-i-like-photos/what-i-like-glasses.png" alt="Pair of black glasses"></button>
+            <div class="like__desc">With a BSc in Psychology, I'm always curious about the struggles behind how people behave, and how everyone experiences tech. Even the coolest new experiences should meet accessibility standards. In the age of vibe coding, that matters more than ever.</div>
           </div>
           <div class="like" style="--x:80%;--y:80%;--mx:56%;--my:91%;--w:20;--r:-8deg">
             <button type="button" class="like__icon" aria-label="Envelope"><img src="assets/what-i-like-photos/what-i-like-envelope.png" alt="Pink envelope"></button>
@@ -1659,6 +1663,9 @@ function flip(els, mutate, duration = 620) {
     const edge = left ? cx - iw - 10 - dW : cx + iw + 10 + dW;
     const sx = left ? Math.max(0, minX - edge) : Math.min(0, maxX - edge);
     d.style.setProperty('--sx', sx + 'px');
+    // ...and keep it inside the field vertically, for items near the top or bottom edge
+    const sy = Math.max(0, dH / 2 - cy) + Math.min(0, field.clientHeight - (cy + dH / 2));
+    d.style.setProperty('--sy', sy + 'px');
     like.classList.toggle('like--left', left);
     like.classList.add('is-active');
     field.classList.add('has-active');
@@ -1676,7 +1683,9 @@ function flip(els, mutate, duration = 620) {
       // keep pushed items inside the field
       const mx = o.offsetWidth / 2, my = o.offsetHeight / 2; // keep the whole object, not just its centre, inside
       const nx = Math.min(field.clientWidth - mx, Math.max(mx, o.offsetLeft + vx / dist * push));
-      const ny = Math.min(field.clientHeight - my, Math.max(my, o.offsetTop + vy / dist * push));
+      let ny = Math.min(field.clientHeight - my, Math.max(my, o.offsetTop + vy / dist * push));
+      // never push an item onto the "Off the clock" title: drop it below the title instead
+      if (nx - mx < tR && nx + mx > tL && ny - my < tB && ny + my > tT) ny = Math.min(field.clientHeight - my, tB + my + 8);
       o.style.setProperty('--dx', (nx - o.offsetLeft) + 'px');
       o.style.setProperty('--dy', (ny - o.offsetTop) + 'px');
       o.style.setProperty('--k', dist < reach ? 0.88 : 0.95);
