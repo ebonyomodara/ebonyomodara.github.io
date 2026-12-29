@@ -45,6 +45,7 @@
   </div>
   <div class="project-nav">
     <a href="index.html#projects" id="back-link"><span aria-hidden="true">← </span>Back to projects</a>
+    <a href="" id="next-link" class="next-link" hidden><span class="next-link__label">Next project</span><span class="next-link__title"><span id="next-title"></span> <span aria-hidden="true">→</span></span></a>
   </div>
 </main>
 
@@ -82,14 +83,29 @@ function setCategory(cat) {
   back.lastChild.textContent = cat === 'Featured' ? 'Back to featured projects' : `Back to ${cat} projects`;
 }
 const from = CATEGORIES.find(c => catSlug(c) === params.get('from'));
+const projectList = fetch('content/projects.json').then(r => r.json()).catch(() => []);
 if (from) setCategory(from);
 else if (slug) {
-  fetch('content/projects.json').then(r => r.json()).then(list => {
+  projectList.then(list => {
     const p = list.find(x => x.slug === slug);
     if (!p) return;
     setCategory(CATEGORIES.includes(p.category) ? p.category : 'Featured');
-  }).catch(() => {});
+  });
 }
+
+// ---- Next project: the next one in the tab the visitor came from (else in the full list), wrapping round ----
+if (slug) projectList.then(list => {
+  let pool = from === 'Featured' ? list.filter(p => p.featured)
+           : from ? list.filter(p => p.category === from) : list;
+  let i = pool.findIndex(p => p.slug === slug), inTab = !!from;
+  if (i === -1 || pool.length < 2) { pool = list; i = list.findIndex(p => p.slug === slug); inTab = false; }
+  if (i === -1 || pool.length < 2) return;
+  const next = pool[(i + 1) % pool.length];
+  const link = document.getElementById('next-link');
+  link.href = 'project.html?slug=' + encodeURIComponent(next.slug) + (inTab ? '&from=' + catSlug(from) : '');
+  document.getElementById('next-title').textContent = next.title;
+  link.hidden = false;
+});
 document.getElementById('crumb').href = location.pathname.split('/').pop() + location.search;
 
 // Header hairline once the page scrolls
@@ -137,6 +153,12 @@ if (!slug) {
       }
       body.innerHTML = marked.parse(md.trim());
       body.removeAttribute('aria-live');
+      // Reading time (about 220 words a minute), plus a "Snapshot" note for the short pieces
+      const words = body.textContent.trim().split(/\s+/).length;
+      const read = document.createElement('span');
+      read.className = 'meta-read';
+      read.textContent = (meta.format === 'snapshot' ? 'Snapshot · ' : '') + Math.max(1, Math.round(words / 220)) + ' min read';
+      metaEl.appendChild(read);
     })
     .catch(() => { body.innerHTML = '<p>This project could not be found.</p>'; });
 }

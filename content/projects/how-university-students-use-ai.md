@@ -17,42 +17,57 @@ cover: assets/project-photos/how-university-students-use-ai-cover.jpg
 
 <p class="facts-tools"><span>Tools</span> NVivo</p>
 
-## The Goal
+<div class="glance">
+<h2>At a glance</h2>
+<dl>
+  <dt>Problem</dt><dd>Research on ChatGPT focused on what it <em>can</em> do, not on how students actually use it.</dd>
+  <dt>Why it mattered</dt><dd>Without knowing how students really use AI, universities and tool designers can't make good decisions about its place in education.</dd>
+  <dt>What I did</dt><dd>With my teammate, I reviewed the literature, ran interviews and diary studies, and analysed the results in NVivo.</dd>
+  <dt>Result</dt><dd>Clear patterns in why and how often students use ChatGPT and what worries them, and the 3rd best presentation award at Utrecht University's 2024 qualitative research conference.</dd>
+</dl>
+</div>
 
-### How is ChatGPT used in higher education?
+## The problem
 
-Research on GPT models has primarily **focused on what it *can* do instead of what's actually being done.** To address this gap, we focused on students' perceptions, usage behaviours, and academic impact. We sought to understand why students use ChatGPT, how effective it is, and their future intentions regarding its use. Additionally, we explored the tool's limitations and compared its utility with traditional learning tools, aiming to provide a comprehensive overview of its current and potential future role in academia.
+Our question was simple: *how is ChatGPT used in higher education?* We wanted to understand why students use it, how effective they find it, what its limits are, how it compares to traditional learning tools, and whether they plan to keep using it.
 
-## The Research
+## My role
 
-### My teammate and I reviewed literature, conducted interviews, and facilitated diary studies to investigate the effectiveness, usage patterns, and academic impact of AI.
+I worked as one of two researchers, sharing every stage with my teammate:
 
-![Certificate of the 3rd best presentation award at the qualitative research conference of 2024 at Utrecht University, presented to Ebony Omodara and Lizzy Brans](assets/project-photos/how-university-students-use-ai-award.jpeg)
+- **Literature review** to find the gap
+- **Interviews** and **diary studies** with students
+- **Analysis** of interviews and diary entries in NVivo
+- **Visualising** the qualitative findings and presenting them
 
-These methods allowed us to capture insights into students' reflections, perceptions, and comparisons of ChatGPT with other learning tools. Insights into themes such as reasons for usage, limitations, and future intentions regarding ChatGPT in higher education were observed.
+## Key decisions
 
-## The Result
+### Diaries as well as interviews
 
-### Participants highlighted diverse reasons for using the tool, ranging from academic support to enhancing productivity.
+Interviews tell you what people remember and believe. Diaries show what they actually do. Combining the two let us compare students' reflections with their real, day-to-day use.
 
-We identified distinct usage patterns and perceptions of effectiveness, which strongly influenced students' intentions for future use. Moreover, our study illuminated the limitations of ChatGPT, including reliability concerns and comparisons with traditional learning methods. These findings collectively contribute to understanding the evolving landscape of human-machine interactions in educational contexts.
+### Comparing AI with the alternatives
 
-**Detailed results**
+We didn't study ChatGPT on its own. We asked students how it compared to other digital tools and traditional methods, which showed when they chose it and when they didn't.
 
-- The most common use was for explanations, followed by essay writing help. The least common use was clarification of material.
-- Most students used ChatGPT to save time and improve understanding. The least usage was for practice.
-- In one week, students commonly used ChatGPT 6-7 times. This amount varied.
-- Students were concerned about academic integrity, overreliance on ChatGPT, laziness due to increased usage, and the quality of research.
-- Students used both simple and detailed prompts, and prompts that included data.
-- Before choosing to use ChatGPT, students compared its use to other digital tools or traditional methods. It was not always the first option.
-- Students reflected on ethical concerns, its potential impact on the job market, plagiarism, and its future as an educational tool.
+## Outcome
+
+Students used ChatGPT for many reasons, from academic support to productivity, and how effective they found it shaped whether they planned to keep using it.
+
+- The most common use was **explanations**, followed by **help with essay writing**. The least common was clarifying course material.
+- Most students used it to **save time** and **understand things better**. Practice was the least common reason.
+- In one week, students typically used it **6–7 times**, though this varied.
+- Students worried about **academic integrity**, **over-reliance**, becoming lazy, and the quality of research.
+- ChatGPT **wasn't always their first choice**: they weighed it against other tools and traditional methods first.
+- They also reflected on ethics, plagiarism, the job market and its future in education.
+
+<figure>
+<img src="assets/project-photos/how-university-students-use-ai-award.jpeg" alt="Certificate of the 3rd best presentation award at the qualitative research conference of 2024 at Utrecht University, presented to Ebony Omodara and Lizzy Brans">
+<figcaption>Our 3rd best presentation award at Utrecht University's 2024 qualitative research conference.</figcaption>
+</figure>
 
 ## Reflection
 
-### This study showed the complexities of understanding how AI is used for learning, and how it can expand our view of learning technologies as a whole.
-
-I sharpened my skills in interviewing and analysing diary entries to draw meaningful insights, and collaborating with my teammate taught me how to synthesise different perspectives and visualise qualitative data effectively.
-
----
-
-**Thank you for exploring my portfolio.**
+- Understanding how AI is used for learning is more complex than it looks, and it widened how I think about learning technology as a whole.
+- I sharpened my interviewing and learned to draw meaningful insights from diary entries.
+- Working with my teammate taught me to bring different perspectives together and visualise qualitative data clearly.

@@ -64,6 +64,7 @@ h1 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 600; letter-spacing: -0.0
 .project-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 32px; }
 .pill { font-size: 11px; font-weight: 500; color: var(--ink-soft); border: 1px solid var(--line); padding: 3px 10px; border-radius: 100px; display: inline-flex; align-items: center; gap: 4px; }
 .pill__lock { flex: none; }
+.meta-read { font-size: 12px; color: var(--ink-muted); align-self: center; margin-left: 6px; }
 
 .project-cover { width: 100%; aspect-ratio: 16/9; border-radius: 12px; background: var(--line) center/cover; margin-bottom: 48px; }
 
@@ -82,6 +83,21 @@ h1 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 600; letter-spacing: -0.0
 @media (max-width: 640px) { .project-body .facts { grid-template-columns: 1fr 1fr; } }
 .project-body .facts-tools { font-size: 13px; color: var(--ink-muted); margin: 12px 0 0; }
 .project-body .facts-tools span { font-weight: 500; color: var(--ink); margin-right: 6px; }
+/* At a glance: the four answers a recruiter wants, in the same place on every case study */
+.project-body .glance { background: #F7F6F3; border-radius: 12px; padding: 20px 24px 22px; margin: 28px 0 8px; }
+.project-body .glance h2 { font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--ink); margin: 0 0 14px; }
+.project-body .glance dl { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px 24px; }
+.project-body .glance dt { font-size: 13px; font-weight: 500; color: var(--ink-muted); padding-top: 1px; }
+.project-body .glance dd { font-size: 15px; line-height: 1.5; color: var(--ink); }
+@media (max-width: 640px) {
+  .project-body .glance { padding: 18px 18px 20px; }
+  .project-body .glance dl { grid-template-columns: 1fr; gap: 2px; }
+  .project-body .glance dd + dt { margin-top: 12px; }
+}
+.project-body h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); margin: 32px 0 10px; }
+.project-body figure { margin: 12px 0 28px; }
+.project-body figure img { margin: 0; }
+.project-body figure figcaption { font-size: 13px; color: var(--ink-muted); margin-top: 8px; line-height: 1.5; }
 .project-body img { width: 100%; border-radius: 8px; margin: 12px 0 24px; }
 .project-body figure.video { margin: 12px 0 24px; }
 .project-body figure.video video { display: block; width: 100%; height: auto; border-radius: 8px; background: #F5F4F0; }
@@ -129,9 +145,15 @@ h1 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 600; letter-spacing: -0.0
   }
 }
 
-.project-nav { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); }
+.project-nav { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 20px 32px; flex-wrap: wrap; }
 .project-nav a { font-size: 14px; color: var(--ink-soft); transition: color 0.15s; }
 .project-nav a:hover { color: var(--ink); }
+.next-link { display: flex; flex-direction: column; align-items: flex-end; text-align: right; max-width: 24em; margin-left: auto; }
+.next-link[hidden] { display: none; }
+.next-link__label { font-size: 12px; color: var(--ink-muted); margin-bottom: 2px; }
+.project-nav .next-link__title { font-size: 15px; font-weight: 500; color: var(--ink); }
+.next-link:hover .next-link__title { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 520px) { .next-link { align-items: flex-start; text-align: left; margin-left: 0; } }
 
 /* ---- Footer: copyright on one side, section links on the other ---- */
 .footer {

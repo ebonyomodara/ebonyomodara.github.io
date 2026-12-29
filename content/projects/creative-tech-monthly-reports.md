@@ -3,6 +3,7 @@ title: Creative Tech Monthly Reports
 category: Publications
 pills: [Publications, Copywriting, Report]
 tools: [Google Workspace]
+format: snapshot
 cover: assets/project-photos/creative-tech-monthly-reports-edition-23.png
 ---
 
@@ -17,13 +18,11 @@ cover: assets/project-photos/creative-tech-monthly-reports-edition-23.png
 
 <p class="facts-tools"><span>Tools</span> Google Workspace</p>
 
-## At Monks
+## What I did
 
-As part of my internship, I've been sourcing resources on the latest trends in creative and innovative technology. This content is a passion project from the Monks global team of creative technologists, developers, and technical directors. We focus on spotting opportunities, sharing best practices, offering insights, and showcasing the power of innovation to clients and teams.
+I sourced the latest trends in creative and innovative technology for the reports, a passion project from Monks' global team of creative technologists, developers and technical directors. The reports spot opportunities, share best practices and show clients and teams what's possible. I also made AI-generated images for the decks, which was a favourite part.
 
-I've enjoyed staying up to date with the latest trends and building my creative technology skills. On top of that, I've really loved using AI to make images for the decks!
-
-## Editions I've Worked On
+## The editions
 
 Each image links to its edition.
 
@@ -52,6 +51,3 @@ Each image links to its edition.
 <figcaption><a href="https://docs.google.com/presentation/d/e/2PACX-1vR-vto3F63eZP62ouA8c-z_5ZT_0-q4qitSfFgwJt86FOiawvcOvAHSD25IhlU4yGw1wLZ4niW6UET1/pub?start=false&loop=false&delayms=3000" target="_blank" rel="noopener">Edition 19 ↗<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
 </figure>
 
----
-
-**Thank you for exploring my portfolio.**

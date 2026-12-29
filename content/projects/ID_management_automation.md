@@ -17,65 +17,82 @@ cover: assets/project-photos/ID_management_automation-cover.png
 
 <p class="facts-tools"><span>Tools</span> Google AppSheet</p>
 
-## Project Overview
+<div class="glance">
+<h2>At a glance</h2>
+<dl>
+  <dt>Problem</dt><dd>My family kept passports and IDs in one spreadsheet, and documents were expiring without anyone noticing.</dd>
+  <dt>Why it mattered</dt><dd>An expired document is stressful and slow to fix, and a spreadsheet didn't work for family members with very different levels of tech skill.</dd>
+  <dt>What I did</dt><dd>I asked each family member what they needed, designed and built the app in Google AppSheet, tested it with everyone and launched it.</dd>
+  <dt>Result</dt><dd>A live app for the whole family that sends email and app alerts before a document expires.</dd>
+</dl>
+</div>
 
-My family had a simple spreadsheet of personal documents and their expiration dates. I made an app for everyone to easily see their documents and get notified when things need to be renewed.
-![App screenshot - Dashboard View](assets/project-photos/ID_management_automation-laptop_mockup.png)
+<figure>
+<img src="assets/project-photos/ID_management_automation-laptop_mockup.png" alt="The app's dashboard on a laptop, listing family documents and their expiry dates">
+<figcaption>The dashboard puts the documents that need action first.</figcaption>
+</figure>
 
-### Responsibilites
-- Correspond **with the members** to understand which information was relevant and needed to be communicated.
-- **Transform** CSV file into a simple UI using **Google AppSheet**
-- **Test** the application with all users
-- **Launch** the application for all members
+## The problem
 
-### Inspiration Statement
-> I can't believe you let your drivers license expire. 
+My family had a simple spreadsheet of personal documents and their expiration dates. Nobody checked it, so renewals were missed. It all started with one comment:
 
-## Design Considerations
+> "I can't believe you let your drivers license expire."
 
-The app had to be accessible by all users, meaning a diverse set of tech literacy skills and access points. I made sure information required little interaction to reach, with multiple ways to access it: by document holder, by country, by date, and by renewal urgency.
+## My role
+
+This was a solo project, from first conversation to launch.
+
+- **Talked to each family member** to understand which information mattered to them and what needed to be communicated.
+- **Turned the spreadsheet** into a simple app using Google AppSheet.
+- **Tested** the app with every user.
+- **Launched** it for the whole family.
+
+## Key decisions
+
+### Several ways to find the same document
+
+Everyone in my family uses technology differently, so I didn't want one "right" way in. You can find a document by holder, by country, by date in a calendar, or by how urgently it needs renewing.
+
 <div class="two-col">
-   <img src="assets/project-photos/ID_management_automation-phone_mockup_1.png" alt="App screenshot - Phone Mockup">
-    <div>
+  <img src="assets/project-photos/ID_management_automation-phone_mockup_1.png" alt="The app on a phone, showing documents grouped by holder">
+  <div>
     <ul>
-      <li>Documents that required action appeared first in the view</li>
-      <li>Clear and distinctive iconography and coloring</li>
-      <li>A view to understand the <strong>chronological order</strong> of who needs to renew their documents</li>
-      <li>A view to see documents by <strong>document holder</strong></li>
-      <li>A view to see documents by <strong>country</strong></li>
-      <li>A view to see documents by date → <strong>calendar</strong> view</li>
-      <li>A form structured in a detailed and logical order, allowing <strong>flexibility</strong> to return and add missing details later</li>
+      <li>A view in <strong>chronological order</strong> of who needs to renew next</li>
+      <li>A view by <strong>document holder</strong></li>
+      <li>A view by <strong>country</strong></li>
+      <li>A <strong>calendar</strong> view by date</li>
     </ul>
   </div>
 </div>
 
+### Urgent things first, with very little tapping
 
+Documents that need action appear first, with clear icons and colours, so most people never have to search at all.
 
+### Let the app do the remembering
 
-## Automation
+Nobody should have to open the app to stay on top of things. Each document holder gets an email and an app notification when one of their documents is close to expiring.
 
-I set up a system that alerts each document holder via email and app notifications when one of their documents are nearing expiration.
-![Automated Email](assets/project-photos/ID_management_automation-automation_image.png)
+<figure>
+<img src="assets/project-photos/ID_management_automation-automation_image.png" alt="An automated reminder email telling a family member that their document expires soon">
+<figcaption>The automatic reminder each document holder receives.</figcaption>
+</figure>
 
-## User Testing
+### Forms you can finish later
 
-With each family member, I conducted a quick test to ensure they could easily find the information they needed. Through testing and iterations, I finalized an app that made all information types easily accessible, and that required little interactions to find what to do next in different use cases.
-![App screenshots - Mobile Dashboards](assets/project-photos/ID_management_automation-phone_mockup_2.png)
+The form follows a logical order, and you can come back to add missing details later, so nobody gets stuck because they don't have a document to hand.
+
+## Outcome
+
+I ran a quick test with each family member to check they could find what they needed. After a few rounds of changes, every type of information was easy to reach and the next step was always clear.
+
+<figure>
+<img src="assets/project-photos/ID_management_automation-phone_mockup_2.png" alt="Three phone screens of the app's mobile dashboards">
+<figcaption>The final mobile dashboards.</figcaption>
+</figure>
 
 ## Reflection
 
-I really enjoyed this project because it gave me a chance to practice app development and UX testing in a quick, hands-on way. Since this project I've created and launched other data management applications:
-
-<div class="callout">
-💡 Acheivement Management app @ monks.com
-</div>
-
-<div class="callout">
-💡 AI workflow management @ monks.com
-</div>
-
-<div class="callout">
-💡 PR tracking @ monks.com
-</div>
-
-I’m excited to continue exploring and implementing applications for automations.
+- This project let me practise app development and UX testing in a quick, hands-on way.
+- It started a habit: since then I've built and launched more data management apps at Monks, including an **achievement management app**, an **AI workflow management** tool and **PR tracking**.
+- I'm excited to keep designing and building apps that automate everyday work.
