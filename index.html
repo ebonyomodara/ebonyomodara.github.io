@@ -351,7 +351,9 @@ main:focus { outline: none; }
   font-size: 11px; font-weight: 500; color: var(--ink-soft);
   border: 1px solid var(--line); padding: 3px 10px;
   border-radius: 100px; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px;
 }
+.pill__lock { flex: none; }
 
 .pcard__arrow {
   display: inline-flex; align-items: center; gap: 6px;
@@ -1201,6 +1203,9 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 
 // ---- Projects: one panel per category, scrolled sideways ----
+// A small lock before the NDA tag (work I can only describe in outline)
+const PILL_LOCK = '<svg class="pill__lock" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+
 function makeCard(p, isFeature, isSingle) {
   const a = document.createElement('a');
   a.href = 'project.html?slug=' + p.slug;
@@ -1216,7 +1221,7 @@ function makeCard(p, isFeature, isSingle) {
       <div class="pcard__category">${p.category}</div>
       <div class="pcard__title">${p.title}</div>
       <div class="pcard__desc">${p.desc}</div>
-      <div class="pcard__pills">${p.pills.map(t => `<span class="pill">${t}</span>`).join('')}</div>
+      <div class="pcard__pills">${p.pills.map(t => `<span class="pill">${t === 'NDA' ? PILL_LOCK : ''}${t}</span>`).join('')}</div>
       <span class="pcard__arrow">View project →</span>
     </div>
   `;

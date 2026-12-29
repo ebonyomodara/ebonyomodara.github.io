@@ -124,7 +124,8 @@ if (!slug) {
       (Array.isArray(meta.pills) ? meta.pills : []).forEach(p => {
         const span = document.createElement('span');
         span.className = 'pill';
-        span.textContent = p;
+        if (p === 'NDA') span.innerHTML = '<svg class="pill__lock" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+        span.append(p);
         metaEl.appendChild(span);
       });
       const cover = document.getElementById('project-cover');

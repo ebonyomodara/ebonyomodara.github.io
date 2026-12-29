@@ -1,10 +1,21 @@
 [
   {
+    "id": 9,
+    "slug": "automating-customer-support",
+    "title": "Automating customer support",
+    "desc": "Designing customer support end to end for 5+ brands across Europe.",
+    "category": "Current role",
+    "pills": ["Automation design", "NDA"],
+    "cover": "assets/project-photos/automating-customer-support-cover.svg",
+    "coverColor": "linear-gradient(135deg, #0B3B33 0%, #127A63 100%)",
+    "featured": true
+  },
+  {
     "id": 1,
     "slug": "ID_management_automation",
     "title": "ID Management Automation",
     "desc": "I build and deployed a family document-tracking app, with automated renewal alerts and accessible multi-device views.",
-    "category": "Live App",
+    "category": "Product Design",
     "pills": ["Product Design", "Live App"],
     "cover": "assets/project-photos/ID_management_automation-cover.png",
     "coverColor": "linear-gradient(135deg, #1B4DFF 0%, #6B8AFF 100%)",
