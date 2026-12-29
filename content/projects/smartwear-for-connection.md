@@ -5,13 +5,13 @@ pills: [Product Design, MVP]
 cover: assets/project-photos/smartwear-for-connection-cover.png
 ---
 
-<p class="lede">My team and I hacked hoodies so two people can send each other hugs and voice messages, and feel close even when they are apart.</p>
+<p class="lede">We created a wearable that lets two people feel physically connected when they are apart.</p>
 
 <dl class="facts">
-  <div><dt>My role</dt><dd>Product designer<br><span>Team project</span></dd></div>
+  <div><dt>My role</dt><dd>Product Designer & Researcher<br><span>Team project</span></dd></div>
   <div><dt>Company</dt><dd>—</dd></div>
-  <div><dt>Scope</dt><dd>Paired hoodie MVP and mobile app</dd></div>
-  <div><dt>Outcome</dt><dd>Beat phones on feelings of closeness in testing</dd></div>
+  <div><dt>Scope</dt><dd>Paired hoodie MVP and mobile app prototype</dd></div>
+  <div><dt>Outcome</dt><dd>Created stronger feelings of closeness than texting in testing</dd></div>
 </dl>
 
 ## The problem
@@ -126,16 +126,10 @@ To keep people off their screens, the app only handles setup, settings and notif
 
 Pairs of partners (romantic or platonic) tried both the Lobit and their smartphones. We measured how present and enchanted they felt with the Networked Minds Social Presence Inventory and an Enchantment Adjective Checklist, followed by interviews.
 
-<div class="two-col">
 <figure>
 <img src="assets/project-photos/smartwear-for-connection-testing.png" alt="A participant wearing the Lobit hoodie while another participant operates the sending armband">
 <figcaption>The test setup: one partner wears the hoodie, the other sends from the armband.</figcaption>
 </figure>
-<figure>
-<img src="assets/project-photos/smartwear-for-connection-research-tools.png" alt="The questionnaires used to measure social presence and enchantment">
-<figcaption>The questionnaires we used to measure presence and enchantment.</figcaption>
-</figure>
-</div>
 
 **The Lobit made partners feel more connected** than their phones did, across every social presence measure.
 

@@ -8,10 +8,10 @@ cover: assets/project-photos/ID_management_automation-cover.png
 <p class="lede">I designed and built an app that helps my family keep track of their important documents and get reminded before anything expires.</p>
 
 <dl class="facts">
-  <div><dt>My role</dt><dd>Designer and builder</dd></div>
+  <div><dt>My role</dt><dd>UX Designer and Developer</dd></div>
   <div><dt>Company</dt><dd>—</dd></div>
-  <div><dt>Scope</dt><dd>Family app for phone and laptop</dd></div>
-  <div><dt>Outcome</dt><dd>Live app with automatic renewal alerts</dd></div>
+  <div><dt>Scope</dt><dd>5 users</dd></div>
+  <div><dt>Outcome</dt><dd>Live desktop and mobile app with automatic renewal alerts</dd></div>
 </dl>
 
 ## The problem
@@ -20,7 +20,7 @@ cover: assets/project-photos/ID_management_automation-cover.png
 
 Nobody checked the spreadsheet, so renewals were missed. It all started with one comment:
 
-> "I can't believe you let your drivers license expire."
+> "I can't believe you let your driver's license expire."
 
 ## Why it mattered
 
@@ -55,7 +55,7 @@ Everyone in my family uses technology differently, so I didn't want one "right" 
 
 ### Urgent things first, with very little tapping
 
-Documents that need action appear first, with clear icons and colours, so most people never have to search at all.
+Documents that need action appear first, with clear icons and colors, so most people never have to search at all.
 
 ### Let the app do the remembering
 
@@ -83,6 +83,6 @@ I ran a quick test with each family member to check they could find what they ne
 
 ## Reflection
 
-- This project let me practise app development and UX testing in a quick, hands-on way.
+- This project let me practice app development and UX testing in a quick, hands-on way.
 - It started a habit: since then I've built and launched more data management apps at Monks, including an **achievement management app**, an **AI workflow management** tool and **PR tracking**.
 - I'm excited to keep designing and building apps that automate everyday work.

@@ -18,7 +18,7 @@ cover: assets/project-photos/immersive-tech-week-cover.jpeg
 
 ## What I did
 
-I joined workshops, tried immersive experiences and took part in creator discussions. The week showcased immersive tech across many sectors, with a strong focus on human-centred and inclusive development. I turned what I saw into a presentation for the Monks team and a recap of the top takeaways for creators.
+I joined workshops, tried immersive experiences and took part in creator discussions. The week showcased immersive tech across many sectors, with a strong focus on human-centered and inclusive development. I turned what I saw into a presentation for the Monks team and a recap of the top takeaways for creators.
 
 Read the full report on [LinkedIn](https://www.linkedin.com/pulse/immersive-tech-creative-insights-recap-rotterdam-week-ebony-omodara-valee?utm_source=share&utm_medium=member_ios&utm_campaign=share_via).
 

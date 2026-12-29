@@ -15,4 +15,4 @@ coverAlt: The team.blue logo on a dark blue background
   <div><dt>Outcome</dt><dd>Live automations, still evolving</dd></div>
 </dl>
 
-> 🔒 This project is under NDA, so the details can't be shared here. Happy to walk you through my approach in a chat.
+> 🔒 This project is under NDA, so the details can't be shared.

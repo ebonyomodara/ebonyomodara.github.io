@@ -9,7 +9,7 @@ cover: assets/project-photos/multilingual-gesturing-problem-solving-cover.jpg
 
 <dl class="facts">
   <div><dt>My role</dt><dd>Researcher<br><span>Video analysis</span></dd></div>
-  <div><dt>Company</dt><dd>—</dd></div>
+  <div><dt>Company</dt><dd>University of Groningen<br><span>Student project</span></dd></div>
   <div><dt>Scope</dt><dd>178 multilingual participants</dd></div>
   <div><dt>Outcome</dt><dd>Replication study pointing to where more research is needed</dd></div>
 </dl>
@@ -26,7 +26,7 @@ Our question was: *do hand gestures and language choice affect which problem-sol
 
 ## What I did
 
-<p class="point">As part of a replication study with 178 multilingual participants, I analysed participant videos to identify which problem-solving strategies they used.</p>
+<p class="point">As part of a replication study with 178 multilingual participants, I analyzed participant videos to identify which problem-solving strategies they used.</p>
 
 <!-- TODO (Ebony): add any other parts you owned (study design, data collection, statistics, writing the paper) and who you worked with. -->
 
@@ -36,10 +36,10 @@ Instead of starting from scratch, we ran a conceptual replication of Alibali et 
 
 ### Watching what people did, not what they said
 
-Rather than relying on what participants said, I analysed their videos to see which strategy each person actually used.
+Rather than relying on what participants said, I analyzed their videos to see which strategy each person actually used.
 
 <figure>
-<img src="assets/project-photos/multilingual-gesturing-problem-solving-media-coder.png" alt="Screenshot of the media coder used to analyse participant videos and determine their problem-solving strategies">
+<img src="assets/project-photos/multilingual-gesturing-problem-solving-media-coder.png" alt="Screenshot of the media coder used to analyze participant videos and determine their problem-solving strategies">
 <figcaption>Coding participant videos in Media Coder.</figcaption>
 </figure>
 

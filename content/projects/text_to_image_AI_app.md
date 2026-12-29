@@ -5,18 +5,18 @@ pills: [Implementation Insights, Live App, Qualitative Research]
 cover: assets/project-photos/text-to-image-ai-app-cover.png
 ---
 
-<p class="lede">For my Master's thesis, I designed and tested an app that uses text-to-image AI to help young learners practise writing in a second language.</p>
+<p class="lede">For my Master's thesis, I designed and tested an app that uses text-to-image AI to help young learners practice writing in a second language.</p>
 
 <dl class="facts">
-  <div><dt>My role</dt><dd>Researcher and designer<br><span>Master's thesis</span></dd></div>
-  <div><dt>Company</dt><dd>—</dd></div>
+  <div><dt>My role</dt><dd>Researcher and designer</dd></div>
+  <div><dt>Company</dt><dd>Utrecht University<br><span>Master's thesis</span></dd></div>
   <div><dt>Scope</dt><dd>Young learners and educators</dd></div>
   <div><dt>Outcome</dt><dd>Working prototype that educators found promising</dd></div>
 </dl>
 
 ## The problem
 
-<p class="point">Teachers need engaging, adaptive ways for young learners to practise writing in a second language that also show the learner's real level.</p>
+<p class="point">Teachers need engaging, adaptive ways for young learners to practice writing in a second language that also show the learner's real level.</p>
 
 My research question was: *can text-to-image generation give insight into the language young second-language learners produce?*
 
@@ -24,7 +24,7 @@ My research question was: *can text-to-image generation give insight into the la
 
 <p class="point">If a learner's written description becomes an image, they get instant visual feedback on their writing, and teachers get a record of how their language is developing.</p>
 
-To get the picture they want, learners refine their words. Their prompts and edits can then be analysed to assess how their language is developing.
+To get the picture they want, learners refine their words. Their prompts and edits can then be analyzed to assess how their language is developing.
 
 <figure>
 <img src="assets/project-photos/text-to-image-ai-app-prompt-walkthrough.png" alt="A learner's written prompt and the image it generates">
@@ -81,12 +81,12 @@ They were most positive about a custom platform with guided creation, interactio
 Beyond my platform, the findings show how text-to-image systems can support language learning even with existing tools.
 
 <figure>
-<img src="assets/project-photos/text-to-image-ai-app-presentation.png" alt="A slide from the thesis defence presentation">
+<img src="assets/project-photos/text-to-image-ai-app-presentation.png" alt="A slide from the thesis defense presentation">
 <figcaption>Defending the thesis at Utrecht University.</figcaption>
 </figure>
 
 ## Reflection
 
 - **New skills:** prototyping in Python, building a Gradio UI, prompt engineering for interactive AI, debugging AI-generated code, and hosting a platform publicly.
-- **Favourite part:** interviewing educators and turning many real-world perspectives into requirements.
+- **Favorite part:** interviewing educators and turning many real-world perspectives into requirements.
 - **What's next:** the big open question is whether prompting really reflects how children use language. I'd study prompting with many more young learners and compare it with existing assessment methods.

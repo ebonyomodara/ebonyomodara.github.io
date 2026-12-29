@@ -5,13 +5,13 @@ pills: [Implementation Insights, Quantitative Research]
 cover: assets/project-photos/game-based-assessments-in-recruitment-cover.png
 ---
 
-<p class="lede">I researched how fair job applicants find game-based assessments, and how that affects how attractive the organisation seems to them.</p>
+<p class="lede">I researched how fair job applicants find game-based assessments, and how that affects how attractive the organization seems to them.</p>
 
 <dl class="facts">
   <div><dt>My role</dt><dd>Researcher</dd></div>
-  <div><dt>Company</dt><dd>—</dd></div>
-  <div><dt>Scope</dt><dd>Survey study around a game-based job application</dd></div>
-  <div><dt>Outcome</dt><dd>Found what makes these assessments feel fair</dd></div>
+  <div><dt>Company</dt><dd>University of Groningen<br><span>Student project</span></dd></div>
+  <div><dt>Scope</dt><dd>Study of an existing game-based job application</dd></div>
+  <div><dt>Outcome</dt><dd>Found what makes game assessments feel fair</dd></div>
 </dl>
 
 ## The problem
@@ -26,16 +26,16 @@ Game-based assessments (GBAs) add game elements to existing selection methods to
 
 ## What I did
 
-<p class="point">I chose a real hiring game, designed a mock job application around it, built and ran the survey, and analysed the results.</p>
+<p class="point">I chose a real hiring game, designed a mock job application around it, built and ran the survey, and analyzed the results.</p>
 
 I ran the study end to end, starting with a literature review on how people perceive traditional job application procedures.
 
 ### Building on a proven framework
 
-Rather than invent new measures, I used the **organisational justice framework**, which is traditionally used for conventional assessments like surveys. I tested whether two of its ideas also apply to games: the *perceived chance to perform* (do I feel I can show my skills?) and the *perceived propriety* (does this task feel appropriate?). I also checked whether educational background changed the results.
+Rather than invent new measures, I used the **organizational justice framework**, which is traditionally used for conventional assessments like surveys. I tested whether two of its ideas also apply to games: the *perceived chance to perform* (do I feel I can show my skills?) and the *perceived propriety* (does this task feel appropriate?). I also checked whether educational background changed the results.
 
 <figure>
-<img src="assets/project-photos/game-based-assessments-in-recruitment-framework.png" alt="Research model: perceived chance to perform and perceived propriety of the game predict perceived fairness, which predicts organisational attractiveness, moderated by educational background">
+<img src="assets/project-photos/game-based-assessments-in-recruitment-framework.png" alt="Research model: perceived chance to perform and perceived propriety of the game predict perceived fairness, which predicts organizational attractiveness, moderated by educational background">
 <figcaption>The research model I tested.</figcaption>
 </figure>
 
@@ -53,7 +53,7 @@ People judge a test differently when a job is on the line. So instead of just as
 <p class="point">Applicants found the game fairer when they felt they could show their skills and the task seemed appropriate, and fairness made the company more attractive.</p>
 
 - **Chance to perform** and **propriety** both significantly predicted how fair applicants found the game.
-- **Fairness** significantly predicted how attractive the organisation seemed.
+- **Fairness** significantly predicted how attractive the organization seemed.
 - **Educational background** made no significant difference.
 
 These findings match existing research on traditional assessments, so the same design principles carry over to games. In practice, that means choosing or designing games that clearly relate to the skills the job asks for.
@@ -61,5 +61,5 @@ These findings match existing research on traditional assessments, so the same d
 ## Reflection
 
 - I learned what it takes to innovate in recruitment: applicants need to feel they have a fair chance to perform.
-- I learned to bring organisational psychology into Human-Computer Interaction research.
+- I learned to bring organizational psychology into Human-Computer Interaction research.
 - It showed me the value of carrying what we already know into the new technologies we design and deploy.
