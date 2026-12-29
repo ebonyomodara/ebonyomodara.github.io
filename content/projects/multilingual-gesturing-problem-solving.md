@@ -26,20 +26,20 @@ Our question was: *do hand gestures and language choice affect which problem-sol
 
 ## What I did
 
-<p class="point">As part of a replication study with 178 multilingual participants, I analyzed participant videos to identify which problem-solving strategies they used.</p>
+<p class="point">As part of a replication study with 178 multilingual participants, I analysed participant videos to identify which problem-solving strategies they used.</p>
 
 <!-- TODO (Ebony): add any other parts you owned (study design, data collection, statistics, writing the paper) and who you worked with. -->
 
 ### Replicating before inventing
 
-Instead of starting from scratch, we ran a conceptual replication of Alibali et al. (2011) with a new twist: language. Participants solved gear problems in their first or second language, with their hands either free or restrained. For each gear they decided whether it would turn clockwise or counterclockwise.
+Instead of starting from scratch, we ran a conceptual replication of Alibali et al. (2011) with a new twist: language. Participants solved gear problems in their first or second language, with their hands either free or restrained. For each gear they decided whether it would turn clockwise or anticlockwise.
 
 ### Watching what people did, not what they said
 
-Rather than relying on what participants said, I analyzed their videos to see which strategy each person actually used.
+Rather than relying on what participants said, I analysed their videos to see which strategy each person actually used.
 
 <figure>
-<img src="assets/project-photos/multilingual-gesturing-problem-solving-media-coder.png" alt="Screenshot of the media coder used to analyze participant videos and determine their problem-solving strategies">
+<img src="assets/project-photos/multilingual-gesturing-problem-solving-media-coder.png" alt="Screenshot of the media coder used to analyse participant videos and determine their problem-solving strategies">
 <figcaption>Coding participant videos in Media Coder.</figcaption>
 </figure>
 

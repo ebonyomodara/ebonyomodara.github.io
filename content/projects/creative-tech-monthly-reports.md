@@ -18,7 +18,7 @@ cover: assets/project-photos/creative-tech-monthly-reports-edition-23.png
 
 ## What I did
 
-I sourced the latest trends in creative and innovative technology for the reports, a passion project from Monks' global team of creative technologists, developers and technical directors. The reports spot opportunities, share best practices and show clients and teams what's possible. I also made AI-generated images for the decks, one of my favorite parts.
+I sourced the latest trends in creative and innovative technology for the reports, a passion project from Monks' global team of creative technologists, developers and technical directors. The reports spot opportunities, share best practices and show clients and teams what's possible. I also made AI-generated images for the decks, one of my favourite parts.
 
 ## The editions
 

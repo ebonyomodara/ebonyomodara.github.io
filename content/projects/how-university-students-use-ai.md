@@ -28,9 +28,9 @@ Our question was simple: *how is ChatGPT used in higher education?* We wanted to
 
 ## What I did
 
-<p class="point">With my teammate, I reviewed the literature, ran interviews and diary studies, and analyzed the results in NVivo.</p>
+<p class="point">With my teammate, I reviewed the literature, ran interviews and diary studies, and analysed the results in NVivo.</p>
 
-We shared every stage, from the literature review to visualizing the findings and presenting them.
+We shared every stage, from the literature review to visualising the findings and presenting them.
 
 ### Diaries as well as interviews
 
@@ -61,4 +61,4 @@ We didn't study ChatGPT on its own. We asked students how it compared to other d
 - Understanding how AI is used for learning is more complex than it looks, and it widened how I think about learning technology as a whole.
 - Because we studied early adopters in 2024, these findings are a snapshot of the very start of AI in education. I'd love to see how these habits have changed since.
 - I sharpened my interviewing and learned to draw meaningful insights from diary entries.
-- Working with my teammate taught me to bring different perspectives together and visualize qualitative data clearly.
+- Working with my teammate taught me to bring different perspectives together and visualise qualitative data clearly.
