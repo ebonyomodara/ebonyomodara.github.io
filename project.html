@@ -83,7 +83,7 @@ function setCategory(cat) {
   back.lastChild.textContent = cat === 'Featured' ? 'Back to featured projects' : cat === 'All' ? 'Back to all projects' : `Back to ${cat} projects`;
 }
 const from = CATEGORIES.find(c => catSlug(c) === params.get('from'));
-const projectList = fetch('content/projects.json').then(r => r.json()).catch(() => []);
+const projectList = fetch('content/projects.json').then(r => r.json()).then(l => l.filter(p => !p.hidden)).catch(() => []);
 if (from) setCategory(from);
 else if (slug) {
   projectList.then(list => {

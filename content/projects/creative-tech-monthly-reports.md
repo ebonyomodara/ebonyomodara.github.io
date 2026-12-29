@@ -10,7 +10,7 @@ cover: assets/project-photos/creative-tech-monthly-reports-edition-23.png
 
 <dl class="facts">
   <div><dt>My role</dt><dd>Creative technology intern</dd></div>
-  <div><dt>Company</dt><dd>Monks</dd></div>
+  <div><dt>Company</dt><dd>Monks<br><span>2024–2025</span></dd></div>
   <div><dt>Scope</dt><dd>Monks' global creative tech team</dd></div>
   <div><dt>Outcome</dt><dd>5 published editions</dd></div>
 </dl>

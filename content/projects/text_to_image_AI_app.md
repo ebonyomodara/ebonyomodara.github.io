@@ -9,7 +9,7 @@ cover: assets/project-photos/text-to-image-ai-app-cover.png
 
 <dl class="facts">
   <div><dt>My role</dt><dd>Researcher and designer</dd></div>
-  <div><dt>Company</dt><dd>Utrecht University<br><span>Master's thesis</span></dd></div>
+  <div><dt>Company</dt><dd>Utrecht University<br><span>Master's thesis · 2024–2025</span></dd></div>
   <div><dt>Scope</dt><dd>Young learners and educators</dd></div>
   <div><dt>Outcome</dt><dd>Working prototype that educators found promising</dd></div>
 </dl>

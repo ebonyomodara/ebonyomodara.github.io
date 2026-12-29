@@ -395,81 +395,16 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 .section-fade { height: 120px; background: linear-gradient(to bottom, var(--bg), var(--warm)); }
 .section-fade--up { height: 120px; background: linear-gradient(to bottom, var(--warm), var(--bg)); }
 
-/* ---- About me: three views side by side, scrolled sideways ---- */
+/* ---- About me: three views stacked one above the other ---- */
 .about-section {
-  --view-top: 112px; /* every view's heading starts this far down */
+  --view-top: 112px; /* space above each view's heading */
   background: var(--warm);
   position: relative;
   /* Hidden "Off the clock" descriptions sit past the edge; don't let them widen the page on phones */
   overflow-x: clip;
 }
 
-.about-track {
-  display: flex;
-  align-items: flex-start; /* each view keeps its own height; JS sizes the track to the current one */
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.about-track::-webkit-scrollbar { display: none; }
-
-.about-view {
-  flex: 0 0 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ---- Floating page dots (frosted pill) ---- */
-.about-pager {
-  position: fixed; left: 50%; bottom: 22px; z-index: 50;
-  display: flex; align-items: center; gap: 2px;
-  padding: 6px 10px;
-  border-radius: 100px;
-  background: rgba(255,255,255,0.55);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
-  border: 1px solid rgba(255,255,255,0.7);
-  box-shadow: 0 8px 30px rgba(0,0,0,0.10), inset 0 1px 0 rgba(255,255,255,0.6);
-  opacity: 0; pointer-events: none;
-  transform: translate(-50%, 16px) scale(0.96);
-  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.about-pager.is-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); }
-.about-pager button {
-  position: relative;
-  width: 28px; height: 28px; /* comfortable tap target around a small dot */
-  padding: 0; border: 0; background: none; cursor: pointer;
-  display: grid; place-items: center;
-  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.about-pager button::before {
-  content: ""; width: 8px; height: 8px; border-radius: 100px;
-  background: #8A8980;
-  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
-}
-.about-pager button:hover::before { background: var(--ink-soft); }
-.about-pager button[aria-current="true"] { width: 48px; }
-.about-pager button[aria-current="true"]::before { width: 34px; background: var(--ink-soft); }
-.about-pager button:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; border-radius: 100px; }
-/* Name of the page, shown above the pill on hover or keyboard focus */
-.about-pager button::after {
-  content: attr(data-label);
-  position: absolute; bottom: calc(100% + 12px); left: 50%;
-  transform: translate(-50%, 4px);
-  font-size: 12px; font-weight: 500; color: var(--bg); white-space: nowrap;
-  background: var(--ink); padding: 4px 10px; border-radius: 100px;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-.about-pager button:hover::after,
-.about-pager button:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.about-view { position: relative; }
 
 /* "Off the clock" gets a slightly deeper tone and a faint grid,
    faded out at the top and bottom so it blends into the views around it */
@@ -482,15 +417,8 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
     linear-gradient(rgba(220,219,213,0.75) 1px, transparent 1px),
     linear-gradient(90deg, rgba(220,219,213,0.75) 1px, transparent 1px);
   background-size: 28px 28px;
-  /* fades in from the top, the bottom and the left edge (the How I work side) */
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent),
-    linear-gradient(to right, transparent, #000 var(--side-fade, 220px));
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent),
-    linear-gradient(to right, transparent, #000 var(--side-fade, 220px));
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
   pointer-events: none;
 }
 .about-view--likes > * { position: relative; }
@@ -499,7 +427,7 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: var(--view-top) var(--page-px) 110px;
+  padding: var(--view-top) var(--page-px) 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
@@ -788,7 +716,6 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 
 @media (max-width: 700px) {
   .about-section { --view-top: 72px; }
-  .about-view--likes::before { --side-fade: 90px; }
   .likes-inner { padding-top: var(--view-top); }
   .likes-field { height: 600px; --u: 8.5px; }
   .likes-title { top: 0; max-width: none; } /* full width keeps the subtitle to two lines */
@@ -802,9 +729,8 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-track { scroll-behavior: auto; }
-  .about-image, .about-image img, .like, .like__icon, .like__desc, .about-pager, .about-pager button,
-  .about-pager button::before, .about-dot, .about-dot::before { transition-duration: 0.01s; }
+  .about-image, .about-image img, .like, .like__icon, .like__desc,
+  .about-dot, .about-dot::before { transition-duration: 0.01s; }
 }
 
 /* ---- Connect ---- */
@@ -819,13 +745,11 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 }
 
 .connect__emoji {
-  /* Same visible cup size as the coffee in What I like: that cup fills ~66% of its
-     16.7cm-wide image, the matcha fills ~93% of its own, so 16.7 x 0.66 / 0.93 = 11.85cm */
+  /* Same cup as the coffee in Off the clock (it's that photo, recoloured), so the same 16.7cm width */
   --u: 11.5px;
-  width: calc(11.85 * var(--u));
+  width: calc(16.7 * var(--u));
   height: auto;
-  margin-bottom: 20px;
-  display: inline-block;
+  display: block;
   filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
   cursor: default;
   transition: transform 0.3s ease;
@@ -833,9 +757,27 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 
 @media (max-width: 700px) { .connect__emoji { --u: 8.5px; } }
 
-.connect__emoji:hover {
-  transform: scale(1.3);
+.connect__cup { position: relative; display: inline-block; margin-bottom: 8px; }
+.connect__cup-btn { display: block; background: none; border: none; padding: 0; cursor: pointer; border-radius: 50%; }
+.connect__cup-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -18px; }
+.connect__cup.is-open .connect__emoji { transform: scale(1.12); }
+/* The note: same bubble as the Off the clock descriptions, beside the cup */
+.connect__note {
+  position: absolute; top: 50%; left: calc(100% - 18px);
+  width: max-content; max-width: 220px; text-align: left;
+  font-size: 13px; line-height: 1.5; color: var(--ink-soft);
+  background: var(--bg); border: 1px solid var(--ink); border-radius: 12px; padding: 10px 14px;
+  opacity: 0; pointer-events: none; transform: translateY(-50%) scale(0.92); transform-origin: left center;
+  transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 2;
 }
+.connect__cup.is-open .connect__note { opacity: 1; pointer-events: auto; transform: translateY(-50%) scale(1); }
+/* Phones: no room beside the cup, so the note sits just above it */
+@media (max-width: 600px) {
+  .connect__note { top: auto; bottom: calc(100% - 10px); left: 50%; transform: translateX(-50%) scale(0.92); transform-origin: center bottom; max-width: min(240px, 80vw); text-align: center; }
+  .connect__cup.is-open .connect__note { transform: translateX(-50%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .connect__note, .connect__emoji { transition-duration: 0.01s; } }
 /* The same little grow, played once when Connect scrolls into view */
 .connect__emoji.is-popping { animation: matcha-pop 0.9s cubic-bezier(0.34, 1.4, 0.64, 1); }
 @keyframes matcha-pop {
@@ -945,7 +887,7 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
         </div>
       </a>
     </div>
-    <h1 aria-label="Full-time experience designer.">Full-time <span class="role" id="role"><span class="role__box" aria-hidden="true"><span class="role__typed">experience</span></span><span class="role__measure" aria-hidden="true"></span><button type="button" class="role__btn" id="role-dot" aria-label="What experience means: support, interface, automation and research design"></button></span> <br class="role__br">designer.</h1>
+    <h1 aria-label="Experience designer."><span class="role" id="role"><span class="role__box" aria-hidden="true"><span class="role__typed">Experience</span></span><span class="role__measure" aria-hidden="true"></span><button type="button" class="role__btn" id="role-dot" aria-label="What experience means: support, automation and research design"></button></span> <br class="role__br">designer.</h1>
     <p class="hero__sub">I help discover what users need to design and build meaningful digital systems. Currently working as a customer support designer at <a href="https://team.blue" target="_blank" rel="noopener">team.blue<span class="sr-only"> (opens in a new tab)</span></a>, designing and implementing automations to help customers reach their domain and hosting goals.</p>
   </section>
 </div>
@@ -969,10 +911,9 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 <div class="section-fade"></div>
 
 <section class="about-section" id="about" aria-label="About">
-  <div class="about-track" id="about-track">
 
     <!-- View 1: About me -->
-    <div class="about-view" id="about-me" role="group" aria-roledescription="slide" aria-label="About me, 1 of 3">
+    <div class="about-view" id="about-me">
       <div class="about-inner">
         <div class="about-text">
           <h2>About me</h2>
@@ -1010,7 +951,7 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
     </div>
 
     <!-- View 2: How I work -->
-    <div class="about-view" id="how-i-work" role="group" aria-roledescription="slide" aria-label="How I work, 2 of 3">
+    <div class="about-view" id="how-i-work">
       <div class="about-inner work-inner">
         <h2 class="work-title">How I work</h2>
         <div class="about-text">
@@ -1043,7 +984,7 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
     </div>
 
     <!-- View 3: What I like. Images are sized to real life: --w is the image's width in cm, scaled by --u -->
-    <div class="about-view about-view--likes" id="what-i-like" role="group" aria-roledescription="slide" aria-label="Off the clock, 3 of 3">
+    <div class="about-view about-view--likes" id="what-i-like">
       <div class="likes-inner">
         <div class="likes-field" id="likes-field">
           <div class="likes-title">
@@ -1080,31 +1021,27 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
           </div>
           <div class="like" style="--x:80%;--y:80%;--mx:56%;--my:91%;--w:20;--r:-8deg">
             <button type="button" class="like__icon" aria-label="Envelope"><img src="assets/what-i-like-photos/what-i-like-envelope.png" alt="Pink envelope"></button>
-            <div class="like__desc">Want to swap ideas or work on something together? Connect with me on LinkedIn, even just for a chat.<br><a href="https://www.linkedin.com/in/ebony-omodara-3a8079232/" class="like__btn" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+            <div class="like__desc">Want to swap ideas or work on something together? Connect with me on LinkedIn or by email, even just for a chat.<br><a href="https://www.linkedin.com/in/ebony-omodara-3a8079232/" class="like__btn" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a> <a href="mailto:ebonyomodara@gmail.com" class="like__btn">Email<span class="sr-only">: ebonyomodara@gmail.com</span></a></div>
           </div>
         </div>
       </div>
     </div>
-  </div>
 </section>
-
-<!-- Floating page dots for the three About views; shown while About is on screen -->
-<nav class="about-pager" id="about-pager" aria-label="About pages">
-  <button type="button" aria-current="true" data-label="About me" aria-label="About me"></button>
-  <button type="button" data-label="How I work" aria-label="How I work"></button>
-  <button type="button" data-label="Off the clock" aria-label="Off the clock"></button>
-</nav>
 
 <!-- About's warm tone fades back to white before Let's connect -->
 <div class="section-fade--up" aria-hidden="true"></div>
 
 <section class="connect" id="connect">
   <div>
-    <img class="connect__emoji" src="assets/connect-with-me-photos/matcha.png" alt="Matcha latte from above">
+    <div class="connect__cup" id="connect-cup">
+      <button type="button" class="connect__cup-btn" aria-expanded="false" aria-controls="cup-note" aria-label="Cup of matcha"><img class="connect__emoji" src="assets/connect-with-me-photos/matcha.png" alt=""></button>
+      <div class="connect__note" id="cup-note">Fancy a matcha or a coffee? I'm always up for a chat, online or in person.</div>
+    </div>
     <h2>Let's connect!</h2>
     <p class="connect__sub">I'm open to work, and always keen to learn and create something new. Whether you'd like a coffee chat, a second pair of eyes on an idea, or a hand bringing a project to life, I'd love to hear from you.</p>
     <div class="connect__links">
       <a href="https://www.linkedin.com/in/ebony-omodara-3a8079232/" class="connect__link connect__link--primary" target="_blank" rel="noopener">Message me on LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      <a href="mailto:ebonyomodara@gmail.com" class="connect__link connect__link--secondary">Email me<span class="sr-only">: ebonyomodara@gmail.com</span></a>
     </div>
   </div>
 </section>
@@ -1158,10 +1095,9 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const box = role.querySelector('.role__box');
   const typed = role.querySelector('.role__typed');
   const measure = role.querySelector('.role__measure');
-  const BASE = 'experience';
+  const BASE = 'Experience';
   const WORDS = [
-    { t: 'support', c: '#047857' }, { t: 'interface', c: '#1D4ED8' },
-    { t: 'automation', c: '#BE185D' }, { t: 'research', c: '#C2410C' }
+    { t: 'Support', c: '#047857' }, { t: 'Automation', c: '#BE185D' }, { t: 'Research', c: '#C2410C' }
   ];
   // Timing keeps the automatic run on page load under 5 seconds (WCAG 2.2.2)
   const TYPE = 40, ERASE = 18, HOLD = 420;
@@ -1222,7 +1158,37 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (busy && !landing) land(++run);
   });
   document.getElementById('role-dot').addEventListener('click', () => { if (!reduceMotion) play(); });
+  // Going Home (nav, name or footer) plays it again once the page is back at the top
+  document.addEventListener('click', e => {
+    if (reduceMotion || !e.target.closest('a[href="#top"]')) return;
+    const start = performance.now();
+    const check = () => {
+      if (scrollY < 100) play();
+      else if (performance.now() - start < 2000) setTimeout(check, 120);
+    };
+    setTimeout(check, 300);
+  });
   if (!reduceMotion && scrollY < 100) setTimeout(play, 1100);
+})();
+
+// Connect: the matcha's note opens on hover, keyboard focus or tap, and Escape closes it
+(() => {
+  const wrap = document.getElementById('connect-cup');
+  if (!wrap) return;
+  const btn = wrap.querySelector('.connect__cup-btn');
+  let timer;
+  const set = on => { clearTimeout(timer); wrap.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', on); };
+  if (finePointer) {
+    wrap.addEventListener('mouseenter', () => set(true));
+    wrap.addEventListener('mouseleave', () => { timer = setTimeout(() => set(false), 140); }); // you can move onto the note
+  }
+  // Keyboard focus opens it; a mouse click or tap focuses too, so only the click toggles in that case
+  btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) set(true); });
+  btn.addEventListener('blur', () => set(false));
+  // With a mouse the note is already open from hovering, so a click keeps it open; a tap toggles it
+  btn.addEventListener('click', () => set(finePointer ? true : !wrap.classList.contains('is-open')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && wrap.classList.contains('is-open')) set(false); });
+  document.addEventListener('pointerdown', e => { if (!wrap.contains(e.target)) set(false); });
 })();
 
 // Connect: the matcha does its little grow when the section scrolls into view
@@ -1364,7 +1330,7 @@ const catSlug = c => c.toLowerCase().replace(/\s+/g, '-');
   fetch('content/projects.json')
     .then(res => res.json())
     .then(data => {
-      projects = data;
+      projects = data.filter(p => !p.hidden); // "hidden": true keeps a project off the site
       buttons.forEach((b, i) => {
         renderProjects(panels[i].firstChild, getFiltered(b.dataset.cat), b.dataset.cat === 'Research');
         // Tell the project page which category it was opened from, for its breadcrumb
@@ -1555,65 +1521,6 @@ function flip(els, mutate, duration = 620) {
     });
     img.addEventListener('mouseleave', () => ['--rx', '--ry'].forEach(p => img.style.removeProperty(p)));
   }
-})();
-
-// ---- About: three views scrolled sideways, with floating page dots ----
-(() => {
-  const section = document.getElementById('about');
-  const track = document.getElementById('about-track');
-  const views = [...track.querySelectorAll('.about-view')];
-  const pager = document.getElementById('about-pager');
-  const btns = [...pager.querySelectorAll('button')];
-  let current = 0;
-
-  // The track takes the height of the view that's showing, so short views don't inherit empty space
-  const fitHeight = () => { track.style.height = views[current].offsetHeight + 'px'; };
-  function setCurrent(i) {
-    current = i;
-    btns.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
-    // Off-screen views are inert, so Tab and screen readers stay on the page that's showing
-    views.forEach((v, k) => { v.inert = k !== i; });
-    fitHeight();
-  }
-  const goTo = (i, instant) => {
-    track.scrollTo({ left: i * track.clientWidth, behavior: instant || reduceMotion ? 'instant' : 'smooth' });
-    setCurrent(i);
-  };
-
-  let ticking = false;
-  track.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      const i = Math.round(track.scrollLeft / track.clientWidth);
-      if (i !== current) setCurrent(i);
-    });
-  }, { passive: true });
-  views.forEach(v => new ResizeObserver(fitHeight).observe(v));
-  addEventListener('resize', () => goTo(current, true));
-
-  btns.forEach((b, i) => {
-    b.addEventListener('click', () => goTo(i));
-    b.addEventListener('keydown', e => {
-      const n = { ArrowRight: Math.min(i + 1, btns.length - 1), ArrowLeft: Math.max(i - 1, 0), Home: 0, End: btns.length - 1 }[e.key];
-      if (n === undefined) return;
-      e.preventDefault(); goTo(n); btns[n].focus();
-    });
-  });
-
-  // Links to #about land on the first page
-  document.querySelectorAll('a[href="#about"]').forEach(a => a.addEventListener('click', () => goTo(0, true)));
-
-  // The pill floats in while About fills the middle of the screen
-  function checkVisible() {
-    const r = section.getBoundingClientRect(), vh = innerHeight;
-    pager.classList.toggle('is-visible', r.top < vh * 0.6 && r.bottom > vh * 0.55);
-  }
-  addEventListener('scroll', checkVisible, { passive: true });
-  addEventListener('resize', checkVisible);
-  setCurrent(0);
-  checkVisible();
 })();
 
 // ---- View 2: skill pills make room for a description ----

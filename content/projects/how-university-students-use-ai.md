@@ -9,7 +9,7 @@ cover: assets/project-photos/how-university-students-use-ai-cover.jpg
 
 <dl class="facts">
   <div><dt>My role</dt><dd>Researcher<br><span>Team of 2</span></dd></div>
-  <div><dt>Company</dt><dd>Utrecht University<br><span>Student project</span></dd></div>
+  <div><dt>Company</dt><dd>Utrecht University<br><span>Student project · 2024</span></dd></div>
   <div><dt>Scope</dt><dd>Bachelor's and Master's students</dd></div>
   <div><dt>Outcome</dt><dd>Understanding early AI adopters (2024)</dd></div>
 </dl>

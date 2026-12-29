@@ -9,8 +9,8 @@ cover: assets/project-photos/ID_management_automation-cover.png
 
 <dl class="facts">
   <div><dt>My role</dt><dd>UX Designer and Developer</dd></div>
-  <div><dt>Company</dt><dd>—</dd></div>
-  <div><dt>Scope</dt><dd>5 users</dd></div>
+  <div><dt>Company</dt><dd>Personal project<br><span>2024</span></dd></div>
+  <div><dt>Scope</dt><dd>5 active users</dd></div>
   <div><dt>Outcome</dt><dd>Live desktop and mobile app with automatic renewal alerts</dd></div>
 </dl>
 

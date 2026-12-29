@@ -9,7 +9,7 @@ cover: assets/project-photos/game-based-assessments-in-recruitment-cover.png
 
 <dl class="facts">
   <div><dt>My role</dt><dd>Researcher</dd></div>
-  <div><dt>Company</dt><dd>University of Groningen<br><span>Student project</span></dd></div>
+  <div><dt>Company</dt><dd>University of Groningen<br><span>Bachelor's thesis · 2023</span></dd></div>
   <div><dt>Scope</dt><dd>Study of an existing game-based job application</dd></div>
   <div><dt>Outcome</dt><dd>Found what makes game assessments feel fair</dd></div>
 </dl>

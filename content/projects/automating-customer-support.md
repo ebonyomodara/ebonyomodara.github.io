@@ -10,9 +10,18 @@ coverAlt: The team.blue logo on a dark blue background
 
 <dl class="facts">
   <div><dt>My role</dt><dd>Customer Support Designer<br><span>Started as AI implementation specialist</span></dd></div>
-  <div><dt>Company</dt><dd>team.blue</dd></div>
+  <div><dt>Company</dt><dd>team.blue<br><span>2026–present</span></dd></div>
   <div><dt>Scope</dt><dd><svg class="facts__lock" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg> NDA</dd></div>
   <div><dt>Outcome</dt><dd>Live automations, still evolving</dd></div>
 </dl>
 
-> 🔒 This project is under NDA, so the details can't be shared.
+## How I approach automation design
+
+<p class="point">Automation should support customers, never cut corners. I only automate what helps people get to the right answer faster.</p>
+
+- **The right answer for their actual situation.** Every customer's domain or hosting setup is different. Automations should respond to the customer's real status, not give a generic answer that sounds right.
+- **Guidance that saves time.** Good automation empowers customers to solve things themselves when that genuinely is the fastest route, with clear steps they can follow.
+- **People where they're needed.** Some situations need a person's judgement and care. The system should recognise them and hand over to a support advisor, smoothly and early.
+- **Good support comes first.** I never trade support quality for a higher automation rate. If automating something makes the experience worse, it stays with a person.
+
+> 🔒 This project is under NDA, so the details can't be shared. I'm happy to share more about my approach to automation design: [get in touch](index.html#connect).

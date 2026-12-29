@@ -90,6 +90,7 @@
   {
     "id": 8,
     "slug": "multilingual-gesturing-problem-solving",
+    "hidden": true,
     "title": "How does multilingual gesturing impact problem-solving?",
     "desc": "Conceptual replication on how hand gestures and language choice shape the strategies people use to solve problems.",
     "category": "Research",

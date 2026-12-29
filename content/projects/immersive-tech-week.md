@@ -10,7 +10,7 @@ cover: assets/project-photos/immersive-tech-week-cover.jpeg
 
 <dl class="facts">
   <div><dt>My role</dt><dd>Writer</dd></div>
-  <div><dt>Company</dt><dd>Monks</dd></div>
+  <div><dt>Company</dt><dd>Monks<br><span>2024–2025</span></dd></div>
   <div><dt>Scope</dt><dd>Rotterdam Immersive Tech Week 2024</dd></div>
   <div><dt>Outcome</dt><dd>Presented to the team and published on LinkedIn</dd></div>
 </dl>

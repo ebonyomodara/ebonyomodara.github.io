@@ -9,7 +9,7 @@ cover: assets/project-photos/smartwear-for-connection-cover.png
 
 <dl class="facts">
   <div><dt>My role</dt><dd>Product Designer & Researcher<br><span>Team project</span></dd></div>
-  <div><dt>Company</dt><dd>—</dd></div>
+  <div><dt>Company</dt><dd>Utrecht University<br><span>Student project · 2024</span></dd></div>
   <div><dt>Scope</dt><dd>Paired hoodie MVP and mobile app prototype</dd></div>
   <div><dt>Outcome</dt><dd>Created stronger feelings of closeness than texting in testing</dd></div>
 </dl>
@@ -54,6 +54,8 @@ Our answer was the **Lobit**: a lounging hoodie that pairs with a partner's hood
 
 - **What I owned:** the literature review on gaps in existing technology, the user research protocols and the mobile app prototype.
 - **What I did with the team:** personas, ideation, the hoodie design, user research, the final evaluation, and prototypes from lo-fi to hi-fi, including the embroidery.
+
+**4 rounds of prototyping and testing** took us from paper sensors pinned to an old hoodie to a working, embroidered prototype.
 
 <figure>
 <img src="assets/project-photos/smartwear-for-connection-storyboard.png" alt="Storyboard of Jane missing her partner, wearing the hoodie while relaxing, sending voice messages and feeling connected">
