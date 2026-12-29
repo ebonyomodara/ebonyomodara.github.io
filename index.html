@@ -959,6 +959,7 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
         <button type="button" role="tab" data-cat="Product Design">Product Design</button>
         <button type="button" role="tab" data-cat="Research">Research</button>
         <button type="button" role="tab" data-cat="Publications">Publications</button>
+        <button type="button" role="tab" data-cat="All">All</button>
       </div>
     </div>
     <div class="project-track" id="project-track"></div>
@@ -1294,6 +1295,7 @@ function renderProjects(stack, items, stacked) {
 }
 
 function getFiltered(cat) {
+  if (cat === 'All') return projects;
   if (cat === 'Featured') return projects.filter(p => p.featured);
   return projects.filter(p => p.category === cat);
 }

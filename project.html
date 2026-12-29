@@ -70,7 +70,7 @@ const body = document.getElementById('project-body');
 // ---- Breadcrumb: Projects > Category > Project ----
 // The category is the one the visitor came from (?from=research), else the project's own
 // category, else Featured. Each crumb links back to that exact place on the home page.
-const CATEGORIES = ['Featured', 'Product Design', 'Research', 'Publications'];
+const CATEGORIES = ['Featured', 'Product Design', 'Research', 'Publications', 'All'];
 const catSlug = c => c.toLowerCase().replace(/\s+/g, '-');
 const catHref = c => c === 'Featured' ? 'index.html#projects' : `index.html?category=${catSlug(c)}#projects`;
 function setCategory(cat) {
@@ -80,7 +80,7 @@ function setCategory(cat) {
   document.getElementById('crumb-cat-item').hidden = false;
   const back = document.getElementById('back-link');
   back.href = catHref(cat);
-  back.lastChild.textContent = cat === 'Featured' ? 'Back to featured projects' : `Back to ${cat} projects`;
+  back.lastChild.textContent = cat === 'Featured' ? 'Back to featured projects' : cat === 'All' ? 'Back to all projects' : `Back to ${cat} projects`;
 }
 const from = CATEGORIES.find(c => catSlug(c) === params.get('from'));
 const projectList = fetch('content/projects.json').then(r => r.json()).catch(() => []);
@@ -95,7 +95,7 @@ else if (slug) {
 
 // ---- Next project: the next one in the tab the visitor came from (else in the full list), wrapping round ----
 if (slug) projectList.then(list => {
-  let pool = from === 'Featured' ? list.filter(p => p.featured)
+  let pool = from === 'All' ? list : from === 'Featured' ? list.filter(p => p.featured)
            : from ? list.filter(p => p.category === from) : list;
   let i = pool.findIndex(p => p.slug === slug), inTab = !!from;
   if (i === -1 || pool.length < 2) { pool = list; i = list.findIndex(p => p.slug === slug); inTab = false; }
