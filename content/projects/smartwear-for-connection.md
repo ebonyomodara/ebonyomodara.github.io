@@ -2,7 +2,6 @@
 title: Smartwear for Connection
 category: Product Design
 pills: [Product Design, MVP]
-tools: [Figma, Miro, Arduino ESP32]
 cover: assets/project-photos/smartwear-for-connection-cover.png
 ---
 
@@ -15,19 +14,9 @@ cover: assets/project-photos/smartwear-for-connection-cover.png
   <div><dt>Outcome</dt><dd>Beat phones on feelings of closeness in testing</dd></div>
 </dl>
 
-<p class="facts-tools"><span>Tools</span> Figma, Miro, Arduino ESP32</p>
-
-<div class="glance">
-<h2>At a glance</h2>
-<dl>
-  <dt>Problem</dt><dd>Most communication tech is designed to make contact efficient, not meaningful, so people who live apart can message all day and still not feel close.</dd>
-  <dt>Why it mattered</dt><dd>Feeling connected to the people we love is a universal need, and everyday demands and screens get in the way of it.</dd>
-  <dt>What I did</dt><dd>I led the literature review, wrote the research protocols and built the companion app, and with my team designed, prototyped and tested the hoodie.</dd>
-  <dt>Result</dt><dd>In testing, partners felt more connected and more delighted using the hoodie than using their phones.</dd>
-</dl>
-</div>
-
 ## The problem
+
+<p class="point">Most communication tech is designed to make contact efficient, not meaningful, so people who live apart can message all day and still not feel close.</p>
 
 We set out to answer one question:
 
@@ -35,23 +24,18 @@ We set out to answer one question:
 
 We designed for people in long-distance relationships, like our personas Jane (21, a university student) and John (27, a PhD student). Both wanted to feel their partner's presence and spend less time on their screens while staying in touch.
 
+## Why it mattered
+
+<p class="point">Feeling connected to the people we love is a universal need, and everyday demands and screens get in the way of it.</p>
+
+## What I did
+
+<p class="point">I led the literature review, wrote the research protocols and built the companion app, and with my team designed, prototyped and tested the hoodie.</p>
+
 Our answer was the **Lobit**: a lounging hoodie that pairs with a partner's hoodie. Hug yourself and your partner's hoodie gives a few seconds of vibration over their heart. Press a button to record a voice message, and it plays through your partner's hoodie.
 
-## My role
-
-**What I owned**
-
-- The **literature review** to find the gaps in existing technology
-- The **user research protocols**
-- The **mobile app** prototype
-
-**What I did with the team**
-
-- Personas, ideation and the hoodie design
-- User research and the final evaluation
-- Prototypes from lo-fi to hi-fi, including the embroidery
-
-## Key decisions
+- **What I owned:** the literature review on gaps in existing technology, the user research protocols and the mobile app prototype.
+- **What I did with the team:** personas, ideation, the hoodie design, user research, the final evaluation, and prototypes from lo-fi to hi-fi, including the embroidery.
 
 ### Sending a hug by hugging yourself
 
@@ -91,7 +75,9 @@ To keep people off their screens, the app only handles setup, settings and notif
 <figcaption>How a hug and a voice message travel between the two devices.</figcaption>
 </figure>
 
-## Outcome
+## Result
+
+<p class="point">In testing, partners felt more connected and more delighted using the hoodie than using their phones.</p>
 
 Pairs of partners (romantic or platonic) tried both the Lobit and their smartphones. We measured how present and enchanted they felt with the Networked Minds Social Presence Inventory and an Enchantment Adjective Checklist, followed by interviews.
 

@@ -153,12 +153,13 @@ if (!slug) {
       }
       body.innerHTML = marked.parse(md.trim());
       body.removeAttribute('aria-live');
-      // Reading time (about 220 words a minute), plus a "Snapshot" note for the short pieces
-      const words = body.textContent.trim().split(/\s+/).length;
-      const read = document.createElement('span');
-      read.className = 'meta-read';
-      read.textContent = (meta.format === 'snapshot' ? 'Snapshot · ' : '') + Math.max(1, Math.round(words / 220)) + ' min read';
-      metaEl.appendChild(read);
+      // A "Snapshot" note for the short pieces, so their length reads as deliberate
+      if (meta.format === 'snapshot') {
+        const note = document.createElement('span');
+        note.className = 'meta-read';
+        note.textContent = 'Snapshot';
+        metaEl.appendChild(note);
+      }
     })
     .catch(() => { body.innerHTML = '<p>This project could not be found.</p>'; });
 }

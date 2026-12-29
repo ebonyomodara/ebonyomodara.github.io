@@ -81,19 +81,9 @@ h1 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 600; letter-spacing: -0.0
 .project-body .facts dd { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.4; }
 .project-body .facts dd span { font-size: 13px; font-weight: 400; color: var(--ink-muted); }
 @media (max-width: 640px) { .project-body .facts { grid-template-columns: 1fr 1fr; } }
-.project-body .facts-tools { font-size: 13px; color: var(--ink-muted); margin: 12px 0 0; }
-.project-body .facts-tools span { font-weight: 500; color: var(--ink); margin-right: 6px; }
-/* At a glance: the four answers a recruiter wants, in the same place on every case study */
-.project-body .glance { background: #F7F6F3; border-radius: 12px; padding: 20px 24px 22px; margin: 28px 0 8px; }
-.project-body .glance h2 { font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--ink); margin: 0 0 14px; }
-.project-body .glance dl { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px 24px; }
-.project-body .glance dt { font-size: 13px; font-weight: 500; color: var(--ink-muted); padding-top: 1px; }
-.project-body .glance dd { font-size: 15px; line-height: 1.5; color: var(--ink); }
-@media (max-width: 640px) {
-  .project-body .glance { padding: 18px 18px 20px; }
-  .project-body .glance dl { grid-template-columns: 1fr; gap: 2px; }
-  .project-body .glance dd + dt { margin-top: 12px; }
-}
+/* Each section opens with its one-sentence answer, so skimming the first lines tells the whole story */
+.project-body .point { font-size: 18px; line-height: 1.5; font-weight: 500; color: var(--ink); margin-bottom: 16px; }
+@media (max-width: 640px) { .project-body .point { font-size: 17px; } }
 .project-body h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); margin: 32px 0 10px; }
 .project-body figure { margin: 12px 0 28px; }
 .project-body figure img { margin: 0; }

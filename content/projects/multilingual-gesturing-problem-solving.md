@@ -2,7 +2,6 @@
 title: How does multilingual gesturing impact problem-solving?
 category: Research
 pills: [Quantitative Research, Cognition Insights]
-tools: [Media Coder, Qualtrics]
 cover: assets/project-photos/multilingual-gesturing-problem-solving-cover.jpg
 ---
 
@@ -15,33 +14,25 @@ cover: assets/project-photos/multilingual-gesturing-problem-solving-cover.jpg
   <div><dt>Outcome</dt><dd>Replication study pointing to where more research is needed</dd></div>
 </dl>
 
-<p class="facts-tools"><span>Tools</span> Media Coder, Qualtrics</p>
-
-<div class="glance">
-<h2>At a glance</h2>
-<dl>
-  <dt>Problem</dt><dd>Earlier research suggested that gesturing shapes how people solve problems, but it wasn't clear whether that holds across languages.</dd>
-  <dt>Why it mattered</dt><dd>It helps explain how our bodies and the language we think in shape the way we reason.</dd>
-  <dt>What I did</dt><dd>As part of a replication study with 178 multilingual participants, I analysed participant videos to identify which problem-solving strategies they used.</dd>
-  <dt>Result</dt><dd>No significant effects. That negative result showed where future study designs need to improve.</dd>
-</dl>
-</div>
-
 ## The problem
 
-Our question was: *do hand gestures and language choice affect which problem-solving strategies people use?* We focused on the "parity" strategy (a quick rule for working out which way a gear turns) and on head movements, to better understand how movement and thinking relate.
+<p class="point">Earlier research suggested that gesturing shapes how people solve problems, but it wasn't clear whether that holds across languages.</p>
 
-## My role
+Our question was: *do hand gestures and language choice affect which problem-solving strategies people use?* We focused on the "parity" strategy (a quick rule for working out which way a gear turns) and on head movements.
 
-- **Video analysis:** I coded a subset of participant videos to identify which problem-solving strategies they used.
+## Why it mattered
+
+<p class="point">It helps explain how our bodies and the language we think in shape the way we reason.</p>
+
+## What I did
+
+<p class="point">As part of a replication study with 178 multilingual participants, I analysed participant videos to identify which problem-solving strategies they used.</p>
 
 <!-- TODO (Ebony): add any other parts you owned (study design, data collection, statistics, writing the paper) and who you worked with. -->
 
-## Key decisions
-
 ### Replicating before inventing
 
-Instead of starting from scratch, we ran a conceptual replication of Alibali et al. (2011) with a new twist: language. 178 multilingual participants solved gear problems in their first or second language, with their hands either free or restrained. For each gear they decided whether it would turn clockwise or counterclockwise.
+Instead of starting from scratch, we ran a conceptual replication of Alibali et al. (2011) with a new twist: language. Participants solved gear problems in their first or second language, with their hands either free or restrained. For each gear they decided whether it would turn clockwise or counterclockwise.
 
 ### Watching what people did, not what they said
 
@@ -52,13 +43,15 @@ Rather than relying on what participants said, I analysed their videos to see wh
 <figcaption>Coding participant videos in Media Coder.</figcaption>
 </figure>
 
-## Outcome
+## Result
+
+<p class="point">There were no significant effects, and that negative result showed where future study designs need to improve.</p>
 
 - **No significant differences** in strategy between first and second language.
 - **No significant differences** between free and restrained hands.
 - **No significant head movements** after using the parity strategy.
 
-These results show the effect is less clear-cut than earlier work suggested, and that more research is needed to establish how language and gesturing affect problem-solving.
+The effect is less clear-cut than earlier work suggested, and more research is needed to establish how language and gesturing affect problem-solving.
 
 ## Reflection
 

@@ -2,7 +2,6 @@
 title: ID Management Automation
 category: Product Design
 pills: [Product Design, Live App]
-tools: [Google AppSheet]
 cover: assets/project-photos/ID_management_automation-cover.png
 ---
 
@@ -15,39 +14,28 @@ cover: assets/project-photos/ID_management_automation-cover.png
   <div><dt>Outcome</dt><dd>Live app with automatic renewal alerts</dd></div>
 </dl>
 
-<p class="facts-tools"><span>Tools</span> Google AppSheet</p>
+## The problem
 
-<div class="glance">
-<h2>At a glance</h2>
-<dl>
-  <dt>Problem</dt><dd>My family kept passports and IDs in one spreadsheet, and documents were expiring without anyone noticing.</dd>
-  <dt>Why it mattered</dt><dd>An expired document is stressful and slow to fix, and a spreadsheet didn't work for family members with very different levels of tech skill.</dd>
-  <dt>What I did</dt><dd>I asked each family member what they needed, designed and built the app in Google AppSheet, tested it with everyone and launched it.</dd>
-  <dt>Result</dt><dd>A live app for the whole family that sends email and app alerts before a document expires.</dd>
-</dl>
-</div>
+<p class="point">My family kept passports and IDs in one spreadsheet, and documents were expiring without anyone noticing.</p>
+
+Nobody checked the spreadsheet, so renewals were missed. It all started with one comment:
+
+> "I can't believe you let your drivers license expire."
+
+## Why it mattered
+
+<p class="point">An expired document is stressful and slow to fix, and a spreadsheet didn't work for family members with very different levels of tech skill.</p>
+
+## What I did
+
+<p class="point">I asked each family member what they needed, designed and built the app in Google AppSheet, tested it with everyone and launched it.</p>
+
+This was a solo project, from the first conversation to launch.
 
 <figure>
 <img src="assets/project-photos/ID_management_automation-laptop_mockup.png" alt="The app's dashboard on a laptop, listing family documents and their expiry dates">
 <figcaption>The dashboard puts the documents that need action first.</figcaption>
 </figure>
-
-## The problem
-
-My family had a simple spreadsheet of personal documents and their expiration dates. Nobody checked it, so renewals were missed. It all started with one comment:
-
-> "I can't believe you let your drivers license expire."
-
-## My role
-
-This was a solo project, from first conversation to launch.
-
-- **Talked to each family member** to understand which information mattered to them and what needed to be communicated.
-- **Turned the spreadsheet** into a simple app using Google AppSheet.
-- **Tested** the app with every user.
-- **Launched** it for the whole family.
-
-## Key decisions
 
 ### Several ways to find the same document
 
@@ -82,7 +70,9 @@ Nobody should have to open the app to stay on top of things. Each document holde
 
 The form follows a logical order, and you can come back to add missing details later, so nobody gets stuck because they don't have a document to hand.
 
-## Outcome
+## Result
+
+<p class="point">A live app for the whole family that sends email and app alerts before a document expires.</p>
 
 I ran a quick test with each family member to check they could find what they needed. After a few rounds of changes, every type of information was easy to reach and the next step was always clear.
 

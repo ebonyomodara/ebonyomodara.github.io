@@ -2,7 +2,6 @@
 title: How are university students using AI?
 category: Research
 pills: [Qualitative Research, Design Insights]
-tools: [NVivo]
 cover: assets/project-photos/how-university-students-use-ai-cover.jpg
 ---
 
@@ -15,32 +14,21 @@ cover: assets/project-photos/how-university-students-use-ai-cover.jpg
   <div><dt>Outcome</dt><dd>3rd best presentation award, Utrecht University</dd></div>
 </dl>
 
-<p class="facts-tools"><span>Tools</span> NVivo</p>
-
-<div class="glance">
-<h2>At a glance</h2>
-<dl>
-  <dt>Problem</dt><dd>Research on ChatGPT focused on what it <em>can</em> do, not on how students actually use it.</dd>
-  <dt>Why it mattered</dt><dd>Without knowing how students really use AI, universities and tool designers can't make good decisions about its place in education.</dd>
-  <dt>What I did</dt><dd>With my teammate, I reviewed the literature, ran interviews and diary studies, and analysed the results in NVivo.</dd>
-  <dt>Result</dt><dd>Clear patterns in why and how often students use ChatGPT and what worries them, and the 3rd best presentation award at Utrecht University's 2024 qualitative research conference.</dd>
-</dl>
-</div>
-
 ## The problem
+
+<p class="point">Research on ChatGPT focused on what it <em>can</em> do, not on how students actually use it.</p>
 
 Our question was simple: *how is ChatGPT used in higher education?* We wanted to understand why students use it, how effective they find it, what its limits are, how it compares to traditional learning tools, and whether they plan to keep using it.
 
-## My role
+## Why it mattered
 
-I worked as one of two researchers, sharing every stage with my teammate:
+<p class="point">Without knowing how students really use AI, universities and tool designers can't make good decisions about its place in education.</p>
 
-- **Literature review** to find the gap
-- **Interviews** and **diary studies** with students
-- **Analysis** of interviews and diary entries in NVivo
-- **Visualising** the qualitative findings and presenting them
+## What I did
 
-## Key decisions
+<p class="point">With my teammate, I reviewed the literature, ran interviews and diary studies, and analysed the results in NVivo.</p>
+
+We shared every stage, from the literature review to visualising the findings and presenting them.
 
 ### Diaries as well as interviews
 
@@ -50,9 +38,9 @@ Interviews tell you what people remember and believe. Diaries show what they act
 
 We didn't study ChatGPT on its own. We asked students how it compared to other digital tools and traditional methods, which showed when they chose it and when they didn't.
 
-## Outcome
+## Result
 
-Students used ChatGPT for many reasons, from academic support to productivity, and how effective they found it shaped whether they planned to keep using it.
+<p class="point">We found clear patterns in why and how often students use ChatGPT and what worries them, and won the 3rd best presentation award at Utrecht University's 2024 qualitative research conference.</p>
 
 - The most common use was **explanations**, followed by **help with essay writing**. The least common was clarifying course material.
 - Most students used it to **save time** and **understand things better**. Practice was the least common reason.

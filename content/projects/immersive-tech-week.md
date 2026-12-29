@@ -2,7 +2,6 @@
 title: Immersive Tech Week
 category: Publications
 pills: [Publications, Report]
-tools: [Word]
 format: snapshot
 cover: assets/project-photos/immersive-tech-week-cover.jpeg
 ---
@@ -16,7 +15,6 @@ cover: assets/project-photos/immersive-tech-week-cover.jpeg
   <div><dt>Outcome</dt><dd>Presented to the team and published on LinkedIn</dd></div>
 </dl>
 
-<p class="facts-tools"><span>Tools</span> Word</p>
 
 ## What I did
 

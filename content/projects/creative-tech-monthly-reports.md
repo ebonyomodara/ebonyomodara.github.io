@@ -2,7 +2,6 @@
 title: Creative Tech Monthly Reports
 category: Publications
 pills: [Publications, Copywriting, Report]
-tools: [Google Workspace]
 format: snapshot
 cover: assets/project-photos/creative-tech-monthly-reports-edition-23.png
 ---
@@ -16,7 +15,6 @@ cover: assets/project-photos/creative-tech-monthly-reports-edition-23.png
   <div><dt>Outcome</dt><dd>5 published editions</dd></div>
 </dl>
 
-<p class="facts-tools"><span>Tools</span> Google Workspace</p>
 
 ## What I did
 
