@@ -281,7 +281,7 @@ main:focus { outline: none; }
   gap: 10px;
 }
 
-.projects__head h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.projects__head h2 { font-size: clamp(22px, 3.2vw, 28px); font-weight: 600; letter-spacing: -0.025em; } /* same size as the About headings */
 
 .filters { display: flex; gap: 6px; flex-wrap: wrap; }
 
@@ -1079,13 +1079,13 @@ main:focus { outline: none; }
   <button type="button" data-label="Off the clock" aria-label="Off the clock"></button>
 </nav>
 
-<!-- About's warm tone fades back to white before Let's talk -->
+<!-- About's warm tone fades back to white before Let's connect -->
 <div class="section-fade--up" aria-hidden="true"></div>
 
 <section class="connect" id="connect">
   <div>
     <img class="connect__emoji" src="assets/connect-with-me-photos/matcha.png" alt="Matcha latte from above">
-    <h2>Let's talk.</h2>
+    <h2>Let's connect!</h2>
     <p class="connect__sub">I'm open to work, and always keen to learn and create something new. Whether you'd like a coffee chat, a second pair of eyes on an idea, or a hand bringing a project to life, I'd love to hear from you.</p>
     <div class="connect__links">
       <a href="#" class="connect__link connect__link--primary" target="_blank" rel="noopener">Message me on LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
