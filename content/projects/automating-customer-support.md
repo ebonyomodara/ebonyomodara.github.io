@@ -1,27 +1,24 @@
 ---
-title: Automating customer support
+title: Support at Scale: Designing an automated triage and resolution system
 category: Current role
 pills: [Automation design, NDA]
 cover: assets/project-photos/automating-customer-support-cover.png
 coverAlt: The team.blue logo on a dark blue background
 ---
 
-# Impact
+<p class="lede">I design how customer support works end to end at <strong>team.blue</strong>, so customers with domain and hosting problems get to the right answer faster.</p>
 
-Customer support for **5+ brands across Europe** within the **team.blue** group, designed end to end around the problems customers actually run into with their domains and hosting.
+<dl class="facts">
+  <div><dt>My role</dt><dd>Customer support designer<br><span>Started as AI implementation specialist</span></dd></div>
+  <div><dt>Company</dt><dd>team.blue</dd></div>
+  <div><dt>Scope</dt><dd>5+ brands across Europe</dd></div>
+  <div><dt>Status</dt><dd>Ongoing</dd></div>
+</dl>
 
-# Role
+## What I do
 
-At team.blue, I started as an **AI implementation specialist** and moved into the role of **customer support designer**, owning how the whole support system works from start to finish.
+- **Research:** I work alongside support advisors and analyse customer conversations to find the pain points.
+- **Design:** I map how the whole support system works, from a customer's first message to a solution.
+- **Build:** I design and implement the automations that triage and resolve requests.
 
-# Solution
-
-- **Working side by side with customer support advisors** to see where conversations get stuck.
-- **Analysing customer interactions** to find the pain points behind domain and hosting questions.
-- **Designing and implementing automations** that solve those problems, for customers and advisors alike.
-
-# Progress
-
-Ongoing. The system keeps evolving as I learn from each new round of conversations.
-
-> 🔒 This project is under NDA, so the remaining details can't be shared publicly. Happy to talk about my approach in person.
+> 🔒 This project is under NDA, so the details can't be shared here. Happy to walk you through my approach in a chat.
