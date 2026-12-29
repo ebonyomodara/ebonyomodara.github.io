@@ -3,11 +3,11 @@
     "id": 9,
     "slug": "automating-customer-support",
     "title": "Automating customer support",
-    "desc": "Designing customer support end to end for 5+ brands across Europe.",
+    "desc": "Designing customer support end to end for 5+ brands across Europe at team.blue.",
     "category": "Current role",
     "pills": ["Automation design", "NDA"],
-    "cover": "assets/project-photos/automating-customer-support-cover.svg",
-    "coverColor": "linear-gradient(135deg, #0B3B33 0%, #127A63 100%)",
+    "cover": "assets/project-photos/automating-customer-support-cover.png",
+    "coverColor": "#1B1F6B",
     "featured": true
   },
   {
