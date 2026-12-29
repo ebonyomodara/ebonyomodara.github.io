@@ -57,7 +57,10 @@ I evaluated this proposal by co-creating and evaluating a digital system and met
 
 ### With the insights gathered from a pilot with young learners and the interviews with different educators, the final interface was created.
 
-![Short survey demo of the final interface, animated](assets/project-photos/text-to-image-ai-app-walkthrough.gif)
+<figure class="video">
+<video controls muted playsinline preload="metadata" poster="assets/project-photos/text-to-image-ai-app-walkthrough-poster.png" aria-describedby="tti-video-desc"><source src="assets/project-photos/text-to-image-ai-app-walkthrough.mp4" type="video/mp4"></video>
+<figcaption id="tti-video-desc">Demo of the final interface: a learner types a prompt, generates an image and gives feedback on it (26 seconds, no sound).</figcaption>
+</figure>
 
 ### This interface supports (simplified) guided creation for learners to practice their language skills and refine accordingly.
 

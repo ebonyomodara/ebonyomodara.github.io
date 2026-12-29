@@ -83,6 +83,9 @@ h1 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 600; letter-spacing: -0.0
 .project-body .facts-tools { font-size: 13px; color: var(--ink-muted); margin: 12px 0 0; }
 .project-body .facts-tools span { font-weight: 500; color: var(--ink); margin-right: 6px; }
 .project-body img { width: 100%; border-radius: 8px; margin: 12px 0 24px; }
+.project-body figure.video { margin: 12px 0 24px; }
+.project-body figure.video video { display: block; width: 100%; height: auto; border-radius: 8px; background: #F5F4F0; }
+.project-body figure.video figcaption { font-size: 13px; color: var(--ink-muted); margin-top: 8px; }
 .project-body .callout {
   background: #F5F4F0;
   border-left: 3px solid var(--ink);

@@ -580,17 +580,17 @@ main:focus { outline: none; }
 .about-dots {
   position: absolute; z-index: 3; left: 50%; bottom: 12px; transform: translateX(-50%);
   display: flex; padding: 0 6px; border-radius: 100px;
-  background: rgba(20,20,18,0.28);
+  background: rgba(20,20,18,0.5); /* dark enough that the dots keep 3:1 contrast on bright photos */
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
 .about-dot {
-  width: 20px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+  width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; /* WCAG 2.5.8: 24px targets */
   display: grid; place-items: center;
   -webkit-tap-highlight-color: transparent;
   transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .about-dot::before {
-  content: ""; width: 6px; height: 6px; border-radius: 100px; background: rgba(255,255,255,0.6);
+  content: ""; width: 6px; height: 6px; border-radius: 100px; background: rgba(255,255,255,0.85);
   transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
 }
 .about-dot:hover::before { background: #fff; }
@@ -1041,7 +1041,7 @@ main:focus { outline: none; }
         <div class="likes-field" id="likes-field">
           <div class="likes-title">
             <h2>Off the clock</h2>
-            <p>The things I do away from my desk that shape how I design. Hover over or tap an item to see how.</p>
+            <p>The things I do away from my desk that shape how I design. Hover over, tap or tab to an item to see how.</p>
           </div>
           <div class="like" style="--x:14%;--y:50%;--mx:27%;--my:30%;--w:12.4;--r:-5deg">
             <button type="button" class="like__icon like__icon--book" aria-label="Book"><img src="assets/what-i-like-photos/what-i-like-book.jpg" alt="Women's Liberation and the African Freedom Struggle by Thomas Sankara"></button>
@@ -1069,7 +1069,7 @@ main:focus { outline: none; }
           </div>
           <div class="like" style="--x:80%;--y:80%;--mx:56%;--my:91%;--w:20;--r:-8deg">
             <button type="button" class="like__icon" aria-label="Envelope"><img src="assets/what-i-like-photos/what-i-like-envelope.png" alt="Pink envelope"></button>
-            <div class="like__desc">Want to swap ideas or work on something together? Connect with me on LinkedIn, even just for a chat.<br><a href="#" class="like__btn" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+            <div class="like__desc">Want to swap ideas or work on something together? Connect with me on LinkedIn, even just for a chat.<br><a href="https://www.linkedin.com/in/ebony-omodara-3a8079232/" class="like__btn" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
           </div>
         </div>
       </div>
@@ -1093,7 +1093,7 @@ main:focus { outline: none; }
     <h2>Let's connect!</h2>
     <p class="connect__sub">I'm open to work, and always keen to learn and create something new. Whether you'd like a coffee chat, a second pair of eyes on an idea, or a hand bringing a project to life, I'd love to hear from you.</p>
     <div class="connect__links">
-      <a href="#" class="connect__link connect__link--primary" target="_blank" rel="noopener">Message me on LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      <a href="https://www.linkedin.com/in/ebony-omodara-3a8079232/" class="connect__link connect__link--primary" target="_blank" rel="noopener">Message me on LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </div>
 </section>
@@ -1522,7 +1522,10 @@ function flip(els, mutate, duration = 620) {
   const pills = [...cloud.querySelectorAll('.skill')];
   const desc = document.createElement('div');
   desc.className = 'skill-desc';
+  desc.id = 'skill-desc';
   desc.setAttribute('aria-live', 'polite');
+  // Screen readers hear whether a pill's description is open
+  pills.forEach(p => { p.setAttribute('aria-expanded', 'false'); p.setAttribute('aria-controls', 'skill-desc'); });
   let active = null, lockUntil = 0, hideTimer = null, intentTimer = null, pending = null;
 
   // Fade the outgoing description out where it stood, instead of letting it vanish
@@ -1544,7 +1547,8 @@ function flip(els, mutate, duration = 620) {
     if (pill === active) return;
     ghostOut();
     flip(pills, () => {
-      if (active) active.classList.remove('is-active');
+      if (active) { active.classList.remove('is-active'); active.setAttribute('aria-expanded', 'false'); }
+      pill.setAttribute('aria-expanded', 'true');
       desc.textContent = pill.dataset.desc;
       desc.classList.toggle('skill-desc--long', pill.dataset.desc.length > 160);
       pill.after(desc);
@@ -1565,6 +1569,7 @@ function flip(els, mutate, duration = 620) {
     flip(pills, () => {
       desc.remove();
       active.classList.remove('is-active');
+      active.setAttribute('aria-expanded', 'false');
       cloud.classList.remove('has-active');
       active = null;
     });
@@ -1595,6 +1600,8 @@ function flip(els, mutate, duration = 620) {
     p.addEventListener('focus', () => { if (p.matches(':focus-visible')) show(p); });
   });
   document.addEventListener('click', e => { if (!cloud.contains(e.target)) hide(); });
+  // WCAG 1.4.13: Escape closes the description without moving the pointer or focus
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && active) hide(); });
 })();
 
 // ---- View 3: scattered likes move aside for a description ----
@@ -1606,8 +1613,9 @@ function flip(els, mutate, duration = 620) {
   function activate(like) {
     clearTimeout(leaveTimer);
     if (like === active) return;
-    if (active) active.classList.remove('is-active');
+    if (active) { active.classList.remove('is-active'); active.querySelector('.like__icon').setAttribute('aria-expanded', 'false'); }
     active = like;
+    like.querySelector('.like__icon').setAttribute('aria-expanded', 'true');
     const cx = like.offsetLeft, cy = like.offsetTop; // centre (box is translated -50%)
     const W = field.clientWidth, pad = 4;
     const d = like.querySelector('.like__desc');
@@ -1657,13 +1665,18 @@ function flip(els, mutate, duration = 620) {
   function deactivate() {
     if (!active) return;
     active.classList.remove('is-active');
+    active.querySelector('.like__icon').setAttribute('aria-expanded', 'false');
     active = null;
     field.classList.remove('has-active');
     likes.forEach(o => ['--dx', '--dy', '--k'].forEach(p => o.style.removeProperty(p)));
   }
 
-  likes.forEach(like => {
+  likes.forEach((like, n) => {
     const icon = like.querySelector('.like__icon');
+    const d = like.querySelector('.like__desc');
+    d.id = 'like-desc-' + n;
+    icon.setAttribute('aria-expanded', 'false');
+    icon.setAttribute('aria-controls', d.id);
     if (finePointer) {
       like.addEventListener('mouseenter', () => activate(like));
       like.addEventListener('mouseleave', () => { leaveTimer = setTimeout(deactivate, 140); });
@@ -1673,6 +1686,7 @@ function flip(els, mutate, duration = 620) {
     like.addEventListener('focusout', e => { if (!like.contains(e.relatedTarget)) deactivate(); });
   });
   document.addEventListener('click', e => { if (!field.contains(e.target)) deactivate(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') deactivate(); }); // WCAG 1.4.13
 })();
 </script>
 </body>
