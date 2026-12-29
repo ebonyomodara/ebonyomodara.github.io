@@ -1,12 +1,12 @@
 ---
-title: Support at Scale: Designing an automated triage and resolution system
+title: Automated triage and resolution system for customer support
 category: Current role
 pills: [Automation design, NDA]
 cover: assets/project-photos/automating-customer-support-cover.png
 coverAlt: The team.blue logo on a dark blue background
 ---
 
-<p class="lede">I design and audit how customer support automations works end to end at <strong>team.blue</strong>, so customers with domain and hosting problems get to the right answer faster.</p>
+<p class="lede">I design and audit how customer support automations work end to end at <strong>team.blue</strong>, so customers with domain and hosting problems get to the right answer faster.</p>
 
 <dl class="facts">
   <div><dt>My role</dt><dd>Customer Support Designer<br><span>Started as AI implementation specialist</span></dd></div>

@@ -2,8 +2,8 @@
   {
     "id": 9,
     "slug": "automating-customer-support",
-    "title": "Support at Scale: Designing an automated triage and resolution system",
-    "desc": "Designing customer support end to end for 4 brands across Europe at team.blue.",
+    "title": "Automated triage and resolution system for customer support",
+    "desc": "Designing customer support automation end to end for 4 brands across Europe at team.blue.",
     "category": "Current role",
     "pills": ["Automation design", "NDA"],
     "cover": "assets/project-photos/automating-customer-support-cover.png",
@@ -24,7 +24,7 @@
   {
     "id": 2,
     "slug": "text_to_image_AI_app",
-    "title": "Text-to-Image AI App",
+    "title": "Can we use text-to-image AI for language learning?",
     "desc": "Helping young language learners visualize vocabulary through generated imagery.",
     "category": "Research",
     "pills": ["Qualitative Research", "Live App", "Implementation Insights"],
