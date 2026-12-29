@@ -29,7 +29,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: var(--hdr); } /* keep targets clear of the sticky header */
 /* Nav jumps: each section lands with its heading the same distance under the header */
 #projects { scroll-margin-top: var(--jump-gap); }
-#about { scroll-margin-top: calc(var(--jump-gap) - var(--view-top)); }
+#about { scroll-margin-top: calc(clamp(40px, 8vh, 72px) - var(--view-top)); } /* a little warm space above the heading */
 #connect { scroll-margin-top: 0; }
 
 body {
@@ -241,15 +241,6 @@ main:focus { outline: none; }
 .role__reel { display: flex; flex-direction: column; align-items: flex-start; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
 .role__reel span { display: block; white-space: nowrap; height: 1.3em; font-weight: 800; transition: color 0.3s ease; } /* bolder than the rest of the title */
 .role__reel.no-anim { transition: none; }
-/* Landed: a light sheen sweeps across "experience" once */
-.role.is-landed .role__reel span:first-child {
-  background: linear-gradient(105deg, var(--ink) 0 38%, #B9B8B0 47%, #fff 50%, #B9B8B0 53%, var(--ink) 62% 100%);
-  background-size: 300% 100%;
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent;
-  animation: role-gloss 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-@keyframes role-gloss { from { background-position: 100% 0; } to { background-position: 0 0; } }
 /* Phones: "designer." always takes the second line, so short and long words don't reflow the hero */
 .role__br { display: none; }
 @media (max-width: 520px) { .role__br { display: inline; } }
@@ -1022,6 +1013,7 @@ main:focus { outline: none; }
           <button type="button" class="skill" data-desc="Requirements engineering and spec-driven development for AI in customer support: turning what customers and agents need into clear specs, checking those requirements are built in properly, and designing the experience inside the AI system itself.">AI implementation</button>
           <button type="button" class="skill" data-desc="AI-assisted design: vibe coding, preliminary (never substitute) research, and interactive prototyping connected with my other tools. I enjoy exploring other AI models as well."><img src="https://cdn.simpleicons.org/claude" alt="">Claude</button>
           <button type="button" class="skill" data-desc="Designing responsive, accessible websites, including this one.">Web design</button>
+          <button type="button" class="skill" data-desc="Accessibility is part of the design, not an afterthought. I follow the WCAG guidelines and ease-of-use principles, from colour contrast and keyboard navigation to screen readers and plain language, so everyone can use what I build, whatever their abilities or circumstances.">Accessibility</button>
           <button type="button" class="skill" data-desc="I have a BSc in Psychology and an MSc in Human-Computer Interaction in the Netherlands. I like to keep learning beyond that: I've completed the McKinsey Forward Program and hold the Google UX Design Certificate."><span class="emoji" aria-hidden="true">🎓</span>Education</button>
           <button type="button" class="skill" data-desc="Building personas grounded in real data, shaped by my BSc in Psychology. Extensive experience with emotional customers who are already facing a problem taught me to design for how people feel, not just what they do.">Personas</button>
           <button type="button" class="skill" data-desc="The basics of Python, accelerated by vibe coding."><img src="https://cdn.simpleicons.org/python" alt="">Python</button>
@@ -1168,20 +1160,12 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       timer = setTimeout(() => {
         show(0, false);
         if (hovering) step(HOLD);
-        else { role.classList.remove('is-rolling'); timer = null; gloss(); }
+        else { role.classList.remove('is-rolling'); timer = null; }
       }, 650);
     }, delay);
   }
-  function gloss() {
-    if (reduceMotion) return;
-    role.classList.remove('is-landed');
-    void role.offsetWidth; // restart the sheen if it is still running
-    role.classList.add('is-landed');
-  }
-  role.addEventListener('animationend', () => role.classList.remove('is-landed'));
   function play() {
     if (timer) return;
-    role.classList.remove('is-landed');
     role.classList.add('is-rolling');
     step(150);
   }
@@ -1191,7 +1175,15 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Hovering the word keeps it rolling; leaving lets it land back on "experience"
   role.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; play(); } });
-  role.addEventListener('pointerleave', () => { hovering = false; });
+  role.addEventListener('pointerleave', e => {
+    if (e.pointerType !== 'mouse') return;
+    hovering = false;
+    if (!timer || i === last) return; // not rolling, or already landing on "experience"
+    clearTimeout(timer);
+    if (i === 0) { role.classList.remove('is-rolling'); timer = null; return; } // hadn't moved yet
+    show(last); // roll on to the closing "experience" now instead of finishing the cycle
+    timer = setTimeout(() => { show(0, false); role.classList.remove('is-rolling'); timer = null; }, 650);
+  });
   document.getElementById('role-dot').addEventListener('click', play);
   if (!reduceMotion && scrollY < 100) setTimeout(play, 1100);
 })();
