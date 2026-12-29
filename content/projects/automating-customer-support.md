@@ -1,5 +1,5 @@
 ---
-title: Automated triage and resolution system for customer support
+title: Automating domain and hosting customer support
 category: Current role
 pills: [Automation design, NDA]
 cover: assets/project-photos/automating-customer-support-cover.png
