@@ -6,13 +6,16 @@ tools: [Figma, Miro, Arduino ESP32]
 cover: assets/project-photos/smartwear-for-connection-cover.png
 ---
 
-# Smartwear for Connection
+<p class="lede">My team and I hacked hoodies so two people can send each other hugs and voice messages, and feel close even when they are apart.</p>
 
-**Outcomes:** MVP, Product Design  
-**Tools:** Figma, Miro  
-**TLDR:** We hacked hoodies so people wearing them could remotely experience physical connection.
+<dl class="facts">
+  <div><dt>My role</dt><dd>Product designer<br><span>Team project</span></dd></div>
+  <div><dt>Company</dt><dd>—</dd></div>
+  <div><dt>Scope</dt><dd>Paired hoodie MVP and mobile app</dd></div>
+  <div><dt>Outcome</dt><dd>Beat phones on feelings of closeness in testing</dd></div>
+</dl>
 
-![Lobit final hi-fi prototype - pink hoodie with embroidered heart and star](../assets/project-photos/smartwear-for-connection-cover.png)
+<p class="facts-tools"><span>Tools</span> Figma, Miro, Arduino ESP32</p>
 
 ## Project Overview
 

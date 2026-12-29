@@ -6,9 +6,16 @@ tools: [NVivo]
 cover: assets/project-photos/how-university-students-use-ai-cover.jpg
 ---
 
-**Outcomes:** Design Insights, Qualitative Research  
-**Tools:** NVivo  
-**TLDR:** We researched how students use AI chatbots in school and won a presentation award at Utrecht University for our findings.
+<p class="lede">With a teammate, I researched how university students actually use AI chatbots for their studies. Our findings won a presentation award at Utrecht University.</p>
+
+<dl class="facts">
+  <div><dt>My role</dt><dd>Researcher<br><span>Team of 2</span></dd></div>
+  <div><dt>Company</dt><dd>—</dd></div>
+  <div><dt>Scope</dt><dd>Interviews and diary studies with students</dd></div>
+  <div><dt>Outcome</dt><dd>3rd best presentation award, Utrecht University</dd></div>
+</dl>
+
+<p class="facts-tools"><span>Tools</span> NVivo</p>
 
 ## The Goal
 

@@ -6,9 +6,16 @@ tools: [Word]
 cover: assets/project-photos/immersive-tech-week-cover.jpeg
 ---
 
-## TLDR
+<p class="lede">I attended Rotterdam Immersive Tech Week 2024 on behalf of <strong>Monks</strong>, presented my findings to the team, and wrote a recap of the top takeaways to inspire and inform immersive tech creators.</p>
 
-I wrote a report recapping the top takeaways from the 2024 Rotterdam Immersive Tech Week, to inspire and inform immersive tech creators.
+<dl class="facts">
+  <div><dt>My role</dt><dd>Writer</dd></div>
+  <div><dt>Company</dt><dd>Monks</dd></div>
+  <div><dt>Scope</dt><dd>Rotterdam Immersive Tech Week 2024</dd></div>
+  <div><dt>Outcome</dt><dd>Presented to the team and published on LinkedIn</dd></div>
+</dl>
+
+<p class="facts-tools"><span>Tools</span> Word</p>
 
 ## Project Overview
 

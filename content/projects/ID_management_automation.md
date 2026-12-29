@@ -6,9 +6,16 @@ tools: [Google AppSheet]
 cover: assets/project-photos/ID_management_automation-cover.png
 ---
 
-# TLDR
+<p class="lede">I designed and built an app that helps my family keep track of their important documents and get reminded before anything expires.</p>
 
-I developed an app to help my family keep track of their important documents.
+<dl class="facts">
+  <div><dt>My role</dt><dd>Designer and builder</dd></div>
+  <div><dt>Company</dt><dd>—</dd></div>
+  <div><dt>Scope</dt><dd>Family app for phone and laptop</dd></div>
+  <div><dt>Outcome</dt><dd>Live app with automatic renewal alerts</dd></div>
+</dl>
+
+<p class="facts-tools"><span>Tools</span> Google AppSheet</p>
 
 # Project Overview
 

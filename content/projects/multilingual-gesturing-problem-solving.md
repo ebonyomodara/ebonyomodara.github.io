@@ -6,9 +6,16 @@ tools: [Media Coder, Qualtrics]
 cover: assets/project-photos/multilingual-gesturing-problem-solving-cover.jpg
 ---
 
-**Outcomes:** Cognition Insights, Quantitative Research  
-**Tools:** Media Coder, Qualtrics  
-**TLDR:** I researched how using your hands when you think in a different language can influence your problem-solving.
+<p class="lede">I researched whether using your hands while thinking in a second language changes how you solve problems.</p>
+
+<dl class="facts">
+  <div><dt>My role</dt><dd>Researcher<br><span>Video analysis</span></dd></div>
+  <div><dt>Company</dt><dd>—</dd></div>
+  <div><dt>Scope</dt><dd>178 multilingual participants</dd></div>
+  <div><dt>Outcome</dt><dd>Replication study pointing to where more research is needed</dd></div>
+</dl>
+
+<p class="facts-tools"><span>Tools</span> Media Coder, Qualtrics</p>
 
 ## The Goal
 

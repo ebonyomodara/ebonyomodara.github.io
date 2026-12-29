@@ -6,9 +6,16 @@ tools: [Google Workspace]
 cover: assets/project-photos/creative-tech-monthly-reports-edition-23.png
 ---
 
-**Outcomes:** Copywriting, Creative Technology, Report  
-**Tools:** Google Workspace  
-**TLDR:** As part of my creative tech internship at [Monks](https://www.monks.com/creativetech?utm_source=linkedin&utm_medium=social&utm_content=monks), I helped create their monthly creative tech reports.
+<p class="lede">During my creative technology internship at <strong>Monks</strong>, I helped research and create their monthly creative tech reports.</p>
+
+<dl class="facts">
+  <div><dt>My role</dt><dd>Creative technology intern</dd></div>
+  <div><dt>Company</dt><dd>Monks</dd></div>
+  <div><dt>Scope</dt><dd>Monks' global creative tech team</dd></div>
+  <div><dt>Outcome</dt><dd>5 published editions</dd></div>
+</dl>
+
+<p class="facts-tools"><span>Tools</span> Google Workspace</p>
 
 ## At Monks
 

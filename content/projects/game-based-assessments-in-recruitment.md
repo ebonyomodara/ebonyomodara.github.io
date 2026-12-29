@@ -6,9 +6,16 @@ tools: [Qualtrics]
 cover: assets/project-photos/game-based-assessments-in-recruitment-cover.png
 ---
 
-**Outcomes:** Implementation Insights, Quantitative Research  
-**Tools:** Qualtrics  
-**TLDR:** I researched the emotional impact that game-based assessments in job applications have on applicants.
+<p class="lede">I researched how fair job applicants find game-based assessments, and how that affects how attractive the organisation seems to them.</p>
+
+<dl class="facts">
+  <div><dt>My role</dt><dd>Researcher</dd></div>
+  <div><dt>Company</dt><dd>—</dd></div>
+  <div><dt>Scope</dt><dd>Survey study around a game-based job application</dd></div>
+  <div><dt>Outcome</dt><dd>Found what makes these assessments feel fair</dd></div>
+</dl>
+
+<p class="facts-tools"><span>Tools</span> Qualtrics</p>
 
 ## The Goal
 

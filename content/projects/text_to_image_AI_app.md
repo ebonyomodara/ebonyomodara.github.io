@@ -6,9 +6,16 @@ tools: [AI, Figma, Gradio, NVivo, Python, Qualtrics]
 cover: assets/project-photos/text-to-image-ai-app-cover.png
 ---
 
-**Outcomes:** Implementation Insights, Live App, Qualitative Research  
-**Tools:** AI, Figma, Gradio, NVivo, Python, Qualtrics  
-**TLDR:** I R&D'd an app that helps children practice writing during language learning.
+<p class="lede">For my Master's thesis, I designed and tested an app that uses text-to-image AI to help young learners practise writing in a second language.</p>
+
+<dl class="facts">
+  <div><dt>My role</dt><dd>Researcher and designer<br><span>Master's thesis</span></dd></div>
+  <div><dt>Company</dt><dd>—</dd></div>
+  <div><dt>Scope</dt><dd>Young learners and educators</dd></div>
+  <div><dt>Outcome</dt><dd>Working prototype that educators found promising</dd></div>
+</dl>
+
+<p class="facts-tools"><span>Tools</span> AI, Figma, Gradio, NVivo, Python, Qualtrics</p>
 
 ## The Question
 

@@ -12,7 +12,7 @@ coverAlt: The team.blue logo on a dark blue background
   <div><dt>My role</dt><dd>Customer Support Designer<br><span>Started as AI implementation specialist</span></dd></div>
   <div><dt>Company</dt><dd>team.blue</dd></div>
   <div><dt>Scope</dt><dd>4 brands across Europe</dd></div>
-  <div><dt>Status</dt><dd>Ongoing</dd></div>
+  <div><dt>Outcome</dt><dd>Live automations, still evolving</dd></div>
 </dl>
 
 ## What I do
