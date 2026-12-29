@@ -20,11 +20,17 @@
   --warm: #F5F4F0;
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --page-px: clamp(20px, 5vw, 64px);
-  --max-w: 820px;
+  --max-w: 780px;
+  --hdr: 51px;    /* sticky header height once scrolled */
+  --jump-gap: clamp(16px, 3vh, 28px); /* space between the header and a section you jump to */
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; } /* keep targets clear of the sticky header */
+html { scroll-behavior: smooth; scroll-padding-top: var(--hdr); } /* keep targets clear of the sticky header */
+/* Nav jumps: each section lands with its heading the same distance under the header */
+#projects { scroll-margin-top: var(--jump-gap); }
+#about { scroll-margin-top: calc(var(--jump-gap) - var(--view-top)); }
+#connect { scroll-margin-top: 0; }
 
 body {
   background: var(--bg);
@@ -72,11 +78,10 @@ main:focus { outline: none; }
   background: rgba(255,255,255,0.88);
   -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.3s ease;
 }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
 .nav {
-  padding: 32px 0;
+  padding: 24px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -84,6 +89,10 @@ main:focus { outline: none; }
   transition: padding 0.3s ease;
 }
 .site-header.is-scrolled .nav { padding: 10px 0; }
+/* Shrinking the header must not pull the page up 28px mid-scroll (that made nav jumps land
+   in different places): the space it gives up stays behind as margin */
+.site-header { margin-bottom: 0; transition: border-color 0.3s ease, margin-bottom 0.3s ease; }
+.site-header.is-scrolled { margin-bottom: 28px; }
 .nav__name { font-size: 14px; font-weight: 500; padding: 4px 0; white-space: nowrap; }
 .nav__links { display: flex; gap: 22px; list-style: none; }
 .nav__links a {
@@ -126,9 +135,9 @@ main:focus { outline: none; }
 
 /* ---- Photo with rainbow ring ---- */
 .hero__avatar {
-  width: 96px;
-  height: 96px;
-  margin: 0 auto 28px;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 24px;
   position: relative;
   z-index: 5;
 }
@@ -210,7 +219,7 @@ main:focus { outline: none; }
 .hero__photo .photo-slide.is-active { opacity: 1; }
 
 .hero h1 {
-  font-size: clamp(28px, 4.5vw, 40px);
+  font-size: clamp(26px, 4vw, 36px);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.15;
@@ -232,6 +241,15 @@ main:focus { outline: none; }
 .role__reel { display: flex; flex-direction: column; align-items: flex-start; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
 .role__reel span { display: block; white-space: nowrap; height: 1.3em; font-weight: 800; transition: color 0.3s ease; } /* bolder than the rest of the title */
 .role__reel.no-anim { transition: none; }
+/* Landed: a light sheen sweeps across "experience" once */
+.role.is-landed .role__reel span:first-child {
+  background: linear-gradient(105deg, var(--ink) 0 38%, #B9B8B0 47%, #fff 50%, #B9B8B0 53%, var(--ink) 62% 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: role-gloss 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes role-gloss { from { background-position: 100% 0; } to { background-position: 0 0; } }
 /* Phones: "designer." always takes the second line, so short and long words don't reflow the hero */
 .role__br { display: none; }
 @media (max-width: 520px) { .role__br { display: inline; } }
@@ -245,7 +263,7 @@ main:focus { outline: none; }
 .role__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 
 .hero__sub {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--ink-soft);
   max-width: 48ch;
   margin: 0 auto;
@@ -267,12 +285,12 @@ main:focus { outline: none; }
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
-.projects__head h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.projects__head h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 
 .filters { display: flex; gap: 6px; flex-wrap: wrap; }
 
@@ -332,11 +350,11 @@ main:focus { outline: none; }
 .pcard__cover-bg { width: 100%; height: 100%; transition: transform 0.4s ease; }
 .pcard:hover .pcard__cover-bg { transform: scale(1.02); }
 
-.pcard__body { padding: 22px 26px 26px; }
+.pcard__body { padding: 16px 22px 20px; }
 .pcard__category { font-size: 12px; color: var(--ink-muted); margin-bottom: 6px; font-weight: 500; }
-.pcard__title { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 8px; }
-.pcard__desc { font-size: 14px; color: var(--ink-soft); line-height: 1.55; max-width: 56ch; margin-bottom: 14px; }
-.pcard__pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.pcard__title { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 8px; }
+.pcard__desc { font-size: 14px; color: var(--ink-soft); line-height: 1.55; max-width: 60ch; margin-bottom: 12px; }
+.pcard__pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 
 .pill {
   font-size: 11px; font-weight: 500; color: var(--ink-soft);
@@ -352,14 +370,24 @@ main:focus { outline: none; }
 .pcard:hover .pcard__arrow { gap: 10px; }
 
 .pcard--feature .pcard__cover { aspect-ratio: 16 / 8; }
-.pcard--feature .pcard__title { font-size: 26px; }
-.pcard--feature .pcard__desc { font-size: 15px; }
+.pcard--feature .pcard__title { font-size: 22px; }
+/* The first card of each category fits on one screen under the header and tabs:
+   its cover gives up height on short screens (the rest is ~ the card text and the tabs) */
+.project-stack > .pcard:first-child { container-type: inline-size; }
+.project-stack > .pcard:first-child .pcard__cover {
+  aspect-ratio: auto;
+  height: clamp(120px, min(50cqw, 100svh - 360px), 380px);
+}
+.project-stack > .pcard--single:first-child .pcard__cover { height: clamp(120px, min(56.25cqw, 100svh - 360px), 380px); }
+@media (max-width: 640px) {
+  .project-stack > .pcard:first-child .pcard__cover { height: clamp(110px, min(56.25cqw, 100svh - 470px), 300px); }
+}
 
 .project-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 @media (max-width: 640px) { .project-pair { grid-template-columns: 1fr; } }
 .project-pair .pcard__cover { aspect-ratio: 4 / 3; }
-.project-pair .pcard__title { font-size: 18px; }
-.project-pair .pcard__body { padding: 18px 20px 22px; }
+.project-pair .pcard__title { font-size: 17px; }
+.project-pair .pcard__body { padding: 14px 18px 18px; }
 .pcard--single .pcard__cover { aspect-ratio: 16 / 9; }
 
 .state-msg { color: var(--ink-muted); font-size: 14px; padding: 48px 0; text-align: center; }
@@ -482,7 +510,7 @@ main:focus { outline: none; }
 @media (max-width: 700px) { .about-inner { grid-template-columns: 1fr; } }
 
 .about-text h2 {
-  font-size: clamp(24px, 3.8vw, 32px);
+  font-size: clamp(22px, 3.2vw, 28px);
   font-weight: 600;
   letter-spacing: -0.025em;
   margin-bottom: 20px;
@@ -598,7 +626,7 @@ main:focus { outline: none; }
 }
 .work-title {
   grid-area: title;
-  font-size: clamp(24px, 3.8vw, 32px);
+  font-size: clamp(22px, 3.2vw, 28px);
   font-weight: 600;
   letter-spacing: -0.025em;
   margin-bottom: 20px;
@@ -673,7 +701,7 @@ main:focus { outline: none; }
 /* Title sits top-left, where the other views put theirs; the objects are arranged around it */
 .likes-title { position: absolute; left: 0; top: 48px; max-width: 260px; }
 .likes-title h2 {
-  font-size: clamp(24px, 3.8vw, 32px);
+  font-size: clamp(22px, 3.2vw, 28px);
   font-weight: 600;
   letter-spacing: -0.025em;
   margin-bottom: 8px;
@@ -826,7 +854,7 @@ main:focus { outline: none; }
 }
 
 .connect h2 {
-  font-size: clamp(28px, 4.5vw, 40px);
+  font-size: clamp(24px, 3.6vw, 34px);
   font-weight: 600;
   letter-spacing: -0.025em;
   margin-bottom: 32px;
@@ -1140,12 +1168,20 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       timer = setTimeout(() => {
         show(0, false);
         if (hovering) step(HOLD);
-        else { role.classList.remove('is-rolling'); timer = null; }
+        else { role.classList.remove('is-rolling'); timer = null; gloss(); }
       }, 650);
     }, delay);
   }
+  function gloss() {
+    if (reduceMotion) return;
+    role.classList.remove('is-landed');
+    void role.offsetWidth; // restart the sheen if it is still running
+    role.classList.add('is-landed');
+  }
+  role.addEventListener('animationend', () => role.classList.remove('is-landed'));
   function play() {
     if (timer) return;
+    role.classList.remove('is-landed');
     role.classList.add('is-rolling');
     step(150);
   }
