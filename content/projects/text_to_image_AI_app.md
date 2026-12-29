@@ -37,6 +37,11 @@ To get the picture they want, learners refine their words. Their prompts and edi
 
 This was my solo Master's thesis. I researched second language acquisition for young learners, visual learning and testing methods, then designed, built and tested the platform with learners and educators (teachers and curriculum experts).
 
+<figure>
+<img src="assets/project-photos/text-to-image-ai-app-intro-screen.png" alt="Intro screen of the text-to-image language learning app">
+<figcaption>The tutorial screen that introduces the platform.</figcaption>
+</figure>
+
 ### Designing with educators, not just for learners
 
 A tool like this only reaches a classroom if teachers trust it. Interviews with educators set the requirements: it had to adapt to each learner's first language, to different classrooms and learning goals, keep students engaged, and generate safe images.
