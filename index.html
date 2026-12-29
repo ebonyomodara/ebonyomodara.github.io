@@ -43,7 +43,7 @@ body {
 
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-main:focus { outline: none; }
+main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 
 /* Visible only to screen readers */
 .sr-only {
@@ -318,6 +318,16 @@ main:focus { outline: none; }
   /* room for the cards' hover lift so it isn't clipped */
   padding-top: 6px;
   margin-top: -6px;
+  /* Panels sit a gap apart and the track reaches into the page margin, where a soft fade
+     lets cards slide out of view while you swipe instead of being cut off at a hard line */
+  gap: calc(var(--page-px) * 2);
+  margin-left: calc(var(--page-px) * -1);
+  margin-right: calc(var(--page-px) * -1);
+  padding-left: var(--page-px);
+  padding-right: var(--page-px);
+  scroll-padding-inline: var(--page-px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--page-px), #000 calc(100% - var(--page-px)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--page-px), #000 calc(100% - var(--page-px)), transparent);
 }
 .project-track::-webkit-scrollbar { display: none; }
 .project-panel {
@@ -1319,8 +1329,10 @@ const catSlug = c => c.toLowerCase().replace(/\s+/g, '-');
       history.replaceState(history.state, '', url);
     }
   }
+  // Where panel i starts, in the track's scroll coordinates
+  const panelLeft = i => panels[i].offsetLeft - panels[0].offsetLeft;
   function goTo(i) {
-    track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? 'instant' : 'smooth' });
+    track.scrollTo({ left: panelLeft(i), behavior: reduceMotion ? 'instant' : 'smooth' });
     setCurrent(i);
   }
 
@@ -1356,12 +1368,12 @@ const catSlug = c => c.toLowerCase().replace(/\s+/g, '-');
         // Tell the project page which category it was opened from, for its breadcrumb
         panels[i].querySelectorAll('a.pcard').forEach(a => { a.href += '&from=' + catSlug(b.dataset.cat); });
       });
-      track.scrollTo({ left: current * track.clientWidth, behavior: 'instant' });
+      track.scrollTo({ left: panelLeft(current), behavior: 'instant' });
       fitHeight();
-      // Arrived from a link like index.html?category=research#projects: the cards just changed
-      // the page height, so line the section up under the header again
-      if (location.hash === '#projects') requestAnimationFrame(() =>
-        document.getElementById('projects').scrollIntoView({ behavior: 'instant' }));
+      // Arrived from a link like index.html?category=research#projects (or #about, #connect):
+      // the cards just changed the page height, so line the section up under the header again
+      if (['#projects', '#about', '#connect'].includes(location.hash)) requestAnimationFrame(() =>
+        document.getElementById(location.hash.slice(1)).scrollIntoView({ behavior: 'instant' }));
     })
     .catch(() => {
       panels[0].firstChild.innerHTML = '<div class="state-msg">Could not load projects.</div>';
@@ -1386,11 +1398,13 @@ const catSlug = c => c.toLowerCase().replace(/\s+/g, '-');
     ticking = true;
     requestAnimationFrame(() => {
       ticking = false;
-      const i = Math.round(track.scrollLeft / track.clientWidth);
+      // The panel whose start is nearest the current scroll position
+      let i = 0;
+      panels.forEach((_, k) => { if (Math.abs(panelLeft(k) - track.scrollLeft) < Math.abs(panelLeft(i) - track.scrollLeft)) i = k; });
       if (i !== current) setCurrent(i);
     });
   }, { passive: true });
-  addEventListener('resize', () => { track.scrollTo({ left: current * track.clientWidth, behavior: 'instant' }); fitHeight(); });
+  addEventListener('resize', () => { track.scrollTo({ left: panelLeft(current), behavior: 'instant' }); fitHeight(); });
 })();
 
 // ---- Header: hairline once scrolled, and mark the section in view (aria-current) ----
@@ -1420,6 +1434,66 @@ const catSlug = c => c.toLowerCase().replace(/\s+/g, '-');
   addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
   addEventListener('resize', spy);
   spy();
+})();
+
+// ---- In-page links (nav, footer, hero photo): land each section in the same place every time ----
+// The browser's own anchor scroll aims once at where the section was when you clicked. If anything
+// moves on the way (the About carousel resetting, a phone's address bar, late layout), it lands off.
+// This scroll re-measures the target every frame, then corrects once more if anything shifts late.
+(() => {
+  const root = document.documentElement;
+  const SECTIONS = ['top', 'projects', 'about', 'connect'];
+  let raf = 0, touched = false, settleTimers = [];
+  const rootPad = () => parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+  function targetY(el) {
+    if (el === document.body) return 0;
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    const max = root.scrollHeight - innerHeight;
+    return Math.max(0, Math.min(max, el.getBoundingClientRect().top + scrollY - rootPad() - margin));
+  }
+  // Jump without the page's CSS smooth scrolling getting in the way ('instant' overrides it)
+  // The header's compact state is set here too, so the landing never waits on a scroll event
+  const header = document.getElementById('site-header');
+  function setY(y) { scrollTo({ top: y, left: 0, behavior: 'instant' }); header.classList.toggle('is-scrolled', scrollY > 8); }
+  function stop() { cancelAnimationFrame(raf); raf = 0; settleTimers.forEach(clearTimeout); settleTimers = []; }
+  // Any scroll of your own takes over straight away
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, () => { touched = true; stop(); }, { passive: true }));
+
+  function jump(el) {
+    stop();
+    touched = false;
+    const startY = scrollY, t0 = performance.now();
+    const dur = reduceMotion ? 0 : Math.min(900, 380 + Math.abs(targetY(el) - startY) * 0.22);
+    const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const step = now => {
+      const t = dur ? Math.min(1, (now - t0) / dur) : 1;
+      setY(startY + (targetY(el) - startY) * ease(t));
+      if (t < 1) { raf = requestAnimationFrame(step); return; }
+      raf = 0;
+      // Late layout changes (images, the carousel's height) get one quiet correction
+      settleTimers = [250, 700].map(ms => setTimeout(() => {
+        if (!touched && Math.abs(scrollY - targetY(el)) > 2) setY(targetY(el));
+      }, ms));
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = a.getAttribute('href').slice(1);
+    if (!SECTIONS.includes(id)) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    history.replaceState(history.state, '', '#' + id);
+    jump(el);
+    // Keyboard and screen-reader users carry on from the section they jumped to
+    if (el !== document.body) {
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+      el.focus({ preventScroll: true });
+    }
+  });
 })();
 
 // ---- About: shared helpers ----
