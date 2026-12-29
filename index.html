@@ -342,10 +342,9 @@ main:focus { outline: none; }
 .pcard:hover .pcard__cover-bg { transform: scale(1.02); }
 
 .pcard__body { padding: 16px 22px 20px; }
-.pcard__category { font-size: 12px; color: var(--ink-muted); margin-bottom: 6px; font-weight: 500; }
 .pcard__title { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 8px; }
 .pcard__desc { font-size: 14px; color: var(--ink-soft); line-height: 1.55; max-width: 60ch; margin-bottom: 12px; }
-.pcard__pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.pcard__pills { display: flex; gap: 6px; flex-wrap: wrap; }
 
 .pill {
   font-size: 11px; font-weight: 500; color: var(--ink-soft);
@@ -355,12 +354,6 @@ main:focus { outline: none; }
 }
 .pill__lock { flex: none; }
 
-.pcard__arrow {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 13px; font-weight: 500; color: var(--ink);
-  transition: gap 0.2s ease;
-}
-.pcard:hover .pcard__arrow { gap: 10px; }
 
 .pcard--feature .pcard__cover { aspect-ratio: 16 / 8; }
 .pcard--feature .pcard__title { font-size: 22px; }
@@ -1209,6 +1202,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // A small lock before the NDA tag (work I can only describe in outline)
 const PILL_LOCK = '<svg class="pill__lock" viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
 
+let cardCount = 0;
 function makeCard(p, isFeature, isSingle) {
   const a = document.createElement('a');
   a.href = 'project.html?slug=' + p.slug;
@@ -1216,16 +1210,18 @@ function makeCard(p, isFeature, isSingle) {
   if (isFeature) cls += ' pcard--feature';
   if (isSingle) cls += ' pcard--single';
   a.className = cls;
+  // The card is one link: screen readers announce it by its title, then read the description
+  const id = 'pcard-' + (++cardCount); // unique even when a project shows in two categories
+  a.setAttribute('aria-labelledby', id + '-title');
+  a.setAttribute('aria-describedby', id + '-desc');
   a.innerHTML = `
     <div class="pcard__cover">
       <div class="pcard__cover-bg" style="background:${p.coverColor};background-image:url('${p.cover}');background-size:cover;background-position:center"></div>
     </div>
     <div class="pcard__body">
-      <div class="pcard__category">${p.category}</div>
-      <div class="pcard__title">${p.title}</div>
-      <div class="pcard__desc">${p.desc}</div>
+      <div class="pcard__title" id="${id}-title">${p.title}</div>
+      <div class="pcard__desc" id="${id}-desc">${p.desc}</div>
       <div class="pcard__pills">${p.pills.map(t => `<span class="pill">${t === 'NDA' ? PILL_LOCK : ''}${t}</span>`).join('')}</div>
-      <span class="pcard__arrow">View project →</span>
     </div>
   `;
   return a;
