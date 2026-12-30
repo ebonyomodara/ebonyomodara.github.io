@@ -19,9 +19,11 @@ coverAlt: The team.blue logo on a dark blue background
 
 <p class="point">Automation should support customers, never cut corners. I only automate what helps people get to the right answer faster.</p>
 
-- **The right answer for their actual situation.** Every customer's domain or hosting setup is different. Automations should respond to the customer's real status, not give a generic answer that sounds right.
-- **Guidance that saves time.** Good automation empowers customers to solve things themselves when that genuinely is the fastest route, with clear steps they can follow.
-- **People where they're needed.** Some situations need a person's judgement and care. The system should recognise them and hand over to a support advisor, smoothly and early.
-- **Good support comes first.** I never trade support quality for a higher automation rate. If automating something makes the experience worse, it stays with a person.
+<ul class="principles">
+  <li><strong>The right answer for their actual situation</strong> Every customer's domain or hosting setup is different. Automations should respond to the customer's real status, not give a generic answer that sounds right.</li>
+  <li><strong>Guidance that saves time</strong> Good automation empowers customers to solve things themselves when that genuinely is the fastest route, with clear steps they can follow.</li>
+  <li><strong>People where they're needed</strong> Some situations need a person's judgement and care. The system should recognise them and hand over to a support advisor, smoothly and early.</li>
+  <li><strong>Good support comes first</strong> I never trade support quality for a higher automation rate. If automating something makes the experience worse, it stays with a person.</li>
+</ul>
 
 > 🔒 This project is under NDA, so the details can't be shared. I'm happy to share more about my approach to automation design: [get in touch](index.html#connect).
