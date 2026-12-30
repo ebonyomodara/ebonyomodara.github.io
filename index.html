@@ -957,17 +957,12 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
         <div class="about-text">
           <p>I start with people: what they're trying to do, where they get stuck, and what the evidence says. From there I move between research, design and build until the solution actually fits.</p>
           <p>I use AI alongside my creativity, never in place of it. It helps me prototype faster, explore more directions and take on the repetitive parts, which leaves more room for judgement and craft.</p>
-          <p>I also keep investing in my own technical skills, so I understand what I'm designing and can work closely with the people who build it.</p>
         </div>
         <div class="skill-cloud" id="skill-cloud">
           <button type="button" class="skill" data-desc="Making design and implementation decisions based on evidence is my favourite part of optimising user experience. My research degree trained me in both qualitative and quantitative methods and statistical analysis, so I'm as comfortable interviewing people and mapping how they move through apps, websites and interactive tools as I am designing surveys, running A/B tests and making sense of the numbers.">User research</button>
           <button type="button" class="skill" data-desc="Design and prototyping, from first wireframes to clickable flows."><img src="https://cdn.simpleicons.org/figma" alt="">Figma</button>
-          <button type="button" class="skill" data-desc="Generating lots of ideas quickly, alone or with a team, then narrowing them down before committing to a direction.">Ideation</button>
-          <button type="button" class="skill" data-desc="Requirements engineering and spec-driven development for AI in customer support: turning what customers and agents need into clear specs, checking that those requirements are built in properly, and designing the experience inside the AI system itself.">AI implementation</button>
           <button type="button" class="skill" data-desc="AI-assisted design: vibe coding, preliminary research (never a substitute for the real thing), and interactive prototyping connected with my other tools. I enjoy exploring other AI models as well."><img src="https://cdn.simpleicons.org/claude" alt="">Claude</button>
-          <button type="button" class="skill" data-desc="Designing responsive, accessible websites, including this one.">Web design</button>
           <button type="button" class="skill" data-desc="Accessibility is part of the design, not an afterthought. I follow the WCAG guidelines and ease-of-use principles, from colour contrast and keyboard navigation to screen readers and plain language, so everyone can use what I build, whatever their abilities or circumstances.">Accessibility</button>
-          <button type="button" class="skill" data-desc="I have a BSc in Psychology and an MSc in Human-Computer Interaction, both from Dutch universities. I like to keep learning beyond that: I've completed the McKinsey Forward Program and hold the Google UX Design Certificate."><span class="emoji" aria-hidden="true">🎓</span>Education</button>
           <button type="button" class="skill" data-desc="Building personas grounded in real data, shaped by my BSc in Psychology. Extensive experience with emotional customers who are already facing a problem taught me to design for how people feel, not just what they do.">Personas</button>
           <button type="button" class="skill" data-desc="The basics of Python, accelerated by vibe coding."><img src="https://cdn.simpleicons.org/python" alt="">Python</button>
           <button type="button" class="skill" data-desc="Mapping every step, channel and feeling in a person's journey, from first visit to support ticket, to find the moments of friction worth designing for.">Journey mapping</button>
@@ -975,10 +970,8 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
           <button type="button" class="skill" data-desc="Helping users and customer support teams adapt to new systems through clear communication, training and support during the transition.">Change management</button>
           <button type="button" class="skill" data-desc="I use GitHub for both work and play. From hosting this portfolio to my hobby of historical research, I value version control and open-source tech."><img src="https://cdn.simpleicons.org/github" alt="">GitHub</button>
           <button type="button" class="skill" data-desc="Designing support journeys and automations that get people to an answer faster, for customers and support agents alike.">Customer support flows</button>
-          <button type="button" class="skill" data-desc="Designing with hardware and wearables, where the interaction leaves the screen.">Physical technology</button>
           <button type="button" class="skill" data-desc="I love leading workshops that uncover how people really use a product and where it lets them down.">Workshop facilitation</button>
           <button type="button" class="skill" data-desc="Building prototypes people can click, tap and test, so feedback comes from real use rather than imagination.">Interactive prototyping</button>
-          <button type="button" class="skill" data-desc="Day-to-day expertise in domains, DNS and web hosting from designing customer care at team.blue.">Domains &amp; hosting</button>
         </div>
       </div>
     </div>
@@ -1034,7 +1027,7 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 <section class="connect" id="connect">
   <div>
     <div class="connect__cup" id="connect-cup">
-      <button type="button" class="connect__cup-btn" aria-expanded="false" aria-controls="cup-note" aria-label="Cup of matcha"><img class="connect__emoji" src="assets/connect-with-me-photos/matcha.png" alt=""></button>
+      <button type="button" class="connect__cup-btn" aria-expanded="false" aria-controls="cup-note" aria-label="Cup of coffee"><img class="connect__emoji" src="assets/what-i-like-photos/what-i-like-coffee-cup.webp" alt=""></button>
       <div class="connect__note" id="cup-note">Fancy a matcha or a coffee? I'm always up for a chat, online or in person.</div>
     </div>
     <h2>Let's connect!</h2>
@@ -1171,7 +1164,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduceMotion && scrollY < 100) setTimeout(play, 1100);
 })();
 
-// Connect: the matcha's note opens on hover, keyboard focus or tap, and Escape closes it
+// Connect: the coffee cup's note opens on hover, keyboard focus or tap, and Escape closes it
 (() => {
   const wrap = document.getElementById('connect-cup');
   if (!wrap) return;
@@ -1191,7 +1184,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.addEventListener('pointerdown', e => { if (!wrap.contains(e.target)) set(false); });
 })();
 
-// Connect: the matcha does its little grow when the section scrolls into view
+// Connect: the coffee cup does its little grow when the section scrolls into view
 (() => {
   const cup = document.querySelector('.connect__emoji');
   if (reduceMotion || !cup) return;
