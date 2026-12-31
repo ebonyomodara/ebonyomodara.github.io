@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #FFFFFF;
@@ -226,24 +226,21 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
   margin-bottom: 16px;
 }
 
-/* "experience" types out what it covers: support, interface, automation, research */
+/* "Experience" rotates through what it covers: each letter slides up and out, the next word's letters slide in */
 .role { position: relative; display: inline-block; }
-/* The box takes each word's full width once per word (not per letter), so the centred title
-   glides instead of shuffling with every keystroke */
+/* The box takes each word's full width, so the centred title glides from word to word.
+   It clips the sliding letters; the extra bottom padding keeps descenders (the p in Support) whole */
 .role__box {
-  display: inline-block; white-space: nowrap; text-align: left;
+  position: relative; display: inline-block; white-space: nowrap; text-align: left;
+  vertical-align: top; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em;
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .role__typed { position: relative; font-weight: 800; } /* bolder than the rest of the title */
-/* Thin caret, only while typing */
-.role__typed::after {
-  content: ""; position: absolute; left: 100%; top: 0.12em; bottom: 0.08em; width: 2px; margin-left: 2px;
-  background: currentColor; border-radius: 1px; opacity: 0; transition: opacity 0.2s ease;
-}
-.role.is-typing .role__typed::after { opacity: 1; animation: caret-blink 0.9s steps(1) infinite; }
-.role.is-typing.is-keying .role__typed::after { animation: none; } /* solid while letters appear */
-@keyframes caret-blink { 50% { opacity: 0; } }
+.role__ch { display: inline-block; white-space: pre; }
+.role__out { position: absolute; left: 0; top: 0; pointer-events: none; }
 .role__measure { position: absolute; left: 0; top: 0; visibility: hidden; white-space: nowrap; font-weight: 800; pointer-events: none; }
+/* "designer." letters get a little bolder near the cursor (variable font weight) */
+.prox__ch { transition: font-weight 0.3s ease-out; }
 /* Phones: "designer." always takes the second line, so short and long words don't reflow the hero */
 .role__br { display: none; }
 @media (max-width: 520px) { .role__br { display: inline; } }
@@ -349,6 +346,20 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 .pcard:hover { transform: translateY(-3px); border-color: #CDCDCA; }
+/* Mouse only: a soft light over the card and a darker edge, both following the cursor */
+.pcard { position: relative; }
+.pcard::before, .pcard::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity 0.35s ease; z-index: 1;
+}
+.pcard::after { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.18), transparent 65%); }
+.pcard::before {
+  padding: 1px; z-index: 2;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(0,0,0,0.32), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.pcard.is-lit::before, .pcard.is-lit::after { opacity: 1; }
 
 .pcard__cover { width: 100%; aspect-ratio: 16 / 9; position: relative; overflow: hidden; }
 .pcard__cover-bg { width: 100%; height: 100%; transition: transform 0.4s ease; }
@@ -462,6 +473,27 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 /* View 1 image: reveals when the view arrives, then tilts toward the cursor */
 .about-image-wrap { perspective: 900px; position: relative; margin: 0; }
 
+/* Career and education: a thin line with a ring per step; the current role's ring is filled */
+.timeline__title { font-size: 15px; font-weight: 600; color: var(--ink); margin: 32px 0 14px; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 24px; position: relative; }
+.timeline::before {
+  content: ""; position: absolute; left: 4px; top: 9px; bottom: 9px; width: 1px; background: #CFCEC8;
+  transform-origin: top; transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.timeline li { position: relative; display: flex; flex-direction: column; padding-bottom: 16px; transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before {
+  content: ""; position: absolute; left: -24px; top: 5px; width: 9px; height: 9px; border-radius: 50%;
+  border: 1.5px solid var(--ink-muted); background: var(--warm); box-sizing: border-box;
+}
+.timeline li.is-now::before { background: var(--ink); border-color: var(--ink); }
+.timeline__when { font-size: 12px; font-weight: 500; color: var(--ink-muted); line-height: 1.5; }
+.timeline__what { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.45; }
+.timeline__note { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+/* Before it scrolls into view (only when motion is allowed): the line draws down and the steps follow */
+.timeline.is-waiting::before { transform: scaleY(0); }
+.timeline.is-waiting li { opacity: 0; transform: translateY(6px); }
+
 .about-image {
   --rx: 0deg;
   --ry: 0deg;
@@ -566,13 +598,25 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
   .work-inner .skill-cloud { margin-top: 12px; }
 }
 
-.skill-cloud {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-content: flex-start;
+.skill-cloud { position: relative; }
+/* Three steps joined by a thin line: a small ring marks each step's label */
+.skill-group { position: relative; padding: 0 0 24px 24px; }
+.skill-group:last-child { padding-bottom: 0; }
+.skill-group::before {
+  content: ""; position: absolute; left: 0; top: 5px; width: 9px; height: 9px; border-radius: 50%;
+  border: 1.5px solid var(--ink-muted); background: var(--warm); box-sizing: border-box;
+  transition: opacity 0.4s ease;
 }
+.skill-group:not(:last-child)::after {
+  content: ""; position: absolute; left: 4px; top: 19px; bottom: 5px; width: 1px; background: #CFCEC8;
+  transform-origin: top; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+.skill-group__label { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); margin: 0 0 10px; transition: opacity 0.4s ease; }
+.skill-group__pills { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+/* Before the section scrolls into view (only when motion is allowed) */
+.skill-cloud.is-waiting .skill { opacity: 0; }
+.skill-cloud.is-waiting .skill-group::before, .skill-cloud.is-waiting .skill-group__label { opacity: 0; }
+.skill-cloud.is-waiting .skill-group::after { transform: scaleY(0); }
 
 /* Every pill: same text size and height; width follows the text */
 .skill {
@@ -589,7 +633,7 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
   color: var(--ink-soft);
   cursor: default;
   white-space: nowrap;
-  transition: color 0.35s ease, border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+  transition: color 0.35s ease, border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .skill img { width: 15px; height: 15px; display: block; transition: filter 0.35s ease, opacity 0.35s ease; }
 .skill .emoji { font-size: 14px; line-height: 1; transition: filter 0.35s ease, opacity 0.35s ease; }
@@ -759,8 +803,14 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 
 .connect__cup { position: relative; display: inline-block; margin-bottom: 8px; }
 .connect__cup-btn { display: block; background: none; border: none; padding: 0; cursor: pointer; border-radius: 50%; }
-.connect__cup-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -18px; }
+.connect__cup-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -14px; } /* hugs the globe, which sits inside the canvas with some room around it */
 .connect__cup.is-open .connect__emoji { transform: scale(1.12); }
+.connect__emoji[hidden] { display: none; }
+/* The globe: same footprint as the cup it replaced; drag to turn it */
+.connect__globe { display: block; width: 200px; height: 200px; cursor: grab; touch-action: pan-y; transition: transform 0.3s ease; }
+.connect__globe:active { cursor: grabbing; }
+.connect__cup.is-open .connect__globe { transform: scale(1.05); }
+@media (max-width: 700px) { .connect__globe { width: 168px; height: 168px; } }
 /* The note: same bubble as the Off the clock descriptions, beside the cup */
 .connect__note {
   position: absolute; top: 50%; left: calc(100% - 18px);
@@ -778,14 +828,6 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
   .connect__cup.is-open .connect__note { transform: translateX(-50%) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) { .connect__note, .connect__emoji { transition-duration: 0.01s; } }
-/* The same little grow, played once when Connect scrolls into view */
-.connect__emoji.is-popping { animation: matcha-pop 0.9s cubic-bezier(0.34, 1.4, 0.64, 1); }
-@keyframes matcha-pop {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.3); }
-  100% { transform: scale(1); }
-}
-
 .connect__sub {
   font-size: 15px;
   line-height: 1.65;
@@ -824,15 +866,6 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
   color: var(--bg);
 }
 .connect__link--primary:hover { background: #333; }
-
-.connect__link--secondary {
-  color: var(--ink);
-  border: 1px solid var(--ink-muted);
-}
-
-.connect__link--secondary:hover {
-  border-color: var(--ink);
-}
 
 /* ---- Footer: copyright on one side, section links on the other ---- */
 .footer {
@@ -887,7 +920,7 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
         </div>
       </a>
     </div>
-    <h1 aria-label="Experience designer."><span class="role" id="role"><span class="role__box" aria-hidden="true"><span class="role__typed">Experience</span></span><span class="role__measure" aria-hidden="true"></span><button type="button" class="role__btn" id="role-dot" aria-label="What experience means: support, automation and research design"></button></span> <br class="role__br">designer.</h1>
+    <h1 aria-label="Experience designer."><span class="role" id="role"><span class="role__box" aria-hidden="true"><span class="role__typed">Experience</span></span><span class="role__measure" aria-hidden="true"></span><button type="button" class="role__btn" id="role-dot" aria-label="What experience means: support, automation and research design"></button></span> <br class="role__br"><span id="prox">designer.</span></h1>
     <p class="hero__sub">I help discover what users need to design and build meaningful digital systems. Currently working as a customer support designer at <a href="https://team.blue" target="_blank" rel="noopener">team.blue<span class="sr-only"> (opens in a new tab)</span></a>, designing and implementing automations to help customers reach their domain and hosting goals.</p>
   </section>
 </div>
@@ -919,6 +952,13 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
           <h2>About me</h2>
           <p>One MSc in Human-Computer Interaction, one BSc in Psychology, and a few roles in creative tech later, I've learned to move between research, design and build to fit what people actually need. I research, understand, design and advocate for technology that fits people, not the other way around.</p>
           <p>Right now I'm doing that at <a href="https://team.blue" target="_blank" rel="noopener">team.blue<span class="sr-only"> (opens in a new tab)</span></a>, designing customer care for domain and web hosting so that technology supports the people doing the work instead of replacing them.</p>
+          <h3 class="timeline__title">Career and education</h3>
+          <ol class="timeline" id="timeline">
+            <li class="is-now"><span class="timeline__when">2026–present</span><span class="timeline__what">Customer support designer, team.blue</span><span class="timeline__note">Started as AI implementation specialist</span></li>
+            <li><span class="timeline__when">2025</span><span class="timeline__what">MSc Human-Computer Interaction, Utrecht University</span></li>
+            <li><span class="timeline__when">2024–2025</span><span class="timeline__what">Creative technology intern, Monks</span></li>
+            <li><span class="timeline__when">2023</span><span class="timeline__what">BSc Psychology, University of Groningen</span></li>
+          </ol>
         </div>
         <figure class="about-image-wrap">
           <div class="about-image" id="about-image">
@@ -959,19 +999,34 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
           <p>I use AI alongside my creativity, never in place of it. It helps me prototype faster, explore more directions and take on the repetitive parts, which leaves more room for judgement and craft.</p>
         </div>
         <div class="skill-cloud" id="skill-cloud">
-          <button type="button" class="skill" data-desc="Making design and implementation decisions based on evidence is my favourite part of optimising user experience. My research degree trained me in both qualitative and quantitative methods and statistical analysis, so I'm as comfortable interviewing people and mapping how they move through apps, websites and interactive tools as I am designing surveys, running A/B tests and making sense of the numbers.">User research</button>
-          <button type="button" class="skill" data-desc="Design and prototyping, from first wireframes to clickable flows."><img src="https://cdn.simpleicons.org/figma" alt="">Figma</button>
-          <button type="button" class="skill" data-desc="AI-assisted design: vibe coding, preliminary research (never a substitute for the real thing), and interactive prototyping connected with my other tools. I enjoy exploring other AI models as well."><img src="https://cdn.simpleicons.org/claude" alt="">Claude</button>
-          <button type="button" class="skill" data-desc="Accessibility is part of the design, not an afterthought. I follow the WCAG guidelines and ease-of-use principles, from colour contrast and keyboard navigation to screen readers and plain language, so everyone can use what I build, whatever their abilities or circumstances.">Accessibility</button>
-          <button type="button" class="skill" data-desc="Building personas grounded in real data, shaped by my BSc in Psychology. Extensive experience with emotional customers who are already facing a problem taught me to design for how people feel, not just what they do.">Personas</button>
-          <button type="button" class="skill" data-desc="The basics of Python, accelerated by vibe coding."><img src="https://cdn.simpleicons.org/python" alt="">Python</button>
-          <button type="button" class="skill" data-desc="Mapping every step, channel and feeling in a person's journey, from first visit to support ticket, to find the moments of friction worth designing for.">Journey mapping</button>
-          <button type="button" class="skill" data-desc="Testing design alternatives with real users and letting the data, not opinions, decide which version ships.">A/B testing</button>
-          <button type="button" class="skill" data-desc="Helping users and customer support teams adapt to new systems through clear communication, training and support during the transition.">Change management</button>
-          <button type="button" class="skill" data-desc="I use GitHub for both work and play. From hosting this portfolio to my hobby of historical research, I value version control and open-source tech."><img src="https://cdn.simpleicons.org/github" alt="">GitHub</button>
-          <button type="button" class="skill" data-desc="Designing support journeys and automations that get people to an answer faster, for customers and support agents alike.">Customer support flows</button>
-          <button type="button" class="skill" data-desc="I love leading workshops that uncover how people really use a product and where it lets them down.">Workshop facilitation</button>
-          <button type="button" class="skill" data-desc="Building prototypes people can click, tap and test, so feedback comes from real use rather than imagination.">Interactive prototyping</button>
+          <div class="skill-group">
+            <h3 class="skill-group__label" id="skills-research">Research</h3>
+            <div class="skill-group__pills" role="group" aria-labelledby="skills-research">
+              <button type="button" class="skill" data-desc="Making design and implementation decisions based on evidence is my favourite part of optimising user experience. My research degree trained me in both qualitative and quantitative methods and statistical analysis, so I'm as comfortable interviewing people and mapping how they move through apps, websites and interactive tools as I am designing surveys, running A/B tests and making sense of the numbers.">User research</button>
+              <button type="button" class="skill" data-desc="Building personas grounded in real data, shaped by my BSc in Psychology. Extensive experience with emotional customers who are already facing a problem taught me to design for how people feel, not just what they do.">Personas</button>
+              <button type="button" class="skill" data-desc="Mapping every step, channel and feeling in a person's journey, from first visit to support ticket, to find the moments of friction worth designing for.">Journey mapping</button>
+              <button type="button" class="skill" data-desc="Testing design alternatives with real users and letting the data, not opinions, decide which version ships.">A/B testing</button>
+              <button type="button" class="skill" data-desc="I love leading workshops that uncover how people really use a product and where it lets them down.">Workshop facilitation</button>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group__label" id="skills-design">Design</h3>
+            <div class="skill-group__pills" role="group" aria-labelledby="skills-design">
+              <button type="button" class="skill" data-desc="Design and prototyping, from first wireframes to clickable flows."><img src="https://cdn.simpleicons.org/figma" alt="">Figma</button>
+              <button type="button" class="skill" data-desc="Accessibility is part of the design, not an afterthought. I follow the WCAG guidelines and ease-of-use principles, from colour contrast and keyboard navigation to screen readers and plain language, so everyone can use what I build, whatever their abilities or circumstances.">Accessibility</button>
+              <button type="button" class="skill" data-desc="Designing support journeys and automations that get people to an answer faster, for customers and support agents alike.">Customer support flows</button>
+              <button type="button" class="skill" data-desc="Building prototypes people can click, tap and test, so feedback comes from real use rather than imagination.">Interactive prototyping</button>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group__label" id="skills-build">Build</h3>
+            <div class="skill-group__pills" role="group" aria-labelledby="skills-build">
+              <button type="button" class="skill" data-desc="AI-assisted design: vibe coding, preliminary research (never a substitute for the real thing), and interactive prototyping connected with my other tools. I enjoy exploring other AI models as well."><img src="https://cdn.simpleicons.org/claude" alt="">Claude</button>
+              <button type="button" class="skill" data-desc="The basics of Python, accelerated by vibe coding."><img src="https://cdn.simpleicons.org/python" alt="">Python</button>
+              <button type="button" class="skill" data-desc="I use GitHub for both work and play. From hosting this portfolio to my hobby of historical research, I value version control and open-source tech."><img src="https://cdn.simpleicons.org/github" alt="">GitHub</button>
+              <button type="button" class="skill" data-desc="Helping users and customer support teams adapt to new systems through clear communication, training and support during the transition.">Change management</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1014,7 +1069,7 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
           </div>
           <div class="like" style="--x:80%;--y:80%;--mx:56%;--my:91%;--w:20;--r:-8deg">
             <button type="button" class="like__icon" aria-label="Envelope"><img src="assets/what-i-like-photos/what-i-like-envelope.png" alt="Pink envelope"></button>
-            <div class="like__desc">Want to swap ideas or work on something together? Connect with me on LinkedIn or by email, even just for a chat.<br><a href="https://www.linkedin.com/in/ebony-omodara-3a8079232/" class="like__btn" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a> <a href="mailto:ebonyomodara@gmail.com" class="like__btn">Email<span class="sr-only">: ebonyomodara@gmail.com</span></a></div>
+            <div class="like__desc">Want to swap ideas or work on something together? Connect with me on LinkedIn, even just for a chat.<br><a href="https://www.linkedin.com/in/ebony-omodara-3a8079232/" class="like__btn" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
           </div>
         </div>
       </div>
@@ -1027,14 +1082,13 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 <section class="connect" id="connect">
   <div>
     <div class="connect__cup" id="connect-cup">
-      <button type="button" class="connect__cup-btn" aria-expanded="false" aria-controls="cup-note" aria-label="Cup of coffee"><img class="connect__emoji" src="assets/what-i-like-photos/what-i-like-coffee-cup.webp" alt=""></button>
-      <div class="connect__note" id="cup-note">Fancy a coffee? I'm always up for a chat, online or in person.</div>
+      <button type="button" class="connect__cup-btn" aria-expanded="false" aria-controls="cup-note" aria-label="Globe marking Canada and the Netherlands"><canvas class="connect__globe" width="400" height="400" aria-hidden="true"></canvas><img class="connect__emoji" src="assets/what-i-like-photos/what-i-like-coffee-cup.webp" alt="" hidden></button>
+      <div class="connect__note" id="cup-note">Canadian and Dutch. Fancy a coffee? I'm always up for a chat, online or in person.</div>
     </div>
     <h2>Let's connect!</h2>
     <p class="connect__sub">I'm open to work, and always keen to learn and create something new. Whether you'd like a coffee chat, a second pair of eyes on an idea, or a hand bringing a project to life, I'd love to hear from you.</p>
     <div class="connect__links">
       <a href="https://www.linkedin.com/in/ebony-omodara-3a8079232/" class="connect__link connect__link--primary" target="_blank" rel="noopener">Message me on LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-      <a href="mailto:ebonyomodara@gmail.com" class="connect__link connect__link--secondary">Email me<span class="sr-only">: ebonyomodara@gmail.com</span></a>
     </div>
   </div>
 </section>
@@ -1082,7 +1136,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   link.addEventListener('blur', stop);
 })();
 
-// Hero title: "experience" types out support, interface, automation and research, then retypes itself
+// Hero title: "Experience" rotates through support, automation and research, letter by letter, then settles back
 (() => {
   const role = document.getElementById('role');
   const box = role.querySelector('.role__box');
@@ -1093,57 +1147,57 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     { t: 'Support', c: '#047857' }, { t: 'Automation', c: '#BE185D' }, { t: 'Research', c: '#C2410C' }
   ];
   // Timing keeps the automatic run on page load under 5 seconds (WCAG 2.2.2)
-  const TYPE = 40, ERASE = 18, HOLD = 420;
+  const STAGGER = 22, OUT = 260, IN = 420, HOLD = 650;
   let run = 0, busy = false, landing = false, hovering = false;
 
-  const widthOf = w => { measure.textContent = w; return measure.getBoundingClientRect().width; };
+  const letters = w => [...w].map(ch => { const c = document.createElement('span'); c.className = 'role__ch'; c.textContent = ch; return c; });
+  // Measured with the same letter boxes the word is drawn with, so the width matches exactly
+  const widthOf = w => { measure.replaceChildren(...letters(w)); return measure.getBoundingClientRect().width; };
   const fit = w => { box.style.width = widthOf(w) + 'px'; };
   // Resolves false if a newer run has taken over, so an old run stops where it is
   const wait = (ms, id) => new Promise(r => setTimeout(() => r(id === run), ms));
 
-  async function erase(id) {
-    role.classList.add('is-keying');
-    while (typed.textContent) {
-      typed.textContent = typed.textContent.slice(0, -1);
-      if (!await wait(ERASE, id)) return false;
-    }
-    return true;
-  }
-  async function type(word, colour, id) {
+  async function swap(word, colour, id) {
+    box.querySelectorAll('.role__out').forEach(o => o.remove());
+    // The old word stays on top as a copy and slides out while the new one slides in underneath
+    const out = typed.cloneNode(true);
+    out.classList.add('role__out');
+    box.appendChild(out);
+    const chars = letters(word);
     typed.style.color = colour || '';
+    typed.replaceChildren(...chars);
     fit(word);
-    role.classList.add('is-keying');
-    for (let k = 1; k <= word.length; k++) {
-      typed.textContent = word.slice(0, k);
-      if (!await wait(TYPE, id)) return false;
-    }
-    role.classList.remove('is-keying');
-    return true;
+    [...out.children].forEach((c, i) => c.animate(
+      [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-105%)', opacity: 0 }],
+      { duration: OUT, delay: i * STAGGER, easing: 'cubic-bezier(0.55, 0, 0.75, 0.2)', fill: 'forwards' }));
+    const ins = chars.map((c, i) => c.animate(
+      [{ transform: 'translateY(105%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }],
+      { duration: IN, delay: 90 + i * STAGGER, easing: SMOOTH, fill: 'backwards' }));
+    await Promise.all(ins.map(a => a.finished.catch(() => {})));
+    out.remove();
+    return id === run;
   }
   async function land(id) {
     landing = true;
-    if (await erase(id) && await type(BASE, '', id)) {
-      await wait(300, id);
-      if (id === run) { role.classList.remove('is-typing', 'is-keying'); busy = landing = false; }
-    }
+    if (await swap(BASE, '', id) && id === run) busy = landing = false;
   }
   async function play() {
     if (busy) return;
     busy = true;
     const id = ++run;
-    role.classList.add('is-typing');
     for (let k = 0; ; k++) {
       if (k === WORDS.length) { if (!hovering) break; k = 0; } // hovering keeps it going round
-      if (!await erase(id) || !await type(WORDS[k].t, WORDS[k].c, id) || !await wait(HOLD, id)) return;
+      if (!await swap(WORDS[k].t, WORDS[k].c, id) || !await wait(HOLD, id)) return;
     }
     land(id);
   }
 
+  typed.replaceChildren(...letters(BASE));
   fit(BASE);
   document.fonts?.ready.then(() => fit(typed.textContent || BASE)); // right widths once Inter has loaded
   addEventListener('resize', () => fit(typed.textContent || BASE));
 
-  // Hovering keeps it typing; leaving finishes on "experience" straight away
+  // Hovering keeps it going; leaving finishes on "Experience" straight away
   role.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !reduceMotion) { hovering = true; play(); } });
   role.addEventListener('pointerleave', e => {
     if (e.pointerType !== 'mouse') return;
@@ -1162,6 +1216,56 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(check, 300);
   });
   if (!reduceMotion && scrollY < 100) setTimeout(play, 1100);
+})();
+
+// Hero: "designer." letters get bolder as the cursor comes near (mouse only, not with reduced motion)
+(() => {
+  const word = document.getElementById('prox');
+  if (!word || !finePointer || reduceMotion) return;
+  const MIN = 600, MAX = 800, RADIUS = 110;
+  const chars = [...word.textContent].map(ch => { const c = document.createElement('span'); c.className = 'prox__ch'; c.textContent = ch; return c; });
+  word.replaceChildren(...chars);
+  const hero = document.getElementById('home');
+  let frame = 0, mx = 0, my = 0;
+  const paint = () => {
+    frame = 0;
+    // Distances come from the letters' resting centres, so letters growing don't feed back into the effect
+    chars.forEach(c => {
+      const r = c.getBoundingClientRect();
+      const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2));
+      const t = Math.max(0, 1 - d / RADIUS);
+      c.style.fontWeight = Math.round(MIN + (MAX - MIN) * t * t);
+    });
+  };
+  hero.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY;
+    if (!frame) frame = requestAnimationFrame(paint);
+  });
+  hero.addEventListener('pointerleave', () => { cancelAnimationFrame(frame); frame = 0; chars.forEach(c => c.style.fontWeight = ''); });
+})();
+
+// Hero: the intro text sharpens in word by word, once, on load
+(() => {
+  const sub = document.querySelector('.hero__sub');
+  if (!sub || reduceMotion) return;
+  const units = [];
+  [...sub.childNodes].forEach(n => {
+    if (n.nodeType !== 3) { units.push(n); return; } // the team.blue link comes in as one piece
+    const frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(t => {
+      if (!t) return;
+      if (/^\s+$/.test(t)) { frag.append(t); return; }
+      const w = document.createElement('span');
+      w.textContent = t;
+      frag.append(w);
+      units.push(w);
+    });
+    n.replaceWith(frag);
+  });
+  units.forEach((u, i) => u.animate(
+    [{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }],
+    { duration: 700, delay: 120 + i * 16, easing: SMOOTH, fill: 'backwards' }));
 })();
 
 // Connect: the coffee cup's note opens on hover, keyboard focus or tap, and Escape closes it
@@ -1184,17 +1288,84 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.addEventListener('pointerdown', e => { if (!wrap.contains(e.target)) set(false); });
 })();
 
-// Connect: the coffee cup does its little grow when the section scrolls into view
+// Connect: a small globe marks Canada and the Netherlands. It turns into place and draws the arc
+// between them once (under 5 seconds, WCAG 2.2.2), then stays still; dragging turns it by hand
 (() => {
-  const cup = document.querySelector('.connect__emoji');
-  if (reduceMotion || !cup) return;
-  new IntersectionObserver((entries, obs) => {
+  const btn = document.querySelector('.connect__cup-btn');
+  const canvas = btn?.querySelector('.connect__globe');
+  if (!canvas) return;
+  const fallback = () => { canvas.remove(); btn.querySelector('.connect__emoji').hidden = false; };
+  const CANADA = [45.42, -75.7], NL = [52.37, 4.9];
+  const rad = d => d * Math.PI / 180;
+  const REST_PHI = -rad(-35 + 90), THETA = 0.5; // centred over the Atlantic (35°W), between the two
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  let globe, phi = REST_PHI, arc = reduceMotion ? 1 : 0;
+  const draw = () => globe.update({ phi, arcs: [{ from: CANADA, to: NL, progress: arc }] });
+
+  function intro() {
+    if (reduceMotion) return;
+    const from = REST_PHI - 2.4, t0 = performance.now(), SPIN = 2200, ARC = 1100;
+    const step = now => {
+      const t = now - t0;
+      phi = from + (REST_PHI - from) * ease(Math.min(1, t / SPIN));
+      arc = ease(Math.min(1, Math.max(0, (t - SPIN + 300) / ARC)));
+      draw();
+      if (t < SPIN - 300 + ARC && !dragging) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  let dragging = false, startX = 0, startPhi = 0, moved = false;
+  canvas.addEventListener('pointerdown', e => { if (!globe) return; dragging = true; moved = false; startX = e.clientX; startPhi = phi; arc = 1; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 4) moved = true;
+    phi = startPhi + dx * 0.012;
+    draw();
+  });
+  const end = () => { dragging = false; };
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
+  // A drag isn't a click: don't open or close the note after turning the globe
+  btn.addEventListener('click', e => { if (moved) { e.stopImmediatePropagation(); moved = false; } }, true);
+
+  // Loaded only as Connect comes near, so it costs nothing up front
+  new IntersectionObserver(async (entries, obs) => {
     if (!entries[0].isIntersecting) return;
-    cup.classList.add('is-popping');
-    cup.addEventListener('animationend', () => cup.classList.remove('is-popping'), { once: true });
     obs.disconnect();
-  }, { threshold: 0.6 }).observe(cup);
+    try {
+      const { default: createGlobe } = await import('./assets/js/cobe.esm.js');
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      canvas.width = canvas.height = 200 * dpr;
+      globe = createGlobe(canvas, {
+        devicePixelRatio: dpr, width: 200 * dpr, height: 200 * dpr,
+        phi, theta: THETA, dark: 0, mapSamples: 12000, shading: 0, mapBrightness: 3, mapFade: 0.2,
+        baseColor: [0.955, 0.95, 0.935], mapColor: [0.5, 0.49, 0.46], markerColor: [0.75, 0.09, 0.36], glowColor: [1, 1, 1],
+        markers: [{ location: CANADA, size: 0.07 }, { location: NL, size: 0.07 }],
+        arcs: [{ from: CANADA, to: NL, progress: arc }], arcColor: [0.75, 0.09, 0.36], arcWidth: 0.6, arcHeight: 0.25,
+        markerElevation: 0
+      });
+      draw();
+      intro();
+    } catch { fallback(); }
+  }, { rootMargin: '200px 0px' }).observe(canvas);
 })();
+
+// Project cards: the light follows the mouse (cards are added later, so listen on the page)
+if (finePointer) {
+  let lit = null;
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const card = e.target.closest?.('.pcard');
+    if (card !== lit) { lit?.classList.remove('is-lit'); lit = card; card?.classList.add('is-lit'); }
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { lit?.classList.remove('is-lit'); lit = null; });
+}
 
 // ---- Projects: one panel per category, scrolled sideways ----
 // A small lock before the NDA tag (work I can only describe in outline)
@@ -1516,6 +1687,19 @@ function flip(els, mutate, duration = 620) {
   }
 })();
 
+// About me: the timeline draws itself the first time it's on screen
+(() => {
+  const tl = document.getElementById('timeline');
+  if (!tl || reduceMotion) return;
+  tl.classList.add('is-waiting');
+  [...tl.children].forEach((li, i) => { li.style.transitionDelay = (0.15 + i * 0.12) + 's'; });
+  new IntersectionObserver((entries, obs) => {
+    if (!entries[0].isIntersecting) return;
+    obs.disconnect();
+    tl.classList.remove('is-waiting');
+  }, { threshold: 0.4 }).observe(tl);
+})();
+
 // ---- View 2: skill pills make room for a description ----
 (() => {
   const cloud = document.getElementById('skill-cloud');
@@ -1532,9 +1716,10 @@ function flip(els, mutate, duration = 620) {
   function ghostOut() {
     if (!desc.isConnected || reduceMotion) return;
     const g = desc.cloneNode(true);
+    const cr = cloud.getBoundingClientRect(), dr = desc.getBoundingClientRect();
     g.removeAttribute('aria-live');
     Object.assign(g.style, {
-      position: 'absolute', left: desc.offsetLeft + 'px', top: desc.offsetTop + 'px',
+      position: 'absolute', left: (dr.left - cr.left) + 'px', top: (dr.top - cr.top) + 'px',
       width: desc.offsetWidth + 'px', margin: 0, pointerEvents: 'none'
     });
     cloud.appendChild(g);
@@ -1602,6 +1787,33 @@ function flip(els, mutate, duration = 620) {
   document.addEventListener('click', e => { if (!cloud.contains(e.target)) hide(); });
   // WCAG 1.4.13: Escape closes the description without moving the pointer or focus
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && active) hide(); });
+
+  if (!reduceMotion) {
+    // The steps draw in and the pills arrive one after another, the first time the section is on screen
+    cloud.classList.add('is-waiting');
+    new IntersectionObserver((entries, obs) => {
+      if (!entries[0].isIntersecting) return;
+      obs.disconnect();
+      cloud.classList.remove('is-waiting');
+      pills.forEach((p, i) => p.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 500, delay: 120 + i * 40, easing: SMOOTH, fill: 'backwards' }));
+    }, { threshold: 0.3 }).observe(cloud);
+  }
+  if (finePointer && !reduceMotion) {
+    // Magnet: a pill leans a few pixels toward the cursor when it comes close
+    const reach = 24, strength = 0.12, cap = 3;
+    cloud.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      pills.forEach(p => {
+        const r = p.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        const near = Math.abs(dx) < r.width / 2 + reach && Math.abs(dy) < r.height / 2 + reach;
+        const clamp = v => Math.max(-cap, Math.min(cap, v * strength));
+        p.style.translate = near ? `${clamp(dx)}px ${clamp(dy)}px` : '';
+      });
+    });
+    cloud.addEventListener('pointerleave', () => pills.forEach(p => { p.style.translate = ''; }));
+  }
 })();
 
 // ---- View 3: scattered likes move aside for a description ----
