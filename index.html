@@ -235,15 +235,20 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .role__typed { position: relative; font-weight: 800; isolation: isolate; } /* bolder than the rest of the title */
-/* "Experience" is the word the title settles on: a soft highlighter mark sweeps in behind it once it lands,
-   and steps away while the other words are typed */
+/* "Experience" is the word the title settles on: once it lands, a yellow highlighter swipes across it
+   and then lifts away, so the title ends plain */
 .role__typed::before {
   content: ""; position: absolute; z-index: -1; left: -0.08em; right: -0.08em; bottom: 0.04em; height: 0.52em;
-  background: #FAD4E4; border-radius: 0.12em;
-  transform: scaleX(0); transform-origin: right; transition: transform 0.2s ease;
+  background: #FDE68A; border-radius: 0.12em; transform: scaleX(0);
 }
-.role.is-marked .role__typed::before { transform: scaleX(1); transform-origin: left; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s; }
-@media (prefers-reduced-motion: reduce) { .role__typed::before { transition: none !important; } }
+.role.is-marked .role__typed::before { animation: role-mark 2s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes role-mark {
+  0% { transform: scaleX(0); transform-origin: left; }
+  28%, 70% { transform: scaleX(1); transform-origin: left; }
+  70.1% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+@media (prefers-reduced-motion: reduce) { .role__typed::before { display: none; } }
 /* Thin caret, only while typing */
 .role__typed::after {
   content: ""; position: absolute; left: 100%; top: 0.12em; bottom: 0.08em; width: 2px; margin-left: 2px;
@@ -283,14 +288,6 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 
 .hero__sub a:hover { border-color: var(--ink); }
 
-/* What I'm open to, then a short line of background, quiet under the intro */
-.hero__open { margin-top: 24px; font-size: 15px; font-weight: 600; color: var(--ink); }
-.hero__proof {
-  list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0;
-  margin-top: 8px; font-size: 13px; color: var(--ink-muted);
-}
-.hero__proof li + li::before { content: "·" / ""; margin: 0 10px; }
-@media (max-width: 520px) { .hero__proof { flex-direction: column; } .hero__proof li + li::before { content: none; } }
 
 /* ---- Projects ---- */
 .projects { padding: 0 0 0; }
@@ -512,7 +509,8 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 .timeline li.is-now::before { background: var(--ink); border-color: var(--ink); }
 .timeline__when { font-size: 12px; font-weight: 500; color: var(--ink-muted); line-height: 1.5; }
 .timeline__what { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.45; }
-.timeline__note { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+.timeline__org { font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
+.timeline__note { margin-top: 2px; font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
 /* Before it scrolls into view (only when motion is allowed): the line draws down and the steps follow */
 .timeline.is-waiting::before { transform: scaleY(0); }
 .timeline.is-waiting li { opacity: 0; transform: translateY(6px); }
@@ -672,6 +670,8 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
 .skill-cloud.has-active .skill:not(.is-active) .emoji { filter: grayscale(1); opacity: 0.45; }
 
 .skill:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* Over the steps, the pointer becomes a FigJam-style cursor with a name tag */
+.skill-cloud, .skill-cloud .skill { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='40' viewBox='0 0 64 40'%3E%3Cpath d='M3 2 L3 19 L7.6 14.6 L15 14.2 Z' fill='%239747FF' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Crect x='12' y='18' width='44' height='18' rx='5' fill='%239747FF'/%3E%3Ctext x='34' y='31' text-anchor='middle' font-family='Inter,Segoe UI,Arial,sans-serif' font-size='11' font-weight='600' fill='%23fff'%3EEbony%3C/text%3E%3C/svg%3E") 3 2, default; }
 
 /* Each step looks like the work at that stage: rough notes, then wireframes, then the finished thing */
 /* Research: handwritten scraps of paper, a little askew */
@@ -988,12 +988,6 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
     </div>
     <h1 aria-label="Experience designer."><span class="role" id="role"><span class="role__box" aria-hidden="true"><span class="role__typed">Experience</span></span><span class="role__measure" aria-hidden="true"></span><button type="button" class="role__btn" id="role-dot" aria-label="What experience means: support, automation and research design"></button></span> <br class="role__br"><span id="prox">designer.</span></h1>
     <p class="hero__sub">I help discover what users need to design and build meaningful digital systems. Currently working as a customer support designer at <a href="https://team.blue" target="_blank" rel="noopener">team.blue<span class="sr-only"> (opens in a new tab)</span></a>, designing and implementing automations to help customers reach their domain and hosting goals.</p>
-    <p class="hero__open">Open to UX and product design roles</p>
-    <ul class="hero__proof" aria-label="Background">
-      <li>MSc Human-Computer Interaction</li>
-      <li>BSc Psychology</li>
-      <li>Live automations at team.blue</li>
-    </ul>
   </section>
 </div>
 
@@ -1026,10 +1020,12 @@ main:focus, #projects:focus, #about:focus, #connect:focus { outline: none; }
           <p>Right now I'm doing that at <a href="https://team.blue" target="_blank" rel="noopener">team.blue<span class="sr-only"> (opens in a new tab)</span></a>, designing customer care for domain and web hosting so that technology supports the people doing the work instead of replacing them.</p>
           <h3 class="timeline__title">Career and education</h3>
           <ol class="timeline" id="timeline">
-            <li class="is-now"><span class="timeline__when">2026–present</span><span class="timeline__what">Customer support designer, team.blue</span><span class="timeline__note">Started as AI implementation specialist</span></li>
-            <li><span class="timeline__when">2025</span><span class="timeline__what">MSc Human-Computer Interaction, Utrecht University</span></li>
-            <li><span class="timeline__when">2024–2025</span><span class="timeline__what">Creative technology intern, Monks</span></li>
-            <li><span class="timeline__when">2023</span><span class="timeline__what">BSc Psychology, University of Groningen</span></li>
+            <li class="is-now"><span class="timeline__when">2026–present</span><span class="timeline__what">Customer support designer</span><span class="timeline__org">team.blue</span><span class="timeline__note">Started as AI implementation specialist</span></li>
+            <li><span class="timeline__when">2025</span><span class="timeline__what">MSc Human-Computer Interaction</span><span class="timeline__org">Utrecht University</span></li>
+            <li><span class="timeline__when">2024–2025</span><span class="timeline__what">Creative Technologist</span><span class="timeline__org">Monks</span></li>
+            <li><span class="timeline__when">2023</span><span class="timeline__what">BSc Psychology</span><span class="timeline__org">University of Groningen</span></li>
+            <li><span class="timeline__when">2023</span><span class="timeline__what">Minor in Entrepreneurship</span><span class="timeline__org">University of Groningen</span></li>
+            <li><span class="timeline__when">2020–2022</span><span class="timeline__what">Year representative and study committee secretary</span><span class="timeline__org">VIP, University of Groningen</span></li>
           </ol>
         </div>
         <figure class="about-image-wrap">
@@ -1250,7 +1246,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     landing = true;
     if (await erase(id) && await type(BASE, '', id)) {
       await wait(300, id);
-      if (id === run) { role.classList.remove('is-typing', 'is-keying'); role.classList.add('is-marked'); busy = landing = false; }
+      if (id === run) { role.classList.remove('is-typing', 'is-keying'); void role.offsetWidth; role.classList.add('is-marked'); busy = landing = false; }
     }
   }
   async function play() {
@@ -1288,9 +1284,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     };
     setTimeout(check, 300);
   });
-  // Marked straight away unless the title is about to type (on load at the top, motion allowed)
   if (!reduceMotion && scrollY < 100) setTimeout(play, 1100);
-  else role.classList.add('is-marked');
 })();
 
 // Hero: "designer." letters get bolder as the cursor comes near (mouse only, not with reduced motion)
